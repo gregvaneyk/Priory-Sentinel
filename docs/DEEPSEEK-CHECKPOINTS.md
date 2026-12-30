@@ -1,0 +1,100 @@
+# DeepSeek checkpoint register — DS-SENT-001
+
+**Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
+**Branch:** `deepseek/observation-validation` only.  
+**Status:** not started; all execution stages remain unchecked.  
+**Next:** S00 — isolated checkout and recovery preflight.  
+**Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
+
+This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
+
+## Status rules
+
+- `[ ] pending`: not yet attempted.
+- `[ ] in progress` or `[ ] interrupted`: partial work/evidence retained; do not jump ahead.
+- `[ ] blocked`: exact blocker and smallest recovery action recorded; no completion claimed.
+- `[x] done — PASS`: verification actually passed, where that stage requires a test.
+- `[x] done — FAIL RECORDED`: permitted only for a baseline/test-execution stage whose full command finished with an actual failing result and evidence was retained. This means **execution recorded**, not validation passed. Fix/review the failure within authorised scope or stop as blocked; never silently accept it.
+- `[x] done — REVIEW/NO CHANGE`: read-only review or justified no-op completed with evidence. Do not use it for unexecuted tests.
+
+A checked box is not trusted on its own. It must have a corresponding entry in the checkpoint history and a verified branch commit containing the evidence or an exact repository-relative evidence reference. A successful Git push alone is not test evidence. No stage may be marked done based on guessed results or work in another checkout.
+
+## Queue — complete in order
+
+One invocation normally completes exactly one numbered stage, or one bounded S07 substep. Do not start the next stage in the same invocation unless Greg explicitly asks for another. For any longer stage, split into small, named substeps with the same evidence/checkpoint protocol.
+
+- [ ] **S00 — Confirm authorised isolated repo access; recover current local/remote branch and pending checkpoints; inspect branch, ancestry, working tree and Python/OS/SQLite versions. Read AGENTS and assignment/checkpoint register first** — pending.
+  - Self-check: Record exact starting SHA/status and that preserved branches were not modified; no credentials in output.
+- [ ] **S01 — Read current README, PROGRESS, NEXT-STEPS and TEST-RESULTS** — pending.
+  - Self-check: Record source revision and baseline/version/limitations in a short handoff. Distinguish historical 692 results from untested new branch.
+- [ ] **S02 — Read observation/provenance design and preservation contracts listed in assignment; split into substeps if necessary** — pending.
+  - Self-check: Summarise strict request contract, O01–O12 boundaries and prohibited changes. No source edits.
+- [ ] **S03 — Run unmodified baseline project checker, `python3 scripts/check_project.py`** — pending.
+  - Self-check: Actual exit code, output and tested revision.
+- [ ] **S04 — Run unmodified focused request suite, `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`** — pending.
+  - Self-check: Actual result, count, elapsed time, first failures, tested revision.
+- [ ] **S05 — Run unmodified full suite, `python3 -m unittest discover -s tests -v`** — pending.
+  - Self-check: Actual result/count/elapsed time and evidence that no source/test/fixture was edited before baseline. Preserve first failures.
+- [ ] **S06 — Review request parser and tests independently; produce a prioritised, reproducible defect/gap list** — pending.
+  - Self-check: For each candidate: code reference, reproduction or specific missing test, impact, proposed narrow action. No speculative rewrite.
+- [ ] **S07 — Address confirmed in-scope defects one at a time using child checkpoints below** — pending.
+  - Self-check: For each defect record failing case before correction, narrow fix, focused result, changed files and commit. If no defect, record justified no-change review. Out-of-scope defects are handed to Hal.
+- [ ] **S08 — Audit preservation: compare changed runtime, tests, fixtures and contracts with the exact partial base** — pending.
+  - Self-check: List changed files and confirm old formats/identities and fixtures untouched or report any unexpected drift as a blocker.
+- [ ] **S09 — Run final project checker** — pending.
+  - Self-check: Actual exit and result, at final candidate source revision.
+- [ ] **S10 — Run final focused request suite** — pending.
+  - Self-check: Actual exit, counts, result, final candidate source revision.
+- [ ] **S11 — Run final full regression suite** — pending.
+  - Self-check: Actual exit, counts, result, final candidate source revision. A failure blocks a successful handoff until corrected within scope or reported blocked.
+- [ ] **S12 — Review O01–O12 against design and create coverage matrix** — pending.
+  - Self-check: Mark request-admission evidence vs unimplemented observer/wrapper cases; never claim full O01–O12 passed.
+- [ ] **S13 — Freeze evidence, final branch review, next prompt and independent-review handoff** — pending.
+  - Self-check: Actual verification and short report; status becomes awaiting Hal review, or blocked with specific reason. Never merge or silently advance.
+
+### S07 child checkpoints (add only when a real finding exists)
+
+For each finding, use a stable identifier (e.g. D01) and add:
+
+- [ ] S07.D01.a — reproduce defect and add failing regression test; record first failure and checkpoint.
+- [ ] S07.D01.b — implement smallest request-admission correction and run focused test; record result and checkpoint.
+
+A deliberate failing test may be committed to this isolated branch as an explicitly labelled **unvalidated** checkpoint. Do not claim it passes. If a reproduction is disproved, retain the finding, actual evidence and no-change decision. Add D02, etc. only as needed; never combine unrelated fixes. If no defects are confirmed, S07 can close with a documented no-change review. Keep later final gates unchecked if candidate source changes; invalidate only affected evidence explicitly and record why.
+
+## Checkpoint protocol (mandatory)
+
+1. **Recover first:** confirm branch and `git status`. Inspect actual remote ref using the configured authorised remote. Compare local and remote ancestry without printing remote credentials. Read the last history entry and any local unfinished work before executing the next stage. If the local branch is clean and behind only, fast-forward to the verified assignment branch. If local is ahead from an interrupted push, inspect its commits and verify they are authorised stage checkpoints; safely push fast-forward only if the remote is still the expected ancestor. On divergence, unknown edits, wrong branch or unexpected remote changes, preserve everything and stop; do not merge, rebase, reset, clean, force-push, or discard.
+2. **Plan one small unit:** name the next unchecked stage/substep, expected outputs and relevant file scope. Record its in-progress status and started-at context before long work; keep partial edits safe. A logout/transport interruption may happen without warning. Use short commands, bounded reads and working-directory-local evidence files, not one long compound session.
+3. **Execute and self-check:** capture actual command output, exit code, test count and tested source revision. For commands whose output could be long, use a new repository-local ignored evidence file (never overwrite previous evidence); retain the exit code separately, not the exit status of a pipe or tail. Do not rerun a completed baseline merely because the model lost chat context. If no trustworthy completed result exists, rerun only the interrupted check and retain the prior attempt.
+4. **Save before advancing:** update this register (including exact next stage, status and history), append a concise progress/checkpoint note in `docs/PROGRESS.md`, preserve the necessary validation record linked from `docs/TEST-RESULTS.md` when relevant, and update the current continuation in `docs/NEXT-STEPS.md` as required by AGENTS.md. Commit stage changes and documentation together, with a descriptive message including task/stage ID. Save sanitized relevant evidence only; keep raw secrets, private service responses and unrelated output out of Git. Only add intended files; never indiscriminately stage unrelated user changes.
+5. **Verify remote:** push only `deepseek/observation-validation` with no force. Read back remote ref and compare it with the local commit SHA (and confirm untouched parent branches when feasible). A local commit is not a remote checkpoint; if push/readback fails, mark it local-only in the session report, retain the commit and stop. Do not manufacture a self-referential commit receipt; report the verified checkpoint SHA after the commit, and recover it from Git at the next session.
+6. **Stop:** report in a few lines: stage, observed result, evidence/checkpoint link or local-only SHA, blocker (if any) and exact next stage. Return control to Greg. When he says "continue", recover as above and perform only the next unchecked stage/substep. No automatic retries to hide failures, no bulk completion, no unbounded background work.
+
+### Lost connection / interrupted session
+
+AgentRouter connectivity may be lost after its retry limit. This file is the recovery source of truth, not the prior chat. A transport timeout is neither a test pass nor a test failure. On the next session, reconcile exact remote/local status, stage history, local evidence, any running or completed process and intended edits before restarting anything. If evidence proves a command completed, record the actual result instead of redoing it; if incomplete or uncertain, record the interruption and perform only the smallest missing action. Never assume an unpushed checkpoint was saved to GitHub. No changes to retry configuration, provider settings or credentials are part of this assignment.
+
+## Current history (append; do not erase earlier entries)
+
+### Coordination checkpoint — 2026-12-30
+
+- Created the stage register; all S00–S13 pending.
+- Prior assignment checkpoint `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
+- No DeepSeek execution yet; no runtime/test/fixture changes.
+- **Next:** S00.
+
+### Stage entry template (copy for each attempt)
+
+- Stage/substep ID and attempt:
+- Date/time and start/tested revision:
+- Action/command and observed exit/result:
+- First failures/interruptions and evidence path:
+- Files changed; compatibility notes:
+- Outcome: pending / in progress / interrupted / blocked / done — PASS / done — FAIL RECORDED / done — REVIEW/NO CHANGE
+- Exact next smallest action:
+- Owner decision required: yes/no; why:
+- Commit description; report remote verified SHA (or local-only SHA) after commit:
+
+## Resume prompt
+
+> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the private branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.

@@ -8,6 +8,10 @@
 
 This file is DeepSeek's stable entry point. The owner can direct DeepSeek to check out the working branch and read this file; the active assignment below defines the authorised scope. Do not infer permission to undertake another assignment from the project's broader backlog. Read and follow [AGENTS.md](../AGENTS.md) in addition to these task-specific limits. If a later assignment exists, use the current verified branch version of this file, not an old chat prompt.
 
+## 0. Mandatory staged execution and connectivity recovery
+
+Use [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md) as the persistent executable checklist and stage history. It is the authoritative stage queue for this assignment. The numbered stages divide the required reading, baseline verification, focused fixes, preservation and handoff into restartable units. Greg reports intermittent AgentRouter connection loss after retries, so complete **one next unchecked stage or one small child substep per invocation**, not the entire assignment at once. Reconcile local/remote evidence before each stage, record real results, check off only executed and verified steps, commit/push and read back the remote checkpoint; then stop and report the next stage. If interrupted or GitHub is unavailable, preserve local work and stop without claiming remote completion. Follow the checklist's status and recovery rules. Do not restart from scratch or retry completed stages without a documented reason. No provider configuration changes are authorised.
+
 ## 1. Mission and checkpoint
 
 Sentinel is a generic, evidence-first, offline monitoring integration lab, not a production SIEM. The goal of this assignment is to independently validate the partial version 0.0.11 request-admission code, identify concrete gaps, add justified regression tests and make narrow corrections where necessary. Hal will independently review the result before any integration.
@@ -67,7 +71,7 @@ Use the platform's equivalent Python executable if necessary and record that cho
 
 Keep the working tree focused. Commit meaningful changes incrementally on this private assignment branch, without force-pushing or merging other branches. Verify private repository visibility and the resulting remote ref/commit after push; report any unsaved work. Do not alter other branches.
 
-Maintain the assignment's status and checkpoints in this file; append exact observed results/first failures in `docs/PROGRESS.md` and an appropriate separate validation record (linked from `docs/TEST-RESULTS.md`, preserving historical records). Update `docs/NEXT-STEPS.md` on this branch with a current, exact continuation prompt if work remains. If complete, set status to **awaiting Hal review** and save a review handoff rather than silently advancing to the next backlog task. Include:
+Maintain the assignment status in this file and the actual stage checkboxes/history in [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md); append exact observed results/first failures in `docs/PROGRESS.md` and an appropriate separate validation record (linked from `docs/TEST-RESULTS.md`, preserving historical records). Update `docs/NEXT-STEPS.md` on this branch with a current, exact continuation prompt if work remains. If complete, set status to **awaiting Hal review** and save a review handoff rather than silently advancing to the next backlog task. Include:
 
 - Starting and final SHA, precise files changed, test commands/results/exit codes, exact first failures, repairs and limitations.
 - A summary of findings ranked by material impact, with reproducible cases or code references.
@@ -87,6 +91,6 @@ Greg must independently authorise the external model/provider to process this pr
 
 The assignment is complete only when the baseline and focused checks were attempted, all results and limitations are retained, any scoped fixes are tested, old semantics were preserved, and the private assignment branch is verified remotely (or a blocker is honestly recorded). Hal, not DeepSeek, makes the independent integration recommendation; Greg decides consequential changes. No merge to either preserved branch is permitted by this assignment.
 
-**Agent launch prompt**
+**Agent launch/resume prompt**
 
-> DeepSeek, work in the private repository https://github.com/gregvaneyk/Priory-Sentinel on branch deepseek/observation-validation. Check out that branch without discarding existing changes, read AGENTS.md and docs/DEEPSEEK-ASSIGNMENT.md, then follow the active assignment and its checkpoint/validation instructions. Do not work on main or our existing development branch. Stop at the review gate and report your verified branch/commit, test evidence and blockers to Greg for Hal's independent review.
+> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the private branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.
