@@ -1,0 +1,92 @@
+# DeepSeek — Sentinel development assignment
+
+**Status:** assigned; implementation/validation not started by DeepSeek.  
+**Assigned:** 2026-12-30.  
+**Task ID:** DS-SENT-001 — independent 0.0.11 request-admission validation.  
+**Owner:** Greg. **Architecture and integration reviewer:** Hal.  
+**Working branch:** `deepseek/observation-validation` only.
+
+This file is DeepSeek's stable entry point. The owner can direct DeepSeek to check out the working branch and read this file; the active assignment below defines the authorised scope. Do not infer permission to undertake another assignment from the project's broader backlog. Read and follow [AGENTS.md](../AGENTS.md) in addition to these task-specific limits. If a later assignment exists, use the current verified branch version of this file, not an old chat prompt.
+
+## 1. Mission and checkpoint
+
+Sentinel is a generic, evidence-first, offline monitoring integration lab, not a production SIEM. The goal of this assignment is to independently validate the partial version 0.0.11 request-admission code, identify concrete gaps, add justified regression tests and make narrow corrections where necessary. Hal will independently review the result before any integration.
+
+At assignment creation, the private repository had:
+
+- `main` at `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` (verified 0.0.10 baseline; leave unchanged).
+- `dev/execution-observation-request-20261213` at `3f4b56c91df9f5ef674df0e4fb36382ecc584be0` (six commits ahead of main; leave unchanged).
+- 692 previously executed passing 0.0.10 tests and recorded 90 installed-package gates. These are historical results, not proof that the partial branch passes.
+- Eleven unexecuted focused request-admission test methods in `tests/test_execution_observation_request.py`. The partial module `sentinel/execution_observation.py` implements only `parse_request`; source observation, invocation wrapper and result validation remain unimplemented. O01–O12 remain unexecuted as end-to-end observation cases.
+
+This assignment branch is derived from the exact partial checkpoint, with coordination documentation added. Verify current refs, branch ancestry and working tree before doing anything. Do not reset, clean, force checkout, overwrite user changes, or merge another branch to resolve drift. If the checkout is dirty or the branch/base has changed unexpectedly, record and preserve the evidence; ask Greg only where a safe resolution genuinely requires a decision. If Git authentication fails, report it rather than requesting that secrets be pasted into the conversation.
+
+## 2. Required reading
+
+Read these current files on the assignment branch before editing code:
+
+- [AGENTS.md](../AGENTS.md)
+- [README.md](../README.md)
+- [PROGRESS.md](PROGRESS.md)
+- [NEXT-STEPS.md](NEXT-STEPS.md)
+- [TEST-RESULTS.md](TEST-RESULTS.md)
+- [EXECUTION-OBSERVATION.md](EXECUTION-OBSERVATION.md)
+- [EXECUTION-PROVENANCE.md](EXECUTION-PROVENANCE.md)
+- [Same-process design and O01–O12](research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md)
+- [LIBRENMS-RECORDINGS.md](LIBRENMS-RECORDINGS.md)
+- [TIMESTAMP-COMPATIBILITY.md](TIMESTAMP-COMPATIBILITY.md), [MIGRATION-PREFIX.md](MIGRATION-PREFIX.md) and [LEDGER-CAPTURE.md](LEDGER-CAPTURE.md)
+
+The broader recorder implementation in the design/continuation documents is Hal's retained development scope, not an instruction to implement it here. This assignment stops at independent request-admission validation and narrow fixes.
+
+## 3. First execute the unmodified baseline
+
+Use an isolated local checkout and Python 3.11+ with the standard library. Before changing any runtime/test source, record exact HEAD, branch, clean/dirty status, Python/OS/SQLite versions, commands, exit codes, test counts and relevant output. Run at repository root:
+
+```bash
+git status --short --branch
+git rev-parse HEAD
+python3 --version
+python3 scripts/check_project.py
+python3 -m unittest discover -s tests -p test_execution_observation_request.py -v
+python3 -m unittest discover -s tests -v
+```
+
+Use the platform's equivalent Python executable if necessary and record that choice. Save first failures as they occur, even if fixed later. Do not turn prior recorded results into a claim about the current checkout. If a test, dependency or pinned oracle is unavailable, label it unexecuted/blocked with the exact reason rather than substituting another oracle or fabricating output.
+
+## 4. Review and improve the request admission only
+
+- Independently inspect `parse_request`, its exact schema, canonicalisation, duplicate-key rejection, raw/canonical limits, explicit synthetic provenance, operation/profile selection and producer-build declaration.
+- Exercise type-sensitive values (including Boolean/integer/float aliasing), malformed JSON, unknown/missing keys, bounded ASCII tokens, boundary cases, unexpected nested structures, and refusal of real/conflicting declarations using synthetic inputs only.
+- Verify malformed requests are safely refused with fixed, payload-free errors. Keep the existing documented request and old descriptor contracts unchanged; do not widen acceptance or infer missing provenance.
+- Write failing regression tests for independently reproduced defects before narrowly scoped corrections. Do not weaken, delete, skip or re-label old tests to make results pass.
+- Re-run focused tests and the full regression suite after corrections. Compare old runtime/fixtures and tests to the pinned base; report unexpected changes explicitly.
+- Review O01–O12 against the documented design and identify acceptance gaps or contradictions. Record a coverage matrix distinguishing current request admission, future observer/wrapper tests, and executed vs unexecuted cases. Do not implement or declare the full O01–O12 cases passing while the observer is absent.
+- Keep `main` and `dev/execution-observation-request-20261213` untouched, including history. Work only on the authorised DeepSeek branch; preserve old timestamp profiles, identities, receipts, ledger/prefix, bridge and producer descriptor formats. If a correction requires a change outside the request-admission module or new tests/documentation, stop and raise it for Hal rather than reshaping an established contract.
+
+## 5. Evidence and handover
+
+Keep the working tree focused. Commit meaningful changes incrementally on this private assignment branch, without force-pushing or merging other branches. Verify private repository visibility and the resulting remote ref/commit after push; report any unsaved work. Do not alter other branches.
+
+Maintain the assignment's status and checkpoints in this file; append exact observed results/first failures in `docs/PROGRESS.md` and an appropriate separate validation record (linked from `docs/TEST-RESULTS.md`, preserving historical records). Update `docs/NEXT-STEPS.md` on this branch with a current, exact continuation prompt if work remains. If complete, set status to **awaiting Hal review** and save a review handoff rather than silently advancing to the next backlog task. Include:
+
+- Starting and final SHA, precise files changed, test commands/results/exit codes, exact first failures, repairs and limitations.
+- A summary of findings ranked by material impact, with reproducible cases or code references.
+- Compatibility/preservation checks, branch link, and any unexecuted tests or blocked checks.
+- A precise recommendation for Hal's independent review, including O01–O12 gaps; do not imply production readiness.
+- A copy-ready next prompt and whether Greg must act, consistent with AGENTS.md.
+
+If you reach a context/time/resource limit, checkpoint partial work and report blockers honestly; do not claim success without evidence.
+
+## 6. Safety and operating boundaries
+
+The private repository contains synthetic development fixtures. Access only this isolated project and the tools necessary to run local tests. Do not inspect other repositories, home directories beyond the project, credentials (including Git/AgentRouter tokens), production data, campus systems, live logs or organisation-specific configuration. Do not connect to Wazuh, LibreNMS, Sophos, AD or any school endpoint. Do not collect or transmit telemetry, use real school identifiers in fixtures, send repository content to another service/provider, publish the repository, incur charges, or use hosted CI without Greg's specific approval. Do not add an AI dependency, runtime network calls or new dependencies to Sentinel. No deployments, public release, signatures/attestation claims, durable publishing, ledger integration, broad refactors or design changes are authorised.
+
+Greg must independently authorise the external model/provider to process this private source and use an appropriately isolated coding harness. This branch/file does not grant that permission or request credentials. If this is not established, pause and ask Greg before reading private source in that external provider session.
+
+## 7. Review gate
+
+The assignment is complete only when the baseline and focused checks were attempted, all results and limitations are retained, any scoped fixes are tested, old semantics were preserved, and the private assignment branch is verified remotely (or a blocker is honestly recorded). Hal, not DeepSeek, makes the independent integration recommendation; Greg decides consequential changes. No merge to either preserved branch is permitted by this assignment.
+
+**Agent launch prompt**
+
+> DeepSeek, work in the private repository https://github.com/gregvaneyk/Priory-Sentinel on branch deepseek/observation-validation. Check out that branch without discarding existing changes, read AGENTS.md and docs/DEEPSEEK-ASSIGNMENT.md, then follow the active assignment and its checkpoint/validation instructions. Do not work on main or our existing development branch. Stop at the review gate and report your verified branch/commit, test evidence and blockers to Greg for Hal's independent review.
