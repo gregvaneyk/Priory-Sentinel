@@ -584,9 +584,12 @@ It exited **1** with **703 tests in 90.073 seconds** and **FAILED
 `test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
 subtest `timestamp='2026-01-01T24:00:00Z'`: at
 `tests/test_replay_security.py:81`, `with self.assertRaises(ValueError)`
-reported `AssertionError: ValueError not raised`. Seven `ResourceWarning`
-messages about unclosed SQLite connections were interleaved with otherwise
-passing test lines; they were not reported as failures or errors. Environment:
+reported `AssertionError: ValueError not raised`. 86 `ResourceWarning:
+unclosed database` messages (172 `ResourceWarning` lines including the
+`Enable tracemalloc` follow-up) about SQLite connections were interleaved with
+otherwise passing test lines; they were not reported as failures or errors. An
+earlier summary counted seven interleaved test-result lines; that count was
+corrected in S07.D03.c. Environment:
 Python 3.14.4, SQLite 3.46.1, Linux Mint 27.
 
 Full sanitized output is retained as
@@ -627,7 +630,8 @@ request-admission acceptance or payload-disclosure defect was reproduced. The
 focused suite also passes with `-W error::ResourceWarning` (11 tests, 0.003s,
 OK).
 
-The seven SQLite `ResourceWarning`s are inherited test hygiene: ten test files
+The 86 SQLite `ResourceWarning: unclosed database` messages (172
+`ResourceWarning` lines) are inherited test hygiene: ten test files
 use `with sqlite3.connect(...)` without closing (the context manager commits or
 rolls back but does not close); runtime modules close connections explicitly in
 `finally` blocks. A clean reproduction of
@@ -697,3 +701,38 @@ failures/errors/skips, and all 22 methods reported `ok`. Environment: Python
 (SHA-256 `c4d537f9a1b5374f3a310fd56cbd0cb96d5accac62b6eadc4b7a57d2f4a6357c`).
 No first failure occurred; D01 and D02 were not addressed. S07.D03.b is done —
 PASS; next is S07.D03.c (run the full regression suite).
+
+## 2027-01-01 — S07.D03.b reconciliation and S07.D03.c full suite
+
+Greg pushed the local S07.D03.b checkpoint; remote
+`deepseek/observation-validation` is
+`bfb5e67b520838c089d40f372be19dbd48a1ea67`, independently verified by Hal.
+
+S07.D03.c ran the complete unmodified regression suite at that revision. A
+first invocation was interrupted before completion: its local output ended at
+16,384 bytes with no summary or exit code and was not used as a result. A second
+complete invocation exited **1** with **714 tests in 113.009 seconds** and
+**FAILED (failures=1)**, no errors or skips reported. The expected count of 714
+was met. The only failure is the known inherited Python 3.14 timestamp case
+`test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
+subtest `timestamp='2026-01-01T24:00:00Z'` at
+`tests/test_replay_security.py:81` (`ValueError not raised`). All 11 added
+S07.D03.a/b request tests passed. No unexpected failures were found.
+
+The run produced 86 `ResourceWarning: unclosed database` messages (172
+`ResourceWarning` lines including the `Enable tracemalloc` follow-up), matching
+S05. An earlier S05/S06 summary count of seven referred only to interleaved
+test-result lines; it is corrected here and in the S06 review record.
+
+Full sanitized output is retained as
+[deepseek-s07-d03c-full-suite-2027-01-01.txt](validation/deepseek-s07-d03c-full-suite-2027-01-01.txt)
+(987 lines, SHA-256
+`51e11d6452f9121af487bc19b91d9755f72d7d2b0efa3bd62b21429bc6990035`);
+metadata is in
+[deepseek-s07-d03c-full-suite-2027-01-01.json](validation/deepseek-s07-d03c-full-suite-2027-01-01.json).
+The raw local output SHA-256 is
+`9ed1440b79c561ece4561535ec4d564c4049b8db2336c6b3eb61b2bb7a21fb87`. Only the
+checkout absolute path and memory addresses were sanitized. No application
+code, test or fixture changed and no fix was attempted. S07.D03.c is done — FAIL
+RECORDED (known D01 failure remains); next is S08 (audit preservation against
+the exact partial base).

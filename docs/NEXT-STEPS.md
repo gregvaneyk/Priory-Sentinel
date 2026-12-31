@@ -158,7 +158,7 @@ This branch is a separate assignment from the partial execution-observation chec
 
 ## Resumable staged DeepSeek assignment (2026-12-30)
 
-Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 is remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 is remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 is remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a is remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b is complete locally (PASS); S07.D03.c is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
+Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 is remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 is remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 is remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a is remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b is remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c is complete locally (FAIL RECORDED); S08 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
 
 ## DeepSeek S00 checkpoint — 2026-12-31
 
@@ -248,8 +248,10 @@ in 90.073 seconds** and **FAILED (failures=1)**; no errors or skips were
 reported. The single failure is
 `test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
 subtest `timestamp='2026-01-01T24:00:00Z'` at `tests/test_replay_security.py:81`:
-`ValueError not raised`. Seven `ResourceWarning` messages about unclosed SQLite
-connections were interleaved with passing tests and were not failures/errors.
+`ValueError not raised`. 86 `ResourceWarning: unclosed database` messages
+(172 `ResourceWarning` lines) about SQLite connections were interleaved with
+passing tests and were not failures/errors. An earlier summary counted seven
+interleaved test-result lines; that count was corrected in S07.D03.c.
 Full sanitized evidence is in
 [validation/deepseek-s05-full-suite-2026-12-31.txt](validation/deepseek-s05-full-suite-2026-12-31.txt)
 and its metadata in the matching `.json` file. No runtime, test or fixture
@@ -327,6 +329,29 @@ passed in 0.024 seconds**, zero failures/errors/skips. Exact output is in
 [validation/deepseek-s07-d03b-focused-2026-12-31.txt](validation/deepseek-s07-d03b-focused-2026-12-31.txt).
 **Next: S07.D03.c** — run the full regression suite and record the actual
 result, count, elapsed time, failures and tested revision.
+The local S07.D03.b checkpoint is now remote-verified by Hal at
+`bfb5e67b520838c089d40f372be19dbd48a1ea67`.
+
+## DeepSeek S07.D03.c full-suite handoff — 2027-01-01
+
+S07.D03.c ran the complete unmodified `python3 -m unittest discover -s tests -v`
+at `bfb5e67b520838c089d40f372be19dbd48a1ea67`. A first invocation was
+interrupted before completion (no summary or exit code); the complete second
+invocation exited **1** with **714 tests in 113.009 seconds** and **FAILED
+(failures=1)**, no errors or skips reported. The expected count of 714 was met.
+The only failure is the known inherited Python 3.14 timestamp case
+`test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
+subtest `timestamp='2026-01-01T24:00:00Z'` at `tests/test_replay_security.py:81`
+(`ValueError not raised`). All 11 added S07.D03.a/b request tests passed and no
+unexpected failures were found. The run produced 86 unclosed-database
+`ResourceWarning` messages (172 `ResourceWarning` lines), matching S05; the
+earlier S05/S06 count of seven was corrected.
+
+Full sanitized output:
+[validation/deepseek-s07-d03c-full-suite-2027-01-01.txt](validation/deepseek-s07-d03c-full-suite-2027-01-01.txt),
+with metadata in the matching `.json` file. No application code, test or fixture
+changed and no fix was attempted. **Next: S08** — audit preservation against the
+exact partial base.
 
 ## Next Pro-mode prompt — current handoff
 

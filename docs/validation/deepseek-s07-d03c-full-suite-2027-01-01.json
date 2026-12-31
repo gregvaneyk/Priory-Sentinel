@@ -1,0 +1,44 @@
+{
+  "task": "DS-SENT-001",
+  "stage": "S07.D03.c",
+  "date": "2027-01-01",
+  "started": "2026-12-31T23:59:55+02:00",
+  "branch": "deepseek/observation-validation",
+  "tested_revision": "bfb5e67b520838c089d40f372be19dbd48a1ea67",
+  "command": "python3 -m unittest discover -s tests -v",
+  "exit_code": 1,
+  "tests_run": 714,
+  "elapsed_seconds_reported_by_unittest": 113.009,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "result": "FAILED (failures=1)",
+  "expected_tests": 714,
+  "failure": {
+    "test": "test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions",
+    "subtest": "timestamp='2026-01-01T24:00:00Z'",
+    "location": "tests/test_replay_security.py:81",
+    "observation": "ValueError not raised",
+    "classification": "known inherited Python 3.14 timestamp compatibility issue (D01); not introduced by S07.D03"
+  },
+  "unexpected_failures": [],
+  "warnings": {
+    "resource_warning_lines": 172,
+    "unclosed_database_warnings": 86,
+    "classification": "inherited test-helper SQLite connection hygiene (D02); same counts as S05"
+  },
+  "new_request_tests": "All 11 added S07.D03.a/b request tests passed in the full run.",
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "evidence": {
+    "sanitized_full_output": "docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.txt",
+    "sanitized_full_output_sha256": "51e11d6452f9121af487bc19b91d9755f72d7d2b0efa3bd62b21429bc6990035",
+    "raw_output_sha256_local_only": "9ed1440b79c561ece4561535ec4d564c4049b8db2336c6b3eb61b2bb7a21fb87",
+    "sanitization": "Replaced the local checkout absolute path with <repo> and memory addresses with <addr>; test results, failure traceback and summary are otherwise verbatim."
+  },
+  "interrupted_attempt": "A first invocation of the same command was interrupted before completion; its local output ended at 16,384 bytes with no summary or exit code and was not used as a result. The complete second invocation is the evidence recorded here.",
+  "notes": "Unmodified full-suite execution; no application code, test or fixture was changed and no fix was attempted in S07.D03.c."
+}

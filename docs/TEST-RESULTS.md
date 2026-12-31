@@ -307,3 +307,13 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   in 0.024 seconds**, exit 0, zero failures/errors/skips, at
   `8d0afd3d8b3928a958de1429ce80b68aa4222244`. The request parser and existing
   tests were not modified; D01/D02 were not addressed.
+- [S07.D03.c full-suite regression](validation/deepseek-s07-d03c-full-suite-2027-01-01.txt)
+  and [metadata](validation/deepseek-s07-d03c-full-suite-2027-01-01.json): the
+  complete unmodified suite at `bfb5e67b520838c089d40f372be19dbd48a1ea67` ran
+  **714 tests in 113.009 seconds**, exited 1, and recorded **one failure** — the
+  known inherited Python 3.14 timestamp case
+  `test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
+  (`timestamp='2026-01-01T24:00:00Z'`). All 11 added request tests passed; no
+  unexpected failures were found. The run also produced 86 unclosed-database
+  `ResourceWarning` messages (172 `ResourceWarning` lines), matching S05. This
+  is execution evidence, not a validation pass; D01/D02 remain open.

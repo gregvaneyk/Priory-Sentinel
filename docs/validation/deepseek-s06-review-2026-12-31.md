@@ -132,9 +132,12 @@ confirmed parser behaviors untested (see D03).
 
 ## 5. SQLite `ResourceWarning` investigation
 
-The S05 full-suite output contains seven `ResourceWarning: unclosed database`
-messages interleaved with otherwise passing tests. The warnings are **test
-hygiene**, not an observed runtime leak in the request-admission code:
+The S05 full-suite output contains 86 `ResourceWarning: unclosed database`
+messages (172 `ResourceWarning` lines including the `Enable tracemalloc`
+follow-up) interleaved with otherwise passing tests. An earlier S06 summary
+counted only seven interleaved test-result lines; that count was incomplete and
+is corrected here. The warnings are **test hygiene**, not an observed runtime
+leak in the request-admission code:
 
 - `sentinel/` has no `with sqlite3.connect(...)` pattern. Its SQLite helpers
   explicitly close connections in `finally` blocks (for example
