@@ -736,3 +736,40 @@ checkout absolute path and memory addresses were sanitized. No application
 code, test or fixture changed and no fix was attempted. S07.D03.c is done — FAIL
 RECORDED (known D01 failure remains); next is S08 (audit preservation against
 the exact partial base).
+
+## 2027-01-01 — Hal recovery, S07 remote reconciliation and S08 authorisation
+
+Hal independently verified the remote refs and complete, non-truncated Git
+trees via the GitHub connector on 2027-01-01. Main `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and the original partial dev branch `3f4b56c91df9f5ef674df0e4fb36382ecc584be0` remain unchanged. S07.D03.c commit
+`5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` has parent `bfb5e67b520838c089d40f372be19dbd48a1ea67`
+(the tested revision) and changes only eight documentation/evidence files.
+The 987-line sanitized full-suite log read back from GitHub has SHA-256
+`51e11d6452f9121af487bc19b91d9755f72d7d2b0efa3bd62b21429bc6990035`;
+Git blob `e5739e5dd9f7a8bd5801ecac586f1d4e615ea6b0` matches the retrieved bytes.
+The saved output confirms 714 tests in 113.009s, one D01 failure, all 22
+request-admission methods marked ok, 86 unclosed-database warnings and 172
+ResourceWarning lines. Exit 1 is retained from the metadata; the interrupted
+first attempt is not a result. No new test execution by Hal is claimed.
+
+Preliminary remote-tree comparison of the exact partial base (303 blobs) to
+the S07.D03.c head (318 blobs) confirms 19 changed paths: 15 additions and
+4 modifications, no removals; the only non-documentation change is 160
+insertions and zero deletions in `tests/test_execution_observation_request.py`.
+The parser, fixtures, older runtime/tests and the substantive contract files
+match their original Git blob IDs and modes. The original 11 test methods
+remain present and the file contains 22 test methods. This is Hal's remote
+readback, not DeepSeek's S08 independent local audit. Direct Git transport in
+Hal's current environment failed (exit 128, TLS certificate verification);
+the connector provided the exact remote objects without bypassing TLS.
+Repository visibility is public as explicitly recorded by Greg on 2026-12-31;
+no visibility change, live access or provider invocation was made.
+
+S07 is closed within the approved D03 coverage scope. D01 is retained for Hal's
+separate focused compatibility branch, D02 for separate test maintenance, D04
+requires no change. S08 is not checked off by this remote verification: DeepSeek
+must independently compare the exact local candidate against the original partial
+base and record its findings before S09 is authorised. Neither preserved branch
+was moved. No merge, runtime/source/test/fixture edits, observer implementation
+or new test results. No O01–O12 execution claim. The exact S08 launch/resume prompt
+is stored in NEXT-STEPS; Greg runs one stage and pushes the resulting checkpoint,
+then Hal verifies it.

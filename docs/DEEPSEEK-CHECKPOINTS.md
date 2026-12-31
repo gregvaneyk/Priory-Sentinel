@@ -2,7 +2,7 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c complete locally (FAIL RECORDED); later execution stages remain unchecked.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c remote-verified by Hal at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` (FAIL RECORDED); S07 closed within approved D03 scope (no application-code correction; D01/D02 remain open); later execution stages remain unchecked.  
 **Next:** S08 — audit preservation against the exact partial base.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
@@ -37,7 +37,7 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
   - Self-check: Actual result/count/elapsed time and evidence that no source/test/fixture was edited before baseline. Preserve first failures.
 - [x] **S06 — Review request parser and tests independently; produce a prioritised, reproducible defect/gap list** — done — REVIEW/NO CHANGE (read-only review at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; reproduced inherited Python 3.14 timestamp failure; no request-admission defect; D01-D04 recorded with evidence; no source/test/fixture change; see history and [review](validation/deepseek-s06-review-2026-12-31.md)).
   - Self-check: For each candidate: code reference, reproduction or specific missing test, impact, proposed narrow action. No speculative rewrite.
-- [ ] **S07 — Address confirmed in-scope defects one at a time using child checkpoints below** — in progress; S07.D03.a-c complete; D01/D02 are outside request-admission scope and remain for Hal.
+- [x] **S07 — Address confirmed in-scope defects one at a time using child checkpoints below** — done — REVIEW/NO CHANGE to application code (approved D03 test-only coverage complete; D03.a/b focused PASS; D03.c full suite FAIL RECORDED; remote-verified at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`). D01 remains Hal's separate focused compatibility task, D02 remains deferred test maintenance, D04 no change. This is not a full regression pass.
   - Self-check: For each defect record failing case before correction, narrow fix, focused result, changed files and commit. If no defect, record justified no-change review. Out-of-scope defects are handed to Hal.
 - [ ] **S08 — Audit preservation: compare changed runtime, tests, fixtures and contracts with the exact partial base** — pending.
   - Self-check: List changed files and confirm old formats/identities and fixtures untouched or report any unexpected drift as a blocker.
@@ -54,26 +54,23 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
 
 ### S07 child checkpoints (add only when a real finding exists)
 
-For each finding, use a stable identifier (e.g. D01) and add:
-
-- [ ] S07.D01.a — reproduce defect and add failing regression test; record first failure and checkpoint.
-- [ ] S07.D01.b — implement smallest request-admission correction and run focused test; record result and checkpoint.
+The following child-stage pattern is illustrative only for confirmed *in-scope* defects: reproduce/add failing regression, then implement smallest correction/run focused test. D01 and D02 are not scheduled children of this assignment and remain open outside it.
 
 Approved D03 test-coverage child checkpoints:
 
 - [x] S07.D03.a — add regression tests covering malformed JSON, non-finite values, invalid UTF-8, excessive nesting, duplicate nested keys and non-bytes input; run the focused suite and record the actual results — done — PASS (2026-12-31; 17 focused tests in 0.008s at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; see history).
 - [x] S07.D03.b — add regression tests covering valid declared producer builds, invalid build structures, Boolean/float aliases, leading/trailing whitespace and BOM handling; run the focused suite and record the actual results — done — PASS (2026-12-31; 22 focused tests in 0.024s at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; see history).
-- [x] S07.D03.c — run the full regression suite and record the actual results — done — FAIL RECORDED (2027-01-01; 714 tests in 113.009s at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; only the known inherited timestamp failure; no unexpected failures; see history).
+- [x] S07.D03.c — run the full regression suite and record the actual results — done — FAIL RECORDED (2027-01-01; 714 tests in 113.009s at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; only the known inherited timestamp failure; no unexpected failures; remote-verified by Hal at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`; see history).
 
 A deliberate failing test may be committed to this isolated branch as an explicitly labelled **unvalidated** checkpoint. Do not claim it passes. If a reproduction is disproved, retain the finding, actual evidence and no-change decision. Add D02, etc. only as needed; never combine unrelated fixes. If no defects are confirmed, S07 can close with a documented no-change review. Keep later final gates unchecked if candidate source changes; invalidate only affected evidence explicitly and record why.
 
 ## Checkpoint protocol (mandatory)
 
-1. **Recover first:** confirm branch and `git status`. Inspect actual remote ref using the configured authorised remote. Compare local and remote ancestry without printing remote credentials. Read the last history entry and any local unfinished work before executing the next stage. If the local branch is clean and behind only, fast-forward to the verified assignment branch. If local is ahead from an interrupted push, inspect its commits and verify they are authorised stage checkpoints; safely push fast-forward only if the remote is still the expected ancestor. On divergence, unknown edits, wrong branch or unexpected remote changes, preserve everything and stop; do not merge, rebase, reset, clean, force-push, or discard.
+1. **Recover first:** confirm branch and `git status`. Inspect actual remote ref using the configured authorised remote. Compare local and remote ancestry without printing remote credentials. Read the last history entry and any local unfinished work before executing the next stage. If the local branch is clean and behind only, fast-forward to the verified assignment branch. If local is ahead from an interrupted push, inspect its commits and verify they are authorised stage checkpoints; preserve the local commit and request Greg's authenticated non-forced push only if the remote is still the expected ancestor. On divergence, unknown edits, wrong branch or unexpected remote changes, preserve everything and stop; do not merge, rebase, reset, clean, force-push, or discard.
 2. **Plan one small unit:** name the next unchecked stage/substep, expected outputs and relevant file scope. Record its in-progress status and started-at context before long work; keep partial edits safe. A logout/transport interruption may happen without warning. Use short commands, bounded reads and working-directory-local evidence files, not one long compound session.
 3. **Execute and self-check:** capture actual command output, exit code, test count and tested source revision. For commands whose output could be long, use a new repository-local ignored evidence file (never overwrite previous evidence); retain the exit code separately, not the exit status of a pipe or tail. Do not rerun a completed baseline merely because the model lost chat context. If no trustworthy completed result exists, rerun only the interrupted check and retain the prior attempt.
 4. **Save before advancing:** update this register (including exact next stage, status and history), append a concise progress/checkpoint note in `docs/PROGRESS.md`, preserve the necessary validation record linked from `docs/TEST-RESULTS.md` when relevant, and update the current continuation in `docs/NEXT-STEPS.md` as required by AGENTS.md. Commit stage changes and documentation together, with a descriptive message including task/stage ID. Save sanitized relevant evidence only; keep raw secrets, private service responses and unrelated output out of Git. Only add intended files; never indiscriminately stage unrelated user changes.
-5. **Verify remote:** push only `deepseek/observation-validation` with no force. Read back remote ref and compare it with the local commit SHA (and confirm untouched parent branches when feasible). A local commit is not a remote checkpoint; if push/readback fails, mark it local-only in the session report, retain the commit and stop. Do not manufacture a self-referential commit receipt; report the verified checkpoint SHA after the commit, and recover it from Git at the next session.
+5. **Verify remote:** Greg performs the authenticated non-forced push of only `deepseek/observation-validation`; Hal independently reads back the remote ref, compares it with the local commit SHA and confirms preserved branches when feasible. DeepSeek reports the local commit and stops for this verification. A local commit is not a remote checkpoint; if push/readback fails, mark it local-only in the session report, retain the commit and stop. Do not manufacture a self-referential commit receipt; report the verified checkpoint SHA after the commit, and recover it from Git at the next session.
 6. **Stop:** report in a few lines: stage, observed result, evidence/checkpoint link or local-only SHA, blocker (if any) and exact next stage. Return control to Greg. When he says "continue", recover as above and perform only the next unchecked stage/substep. No automatic retries to hide failures, no bulk completion, no unbounded background work.
 
 ### Lost connection / interrupted session
@@ -235,6 +232,36 @@ Development checks passed. Run the unittest suite separately; no VM or CI execut
 - Owner decision required: no for S07.D03.c; D01 remains for Hal's review and D02 remains test-only hygiene outside this stage.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S07.D03.c: record full-suite regression evidence`; Greg handles the authenticated push.
 
+### Hal reconciliation — 2027-01-01 (S07 closure; S08 not started by DeepSeek)
+
+Hal independently verified the remote refs and complete, non-truncated Git
+trees via the GitHub connector on 2027-01-01. Main `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and the original partial dev branch `3f4b56c91df9f5ef674df0e4fb36382ecc584be0` remain unchanged. S07.D03.c commit
+`5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` has parent `bfb5e67b520838c089d40f372be19dbd48a1ea67`
+(the tested revision) and changes only eight documentation/evidence files.
+The 987-line sanitized full-suite log read back from GitHub has SHA-256
+`51e11d6452f9121af487bc19b91d9755f72d7d2b0efa3bd62b21429bc6990035`;
+Git blob `e5739e5dd9f7a8bd5801ecac586f1d4e615ea6b0` matches the retrieved bytes.
+The saved output confirms 714 tests in 113.009s, one D01 failure, all 22
+request-admission methods marked ok, 86 unclosed-database warnings and 172
+ResourceWarning lines. Exit 1 is retained from the metadata; the interrupted
+first attempt is not a result. No new test execution by Hal is claimed.
+
+Preliminary remote-tree comparison of the exact partial base (303 blobs) to
+the S07.D03.c head (318 blobs) confirms 19 changed paths: 15 additions and
+4 modifications, no removals; the only non-documentation change is 160
+insertions and zero deletions in `tests/test_execution_observation_request.py`.
+The parser, fixtures, older runtime/tests and the substantive contract files
+match their original Git blob IDs and modes. The original 11 test methods
+remain present and the file contains 22 test methods. This is Hal's remote
+readback, not DeepSeek's S08 independent local audit. Direct Git transport in
+Hal's current environment failed (exit 128, TLS certificate verification);
+the connector provided the exact remote objects without bypassing TLS.
+Repository visibility is public as explicitly recorded by Greg on 2026-12-31;
+no visibility change, live access or provider invocation was made.
+
+- Outcome: S07.D03.c remote-verified — FAIL RECORDED; S07 complete within authorised D03 scope, no application-code correction. D01/D02 remain outstanding; D01 must not be fixed on this branch. D04 no change.
+- Next authorised stage: S08 only. Greg starts DeepSeek with the exact prompt in NEXT-STEPS and performs the authenticated push; Hal independently verifies S08 before S09 is authorised. No further stage was executed.
+
 ### Stage entry template (copy for each attempt)
 
 - Stage/substep ID and attempt:
@@ -249,4 +276,4 @@ Development checks passed. Run the unittest suite separately; no VM or CI execut
 
 ## Resume prompt
 
-> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the assignment branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.
+> DeepSeek, resume DS-SENT-001 on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md at the latest verified remote head; preserve unfinished work. If your local branch is clean and only behind, fast-forward it to the verified remote head; stop on divergence or unexpected changes. S07.D03.c is remote-verified at 5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452 and S07 is closed within approved D03 scope. Execute ONLY S08 — the independent preservation audit against exact original partial base 3f4b56c91df9f5ef674df0e4fb36382ecc584be0. Record git status, start HEAD, preserved remote refs, ancestry (git merge-base --is-ancestor), the full git diff --name-status and --numstat, and the actual test-file diff against the pinned base, including exits. Verify that every runtime, fixture, metadata, old contract and original test method is unchanged except the approved additions to tests/test_execution_observation_request.py and coordination/validation documentation. Verify the 11 original tests remain intact and 11 new tests were added; list any unexpected drift and stop if found. Retain evidence in docs/validation, record actual results in DEEPSEEK-CHECKPOINTS.md, PROGRESS.md, TEST-RESULTS.md and NEXT-STEPS.md, update assignment status, and commit only the intended S08 evidence/docs. Report local commit SHA, branch, and exact next stage S09; stop for Greg to perform the authenticated non-forced push and Hal to independently verify the remote commit. No S09 run, D01 timestamp fix, D02 SQLite cleanup, observer implementation, source/test/fixture edit, merge, force-push, provider/production change or assertion of O01–O12 completion.

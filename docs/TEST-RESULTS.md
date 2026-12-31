@@ -317,3 +317,13 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   unexpected failures were found. The run also produced 86 unclosed-database
   `ResourceWarning` messages (172 `ResourceWarning` lines), matching S05. This
   is execution evidence, not a validation pass; D01/D02 remain open.
+
+- **Hal remote evidence reconciliation, 2027-01-01:** S07.D03.c checkpoint
+  [`5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`](https://github.com/gregvaneyk/Priory-Sentinel/commit/5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452)
+  verified as the assignment branch head, direct child of the tested revision
+  `bfb5e67b520838c089d40f372be19dbd48a1ea67`. The retrieved 987-line log matches
+  the metadata SHA-256 and Git blob exactly; all 22 request tests marked ok,
+  one D01 failure, 86 unclosed-database warnings. No new execution; full suite
+  remains FAIL RECORDED. S07 is complete within authorised D03 test-only scope;
+  D01 and D02 remain outstanding. S08 remains pending for DeepSeek's independent
+  preservation audit. See the checkpoint register for the remote comparison.
