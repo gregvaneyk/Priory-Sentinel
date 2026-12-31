@@ -300,3 +300,10 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   tests in 0.008 seconds**, exit 0, zero failures/errors/skips, at
   `eee5f42eaab3d81642fb48e380b3920ece5d357b`. The request parser and existing
   tests were not modified.
+- [S07.D03.b focused request suite](validation/deepseek-s07-d03b-focused-2026-12-31.txt):
+  five further regression methods cover both valid declared producer-build
+  fixtures, invalid build structures, Boolean/float aliases, leading/trailing
+  JSON whitespace and UTF-8 BOM handling. The focused suite passed **22 tests
+  in 0.024 seconds**, exit 0, zero failures/errors/skips, at
+  `8d0afd3d8b3928a958de1429ce80b68aa4222244`. The request parser and existing
+  tests were not modified; D01/D02 were not addressed.

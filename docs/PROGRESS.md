@@ -669,4 +669,31 @@ failures/errors/skips, and every method reported `ok`. Environment: Python
 (SHA-256 `72f3664ea07ed33b95de1cffe1ebaa034a2db9357250b4dcfce633a0b7de6652`).
 No first failure occurred; the added tests are coverage additions that pass on
 the current parser. D01 and D02 were not touched. S07.D03.a is done — PASS;
-next is S07.D03.b (run the full regression suite).
+next is S07.D03.b (remaining D03 test coverage; the full regression run moved to
+S07.D03.c).
+
+## 2026-12-31 — S07.D03.a reconciliation and S07.D03.b build/alias regressions
+
+Greg pushed the local S07.D03.a checkpoint; remote
+`deepseek/observation-validation` is
+`8d0afd3d8b3928a958de1429ce80b68aa4222244`, independently verified by Hal.
+
+S07.D03.b added five regression methods to
+`tests/test_execution_observation_request.py` covering both valid declared
+producer-build fixtures, invalid build structures (non-dict builds, unknown
+extra keys, missing declared keys, wrong evidence kind, wrong profile, wrong
+inventory digest and wrong inventory shape), Boolean/float aliases in module
+bytes, inventory schema version, `git_dirty`, distribution bytes and
+environment labels, leading/trailing JSON whitespace acceptance and UTF-8 BOM
+refusal. The request parser was not modified and all existing tests were left
+unchanged.
+
+The focused command
+`python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`
+exited **0** with **22 tests passed in 0.024 seconds**, zero
+failures/errors/skips, and all 22 methods reported `ok`. Environment: Python
+3.14.4, SQLite 3.46.1, Linux Mint 27. Exact output is retained as
+[deepseek-s07-d03b-focused-2026-12-31.txt](validation/deepseek-s07-d03b-focused-2026-12-31.txt)
+(SHA-256 `c4d537f9a1b5374f3a310fd56cbd0cb96d5accac62b6eadc4b7a57d2f4a6357c`).
+No first failure occurred; D01 and D02 were not addressed. S07.D03.b is done —
+PASS; next is S07.D03.c (run the full regression suite).

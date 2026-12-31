@@ -13,6 +13,10 @@ from sentinel.execution_provenance import ProvenanceError
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "fixtures" / "execution-observation" / "request.json"
+DECLARED_BUILDS = (
+    ROOT / "fixtures" / "execution-provenance" / "complete.declared-a.json",
+    ROOT / "fixtures" / "execution-provenance" / "complete.declared-b.json",
+)
 
 
 class RequestAdmissionTests(unittest.TestCase):
@@ -156,6 +160,100 @@ class RequestAdmissionTests(unittest.TestCase):
                     parse_request(value)
                 self.assertEqual(
                     caught.exception.code, "observation_request_bytes_limit"
+                )
+
+    def test_valid_declared_producer_builds_accepted(self):
+        for path in DECLARED_BUILDS:
+            declared = json.loads(path.read_text())["build"]
+            modified = deepcopy(self.request)
+            modified["producer_build"] = declared
+            with self.subTest(fixture=path.name):
+                parsed = parse_request(self.encode(modified))
+                self.assertEqual(parsed["producer_build"], declared)
+
+    def test_invalid_build_structures_refused(self):
+        declared = json.loads(DECLARED_BUILDS[0].read_text())["build"]
+        cases = [
+            ("list", [], "build_schema_invalid"),
+            ("none", None, "build_schema_invalid"),
+            ("string", "unknown", "build_schema_invalid"),
+            ("unknown-extra", {"status": "unknown", "extra": 1},
+             "build_schema_invalid"),
+            ("declared-missing", {"status": "declared"},
+             "build_schema_invalid"),
+            ("declared-extra", {**declared, "extra": 1},
+             "build_schema_invalid"),
+        ]
+        wrong_kind = deepcopy(declared)
+        wrong_kind["evidence_kind"] = "other"
+        cases.append(("wrong-evidence-kind", wrong_kind,
+                      "build_evidence_unsupported"))
+        wrong_profile = deepcopy(declared)
+        wrong_profile["inventory"]["profile"] = "other"
+        cases.append(("wrong-profile", wrong_profile,
+                      "inventory_profile_unsupported"))
+        wrong_digest = deepcopy(declared)
+        wrong_digest["inventory_sha256"] = "0" * 64
+        cases.append(("wrong-inventory-digest", wrong_digest,
+                      "inventory_digest_mismatch"))
+        wrong_inventory = deepcopy(declared)
+        wrong_inventory["inventory"] = []
+        cases.append(("wrong-inventory-shape", wrong_inventory,
+                      "inventory_schema_invalid"))
+        for label, build, expected in cases:
+            modified = deepcopy(self.request)
+            modified["producer_build"] = build
+            with self.subTest(case=label):
+                self.assertEqual(
+                    self.rejection_code(self.encode(modified)), expected
+                )
+
+    def test_build_boolean_and_float_aliases_refused(self):
+        declared = json.loads(DECLARED_BUILDS[0].read_text())["build"]
+        cases = []
+        module_bytes = declared["inventory"]["modules"][0]["bytes"]
+        for label, value in (("true", True), ("float", float(module_bytes))):
+            build = deepcopy(declared)
+            build["inventory"]["modules"][0]["bytes"] = value
+            cases.append((f"module-bytes-{label}", build, "module_bytes_limit"))
+        for label, value in (("true", True), ("float", 1.0)):
+            build = deepcopy(declared)
+            build["inventory"]["schema_version"] = value
+            cases.append((f"inventory-version-{label}", build,
+                          "inventory_schema_unsupported"))
+        for label, value in (("zero", 0), ("one", 1)):
+            build = deepcopy(declared)
+            build["git_dirty"] = value
+            cases.append((f"git-dirty-{label}", build, "build_schema_invalid"))
+        for label, value in (("true", True), ("float", 1.0)):
+            build = deepcopy(declared)
+            build["distribution"] = {
+                "kind": "wheel", "bytes": value, "sha256": "a" * 64,
+            }
+            cases.append((f"distribution-bytes-{label}", build,
+                          "distribution_bytes_limit"))
+        build = deepcopy(declared)
+        build["environment"]["python_version"] = True
+        cases.append(("environment-label-bool", build,
+                      "environment_label_invalid"))
+        for label, build, expected in cases:
+            modified = deepcopy(self.request)
+            modified["producer_build"] = build
+            with self.subTest(case=label):
+                self.assertEqual(
+                    self.rejection_code(self.encode(modified)), expected
+                )
+
+    def test_leading_and_trailing_whitespace_accepted(self):
+        raw = b" \t\r\n" + self.raw + b"\r\n\t "
+        self.assertEqual(parse_request(raw), self.request)
+
+    def test_utf8_bom_refused(self):
+        for raw in (b"\xef\xbb\xbf" + self.raw,
+                    b" " + b"\xef\xbb\xbf" + self.raw):
+            with self.subTest(raw=raw[:4]):
+                self.assertEqual(
+                    self.rejection_code(raw), "observation_request_json_invalid"
                 )
 
 

@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a complete locally (PASS); later execution stages remain unchecked.  
-**Next:** S07.D03.b — run the full regression suite and record the actual results.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b complete locally (PASS); later execution stages remain unchecked.  
+**Next:** S07.D03.c — run the full regression suite and record the actual results.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -62,7 +62,8 @@ For each finding, use a stable identifier (e.g. D01) and add:
 Approved D03 test-coverage child checkpoints:
 
 - [x] S07.D03.a — add regression tests covering malformed JSON, non-finite values, invalid UTF-8, excessive nesting, duplicate nested keys and non-bytes input; run the focused suite and record the actual results — done — PASS (2026-12-31; 17 focused tests in 0.008s at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; see history).
-- [ ] S07.D03.b — run the full regression suite and record the actual results — pending.
+- [x] S07.D03.b — add regression tests covering valid declared producer builds, invalid build structures, Boolean/float aliases, leading/trailing whitespace and BOM handling; run the focused suite and record the actual results — done — PASS (2026-12-31; 22 focused tests in 0.024s at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; see history).
+- [ ] S07.D03.c — run the full regression suite and record the actual results — pending.
 
 A deliberate failing test may be committed to this isolated branch as an explicitly labelled **unvalidated** checkpoint. Do not claim it passes. If a reproduction is disproved, retain the finding, actual evidence and no-change decision. Add D02, etc. only as needed; never combine unrelated fixes. If no defects are confirmed, S07 can close with a documented no-change review. Keep later final gates unchecked if candidate source changes; invalidate only affected evidence explicitly and record why.
 
@@ -207,6 +208,19 @@ Development checks passed. Run the unittest suite separately; no VM or CI execut
 - Exact next smallest action: S07.D03.b — run the full regression suite and record the actual result, count, elapsed time, failures and tested revision.
 - Owner decision required: no; D03 test-coverage improvements were approved by Greg/Hal.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S07.D03.a: add request-admission malformed-input regressions`; Greg handles the authenticated push.
+- Reconciliation 2026-12-31: Greg pushed the local S07.D03.a checkpoint; remote `deepseek/observation-validation` is `8d0afd3d8b3928a958de1429ce80b68aa4222244`, and Hal independently verified S07.D03.a at that remote commit.
+
+### S07.D03.b — 2026-12-31 (attempt 1)
+
+- Stage/substep ID and attempt: S07.D03.b, attempt 1 (remaining approved D03 test-coverage child checkpoint; the full regression run was moved to S07.D03.c).
+- Date/time and start/tested revision: 2026-12-31; started at clean `8d0afd3d8b3928a958de1429ce80b68aa4222244`, matching remote; remote `main` remained `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote `dev/execution-observation-request-20261213` remained `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`.
+- Action/command and observed exit/result: added five regression methods to `tests/test_execution_observation_request.py` covering both valid declared producer-build fixtures, invalid build structures, Boolean/float aliases in build fields, leading/trailing JSON whitespace acceptance and UTF-8 BOM refusal. The request parser was not modified and all existing tests were left unchanged. `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v` exited **0** with **22 tests passed in 0.024 seconds**, zero failures/errors/skips; all 22 methods reported `ok`. Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27. Exact output: `docs/validation/deepseek-s07-d03b-focused-2026-12-31.txt` (SHA-256 `c4d537f9a1b5374f3a310fd56cbd0cb96d5accac62b6eadc4b7a57d2f4a6357c`).
+- First failures/interruptions and evidence path: none; the added tests pass on the current parser and are coverage additions. D01 (timestamp) and D02 (test SQLite hygiene) were not addressed.
+- Files changed; compatibility notes: `tests/test_execution_observation_request.py` plus documentation/evidence only. No parser, existing-test, fixture or preserved-branch change.
+- Outcome: done — PASS.
+- Exact next smallest action: S07.D03.c — run the full regression suite and record the actual result, count, elapsed time, failures and tested revision.
+- Owner decision required: no; D03 test-coverage improvements were approved by Greg/Hal.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S07.D03.b: add declared-build and alias regressions`; Greg handles the authenticated push.
 
 ### Stage entry template (copy for each attempt)
 
