@@ -451,3 +451,27 @@ handoff). A local S00 checkpoint commit was created, but pushing to GitHub faile
 with exit 128 because this environment has no Git credentials; the checkpoint is
 local-only and was not remotely verified. Full command evidence is in
 [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md).
+
+## 2026-12-31 — S00 reconciliation and S01 baseline reading
+
+Greg pushed the local S00 checkpoint; remote
+`deepseek/observation-validation` is now
+`81a4209dee86bf808bae676a5b2fbfd55969c0fc`, independently verified by Hal.
+The earlier push failure is retained above and no work was lost. Remote `main`
+(`c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58`) and
+`dev/execution-observation-request-20261213`
+(`3f4b56c91df9f5ef674df0e4fb36382ecc584be0`) remain unchanged.
+
+S01 read `README.md`, `docs/PROGRESS.md`, `docs/NEXT-STEPS.md` and
+`docs/TEST-RESULTS.md` at `81a4209...`; the working tree stayed clean. The
+README and `pyproject.toml` declare version **0.0.10**. The latest recorded
+validation is the 2026-12-13 0.0.10 baseline on Python 3.12.16, SQLite 3.53.1,
+Linux x86_64: **692 tests in 34.762 seconds**, 90 installed-package gates
+through 104 commands, four pinned-reference and 28 current historical checks,
+128-MiB raw/canonical bounds and 89 frozen inputs. Those results are historical
+main evidence, not a fresh execution of this partial 0.0.11 branch. `PROGRESS.md`
+and `NEXT-STEPS.md` explicitly keep the eleven focused request-admission tests
+and O01-O12 **unexecuted**. The current environment is Python 3.14.4, Linux Mint
+27, SQLite 3.46.1. S01 was read-only: no tests ran and no runtime, test or
+fixture file changed. Next: S02 — read the observation/provenance design and
+preservation contracts listed in the assignment.

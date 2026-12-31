@@ -1,6 +1,6 @@
 # DeepSeek — Sentinel development assignment
 
-**Status:** in progress; S00 execution verified locally on 2026-12-31, remote checkpoint blocked (no Git credentials); next stage S01 after checkpoint sync.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 complete locally (read-only); next stage S02.  
 **Assigned:** 2026-12-30.  
 **Task ID:** DS-SENT-001 — independent 0.0.11 request-admission validation.  
 **Owner:** Greg. **Architecture and integration reviewer:** Hal.  
