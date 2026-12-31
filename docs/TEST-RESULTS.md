@@ -293,3 +293,10 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   change and the inherited 0.0.10 baseline, reviews request admission and the
   SQLite `ResourceWarning`s, and lists prioritised findings D01-D04 with proposed
   corrections. No application code, test or fixture was changed in S06.
+- [S07.D03.a focused request suite](validation/deepseek-s07-d03a-focused-2026-12-31.txt):
+  six malformed-input regression methods were added to the focused request
+  tests (malformed JSON, non-finite values, invalid UTF-8, excessive nesting,
+  duplicate nested keys and non-bytes input). The focused suite passed **17
+  tests in 0.008 seconds**, exit 0, zero failures/errors/skips, at
+  `eee5f42eaab3d81642fb48e380b3920ece5d357b`. The request parser and existing
+  tests were not modified.

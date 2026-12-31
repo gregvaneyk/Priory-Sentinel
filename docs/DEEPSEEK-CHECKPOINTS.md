@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 complete locally (REVIEW/NO CHANGE; findings D01-D04); later execution stages remain unchecked.  
-**Next:** S07 — address confirmed in-scope defects one at a time using child checkpoints; otherwise record a justified no-change review and raise out-of-scope findings for Hal.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a complete locally (PASS); later execution stages remain unchecked.  
+**Next:** S07.D03.b — run the full regression suite and record the actual results.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -35,9 +35,9 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
   - Self-check: Actual result, count, elapsed time, first failures, tested revision.
 - [x] **S05 — Run unmodified full suite, `python3 -m unittest discover -s tests -v`** — done — FAIL RECORDED (exit 1; 703 tests in 90.073s; 1 failure in `test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions` at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; full evidence retained; no fix attempted; see history).
   - Self-check: Actual result/count/elapsed time and evidence that no source/test/fixture was edited before baseline. Preserve first failures.
-- [x] **S06 — Review request parser and tests independently; produce a prioritised, reproducible defect/gap list** — done — REVIEW/NO CHANGE (read-only review at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; reproduced inherited Python 3.14 timestamp failure; no request-admission defect; D01-D04 recorded with evidence; no source/test/fixture change; see history and [review](validation/deepseek-s06-review-2026-12-31.md)).
+- [x] **S06 — Review request parser and tests independently; produce a prioritised, reproducible defect/gap list** — done — REVIEW/NO CHANGE (read-only review at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; reproduced inherited Python 3.14 timestamp failure; no request-admission defect; D01-D04 recorded with evidence; no source/test/fixture change; see history and [review](validation/deepseek-s06-review-2026-12-31.md)).
   - Self-check: For each candidate: code reference, reproduction or specific missing test, impact, proposed narrow action. No speculative rewrite.
-- [ ] **S07 — Address confirmed in-scope defects one at a time using child checkpoints below** — pending.
+- [ ] **S07 — Address confirmed in-scope defects one at a time using child checkpoints below** — in progress; S07.D03.a done, S07.D03.b pending.
   - Self-check: For each defect record failing case before correction, narrow fix, focused result, changed files and commit. If no defect, record justified no-change review. Out-of-scope defects are handed to Hal.
 - [ ] **S08 — Audit preservation: compare changed runtime, tests, fixtures and contracts with the exact partial base** — pending.
   - Self-check: List changed files and confirm old formats/identities and fixtures untouched or report any unexpected drift as a blocker.
@@ -58,6 +58,11 @@ For each finding, use a stable identifier (e.g. D01) and add:
 
 - [ ] S07.D01.a — reproduce defect and add failing regression test; record first failure and checkpoint.
 - [ ] S07.D01.b — implement smallest request-admission correction and run focused test; record result and checkpoint.
+
+Approved D03 test-coverage child checkpoints:
+
+- [x] S07.D03.a — add regression tests covering malformed JSON, non-finite values, invalid UTF-8, excessive nesting, duplicate nested keys and non-bytes input; run the focused suite and record the actual results — done — PASS (2026-12-31; 17 focused tests in 0.008s at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; see history).
+- [ ] S07.D03.b — run the full regression suite and record the actual results — pending.
 
 A deliberate failing test may be committed to this isolated branch as an explicitly labelled **unvalidated** checkpoint. Do not claim it passes. If a reproduction is disproved, retain the finding, actual evidence and no-change decision. Add D02, etc. only as needed; never combine unrelated fixes. If no defects are confirmed, S07 can close with a documented no-change review. Keep later final gates unchecked if candidate source changes; invalidate only affected evidence explicitly and record why.
 
@@ -189,6 +194,19 @@ Development checks passed. Run the unittest suite separately; no VM or CI execut
 - Exact next smallest action: S07 — address confirmed in-scope defects one at a time; D01 (timestamp compatibility) and D02 (test SQLite hygiene) are outside request-admission scope, and D03 is a test-coverage gap requiring owner/Hal approval before adding tests. If no in-scope correction is authorised, record a justified no-change review and hand D01/D02/D03 to Hal.
 - Owner decision required: yes — Hal must decide whether D01 should be fixed on a separate focused branch and whether D02/D03 test-only changes are authorised. No code fix was attempted here.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S06: record independent review and defect list`; Greg handles the authenticated push.
+- Reconciliation 2026-12-31: Greg pushed the local S06 checkpoint; remote `deepseek/observation-validation` is `eee5f42eaab3d81642fb48e380b3920ece5d357b`, and Hal independently verified S06 at that remote commit.
+
+### S07.D03.a — 2026-12-31 (attempt 1)
+
+- Stage/substep ID and attempt: S07.D03.a, attempt 1 (approved D03 test-coverage child checkpoint).
+- Date/time and start/tested revision: 2026-12-31; started at clean `eee5f42eaab3d81642fb48e380b3920ece5d357b`, matching remote; remote `main` remained `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote `dev/execution-observation-request-20261213` remained `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`.
+- Action/command and observed exit/result: added six regression methods to `tests/test_execution_observation_request.py` covering malformed JSON, non-finite values (`NaN`, `Infinity`, `-Infinity`, `1e9999`), invalid UTF-8, excessive nesting, duplicate nested keys in provenance/build and non-bytes inputs. Added a `rejection_code` helper; all existing eleven methods were left unchanged and the request parser was not modified. `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v` exited **0** with **17 tests passed in 0.008 seconds**, zero failures/errors/skips; all 17 methods reported `ok`. Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27. Exact output: `docs/validation/deepseek-s07-d03a-focused-2026-12-31.txt` (SHA-256 `72f3664ea07ed33b95de1cffe1ebaa034a2db9357250b4dcfce633a0b7de6652`).
+- First failures/interruptions and evidence path: none; the added tests pass on the current parser and are coverage additions, not failing reproductions. D01 (timestamp) and D02 (test SQLite hygiene) were not touched.
+- Files changed; compatibility notes: `tests/test_execution_observation_request.py` plus documentation/evidence only. No parser, existing-test, fixture or preserved-branch change.
+- Outcome: done — PASS.
+- Exact next smallest action: S07.D03.b — run the full regression suite and record the actual result, count, elapsed time, failures and tested revision.
+- Owner decision required: no; D03 test-coverage improvements were approved by Greg/Hal.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S07.D03.a: add request-admission malformed-input regressions`; Greg handles the authenticated push.
 
 ### Stage entry template (copy for each attempt)
 

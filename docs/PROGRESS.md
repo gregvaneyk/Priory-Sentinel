@@ -646,3 +646,27 @@ are in
 No application code, test or fixture was modified and no fix was attempted. S06
 is done — REVIEW/NO CHANGE; next is S07, with D01/D02 outside request-admission
 scope and D03 requiring owner/Hal approval before adding tests.
+
+## 2026-12-31 — S06 reconciliation and S07.D03.a malformed-input regressions
+
+Greg pushed the local S06 checkpoint; remote
+`deepseek/observation-validation` is
+`eee5f42eaab3d81642fb48e380b3920ece5d357b`, independently verified by Hal.
+
+Greg/Hal approved the D03 test-coverage improvements. S07.D03.a added six
+regression methods to `tests/test_execution_observation_request.py` covering
+malformed JSON, non-finite values (`NaN`, `Infinity`, `-Infinity`, `1e9999`),
+invalid UTF-8, excessive nesting, duplicate nested keys in provenance/build and
+non-bytes inputs. A `rejection_code` helper was added; the existing eleven
+methods were left unchanged and the request parser was not modified.
+
+The focused command
+`python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`
+exited **0** with **17 tests passed in 0.008 seconds**, zero
+failures/errors/skips, and every method reported `ok`. Environment: Python
+3.14.4, SQLite 3.46.1, Linux Mint 27. Exact output is retained as
+[deepseek-s07-d03a-focused-2026-12-31.txt](validation/deepseek-s07-d03a-focused-2026-12-31.txt)
+(SHA-256 `72f3664ea07ed33b95de1cffe1ebaa034a2db9357250b4dcfce633a0b7de6652`).
+No first failure occurred; the added tests are coverage additions that pass on
+the current parser. D01 and D02 were not touched. S07.D03.a is done — PASS;
+next is S07.D03.b (run the full regression suite).

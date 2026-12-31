@@ -28,6 +28,11 @@ class RequestAdmissionTests(unittest.TestCase):
             parse_request(raw)
         self.assertRegex(caught.exception.code, r"^[a-z_]+$")
 
+    def rejection_code(self, raw):
+        with self.assertRaises(ProvenanceError) as caught:
+            parse_request(raw)
+        return caught.exception.code
+
     def test_fixture_and_no_inferred_build(self):
         value = parse_request(self.raw)
         self.assertEqual(value["producer_build"], {"status": "unknown"})
@@ -95,6 +100,63 @@ class RequestAdmissionTests(unittest.TestCase):
         original = bytes(self.raw)
         parse_request(self.raw)
         self.assertEqual(self.raw, original)
+
+    def test_malformed_json_refused(self):
+        for raw in (b"", b"{", b'{"schema": }', self.raw + b" trailing"):
+            with self.subTest(raw=raw):
+                self.assertEqual(
+                    self.rejection_code(raw), "observation_request_json_invalid"
+                )
+
+    def test_non_finite_values_refused(self):
+        for token in (b"NaN", b"Infinity", b"-Infinity", b"1e9999"):
+            modified = self.raw.replace(
+                b'"schema_version": 1', b'"schema_version": ' + token
+            )
+            with self.subTest(token=token):
+                self.assertEqual(
+                    self.rejection_code(modified), "observation_request_json_invalid"
+                )
+
+    def test_invalid_utf8_refused(self):
+        for raw in (b"\xff", b'{"schema": "\xff"}',
+                    self.raw.decode("utf-8").encode("utf-16")):
+            with self.subTest(raw=raw[:16]):
+                self.assertEqual(
+                    self.rejection_code(raw), "observation_request_json_invalid"
+                )
+
+    def test_excessive_nesting_refused(self):
+        raw = b'{"a":' * 65 + b"1" + b"}" * 65
+        self.assertEqual(
+            self.rejection_code(raw), "observation_request_json_invalid"
+        )
+
+    def test_duplicate_nested_keys_refused(self):
+        nested_provenance = self.raw.replace(
+            b'"fixture_author": "sentinel-fixtures",',
+            b'"fixture_author": "sentinel-fixtures", '
+            b'"fixture_author": "sentinel-fixtures",',
+        )
+        nested_build = self.raw.replace(
+            b'"producer_build": {"status": "unknown"}',
+            b'"producer_build": {"status": "unknown", "status": "unknown"}',
+        )
+        for raw in (nested_provenance, nested_build):
+            with self.subTest(raw=raw[:32]):
+                self.assertEqual(
+                    self.rejection_code(raw), "observation_request_json_invalid"
+                )
+
+    def test_non_bytes_input_refused(self):
+        for value in ("text", bytearray(self.raw), memoryview(self.raw),
+                      None, 123):
+            with self.subTest(value_type=type(value).__name__):
+                with self.assertRaises(ProvenanceError) as caught:
+                    parse_request(value)
+                self.assertEqual(
+                    caught.exception.code, "observation_request_bytes_limit"
+                )
 
 
 if __name__ == "__main__":
