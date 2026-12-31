@@ -1,6 +1,6 @@
 # DeepSeek — Sentinel development assignment
 
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 complete locally (PASS); next stage S04.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 complete locally (PASS); next stage S05.  
 **Assigned:** 2026-12-30.  
 **Task ID:** DS-SENT-001 — independent 0.0.11 request-admission validation.  
 **Owner:** Greg. **Architecture and integration reviewer:** Hal.  

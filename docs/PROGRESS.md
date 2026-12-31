@@ -542,3 +542,27 @@ Development checks passed. Run the unittest suite separately; no VM or CI execut
 
 No test suite was run in S03 and no runtime, test or fixture file changed. S03 is
 done — PASS; next is S04 (run the focused request-admission suite).
+
+## 2026-12-31 — S03 reconciliation and S04 focused request suite
+
+Greg pushed the local S03 checkpoint; remote
+`deepseek/observation-validation` is
+`39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`, independently verified by Hal.
+
+S04 ran the unmodified focused request-admission suite at that revision:
+
+```bash
+python3 -m unittest discover -s tests -p test_execution_observation_request.py -v
+```
+
+It exited **0** with **11 tests passed in 0.008 seconds**, zero
+failures/errors/skips. All eleven methods reported `ok`:
+`test_boolean_schema_version_refused`, `test_duplicate_json_keys_refused`,
+`test_execution_id_strict_token`, `test_extra_and_missing_keys_refused`,
+`test_fixture_and_no_inferred_build`, `test_float_schema_version_refused`,
+`test_no_caller_selected_module_or_callable`,
+`test_non_synthetic_and_real_data_refused`, `test_parse_does_not_mutate_input`,
+`test_raw_and_canonical_limits` and `test_unknown_build_only_exact_shape`.
+Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27. No failure was
+observed and no correction was attempted. No runtime, test or fixture file
+changed. S04 is done — PASS; next is S05 (run the full regression suite).

@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 complete locally (PASS); later execution stages remain unchecked.  
-**Next:** S04 — run unmodified focused request suite, `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 complete locally (PASS); later execution stages remain unchecked.  
+**Next:** S05 — run unmodified full suite, `python3 -m unittest discover -s tests -v`.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -29,9 +29,9 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
   - Self-check: Record source revision and baseline/version/limitations in a short handoff. Distinguish historical 692 results from untested new branch.
 - [x] **S02 — Read observation/provenance design and preservation contracts listed in assignment; split into substeps if necessary** — done — REVIEW/NO CHANGE (design and preservation contracts read at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; no source edits; summary in history).
   - Self-check: Summarise strict request contract, O01–O12 boundaries and prohibited changes. No source edits.
-- [x] **S03 — Run unmodified baseline project checker, `python3 scripts/check_project.py`** — done — PASS (exit 0 at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; output in history and PROGRESS.md).
+- [x] **S03 — Run unmodified baseline project checker, `python3 scripts/check_project.py`** — done — PASS (exit 0 at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; output in history and PROGRESS.md).
   - Self-check: Actual exit code, output and tested revision.
-- [ ] **S04 — Run unmodified focused request suite, `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`** — pending.
+- [x] **S04 — Run unmodified focused request suite, `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`** — done — PASS (exit 0; 11 tests passed in 0.008s at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; no failures; see history).
   - Self-check: Actual result, count, elapsed time, first failures, tested revision.
 - [ ] **S05 — Run unmodified full suite, `python3 -m unittest discover -s tests -v`** — pending.
   - Self-check: Actual result/count/elapsed time and evidence that no source/test/fixture was edited before baseline. Preserve first failures.
@@ -150,6 +150,19 @@ Development checks passed. Run the unittest suite separately; no VM or CI execut
 - Exact next smallest action: S04 — run `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v` and record the actual result, count, elapsed time, first failures and tested revision.
 - Owner decision required: no.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S03: record project checker baseline`; Greg handles the authenticated push.
+- Reconciliation 2026-12-31: Greg pushed the local S03 checkpoint; remote `deepseek/observation-validation` is `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`, and Hal independently verified S03 at that remote commit.
+
+### S04 — 2026-12-31 (attempt 1)
+
+- Stage/substep ID and attempt: S04, attempt 1.
+- Date/time and start/tested revision: 2026-12-31 21:32 +02:00; started at clean `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e` on `deepseek/observation-validation`, matching remote; remote `main` remained `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote `dev/execution-observation-request-20261213` remained `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`.
+- Action/command and observed exit/result: `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v` exited **0**. **11 tests passed in 0.008 seconds**, zero failures/errors/skips. All eleven methods reported `ok`: `test_boolean_schema_version_refused`, `test_duplicate_json_keys_refused`, `test_execution_id_strict_token`, `test_extra_and_missing_keys_refused`, `test_fixture_and_no_inferred_build`, `test_float_schema_version_refused`, `test_no_caller_selected_module_or_callable`, `test_non_synthetic_and_real_data_refused`, `test_parse_does_not_mutate_input`, `test_raw_and_canonical_limits` and `test_unknown_build_only_exact_shape`. Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27. Exact output is retained in PROGRESS.md.
+- First failures/interruptions and evidence path: none; exit 0 and `OK`. No correction was attempted in S04.
+- Files changed; compatibility notes: documentation only (this register, PROGRESS.md, NEXT-STEPS.md, assignment status). No runtime, test, fixture or preserved-branch changes.
+- Outcome: done — PASS.
+- Exact next smallest action: S05 — run `python3 -m unittest discover -s tests -v` and record the actual result/count/elapsed time, any first failures and the tested revision.
+- Owner decision required: no.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S04: record focused request suite baseline`; Greg handles the authenticated push.
 
 ### Stage entry template (copy for each attempt)
 
