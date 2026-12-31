@@ -773,3 +773,47 @@ was moved. No merge, runtime/source/test/fixture edits, observer implementation
 or new test results. No O01–O12 execution claim. The exact S08 launch/resume prompt
 is stored in NEXT-STEPS; Greg runs one stage and pushes the resulting checkpoint,
 then Hal verifies it.
+
+## 2027-01-01 — Hal independent S08 verification and reconciliation
+
+Greg's authenticated push preserved the original DeepSeek S08 commit
+[`0b7db8093fecb2f96f6fb03306fb7ea3148343ab`](https://github.com/gregvaneyk/Priory-Sentinel/commit/0b7db8093fecb2f96f6fb03306fb7ea3148343ab)
+on `deepseek/s08-preservation-recovery-20270101`. GitHub confirms it is the exact head
+of that recovery branch and a direct child of `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`; Hal's
+documentation-only reconciliation `8749743368059135f960ef4d75beb540f5e0e22b` is a separate
+child of the same commit. Both histories are retained. The authoritative
+assignment is `deepseek/observation-validation`; do not work on the recovery
+branch. Hal reconciles via a new single-parent documentation/evidence commit
+on the authoritative branch, without a merge, rebase, reset or force-push.
+
+Hal fetched the complete, non-truncated remote trees for the exact partial
+base (303 blobs), S08 tested revision (318 blobs), preceding authoritative head
+(318 blobs), and recovered S08 commit (320 blobs). Both the runtime and fixture
+tree hashes match the pinned partial base at every revision:
+`384ff4c88d95b587ae28f7eecd7b36071f468533` and
+`7697c419f45fd59ac9c55c7e71ee2fa6924a9e31`, respectively.
+From the partial base to the recovered S08 commit there are 21 changed paths:
+17 additions, 4 modifications, no removals; only the approved request-test
+file lies outside documentation/evidence. The independently retrieved test
+file preserves every original line in order and all 11 original methods;
+160 inserted lines add 11 methods (22 total). No pre-existing validation
+record relative to the pinned partial base, old contract, metadata, fixture or
+other test changed. The recovered S08 commit itself changes only seven
+documentation/evidence paths relative to the tested revision: five modified
+coordination documents and two new audit files. The original
+[audit report](validation/deepseek-s08-preservation-audit-2027-01-01.md) and
+[command output](validation/deepseek-s08-preservation-audit-2027-01-01.txt)
+are imported without altering either blob. The command-output SHA-256 matches
+`63cc5f461afe8178562790f2f7ba40dd8e97ec7c785fac2db15a696840b43dac` exactly;
+the Git blob IDs are `0a1748a9ad420199802ad736d3923b5ba2392b53` (report) and
+`e6f79f1405d4b7184c51b791093a5eef6e6b97e5` (log). The historical captured log
+does not retain numeric per-command exit codes; no such exit codes are invented.
+Hal independently verified the preservation findings from complete remote
+objects, not a local test run. S08 is done — REVIEW/NO CHANGE (preservation audit
+PASS), no application code/test/fixture edit or new regression execution.
+S07 remains closed only within authorised D03 scope; D01/D02 remain open,
+D04 no change, and O01–O12 remain unimplemented/unexecuted. S09 alone is now
+authorised after Greg synchronises the clean checkout to the new authoritative
+head. Do not merge or reset the diverged local branch; preserve it under a
+local backup name and create a tracking branch from the verified remote.
+Main and the original partial dev branch remain at their pinned SHAs.

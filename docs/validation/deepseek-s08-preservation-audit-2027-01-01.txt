@@ -1,0 +1,61 @@
+=== tested HEAD ===
+5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452
+=== partial base ===
+3f4b56c91df9f5ef674df0e4fb36382ecc584be0
+=== remote assignment branch ===
+5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452	refs/heads/deepseek/observation-validation
+=== changed paths vs base ===
+A	docs/DEEPSEEK-ASSIGNMENT.md
+A	docs/DEEPSEEK-CHECKPOINTS.md
+M	docs/NEXT-STEPS.md
+M	docs/PROGRESS.md
+M	docs/TEST-RESULTS.md
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.json
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.txt
+A	docs/validation/deepseek-s06-focused-resourcewarning-as-error-2026-12-31.txt
+A	docs/validation/deepseek-s06-inheritance-2026-12-31.txt
+A	docs/validation/deepseek-s06-request-probes-2026-12-31.txt
+A	docs/validation/deepseek-s06-resourcewarning-repro-2026-12-31.txt
+A	docs/validation/deepseek-s06-review-2026-12-31.md
+A	docs/validation/deepseek-s06-timestamp-failure-2026-12-31.txt
+A	docs/validation/deepseek-s06-timestamp-probe-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03a-focused-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03b-focused-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.json
+A	docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.txt
+M	tests/test_execution_observation_request.py
+=== sentinel tree hashes (base / HEAD) ===
+384ff4c88d95b587ae28f7eecd7b36071f468533
+384ff4c88d95b587ae28f7eecd7b36071f468533
+=== fixtures tree hashes (base / HEAD) ===
+7697c419f45fd59ac9c55c7e71ee2fa6924a9e31
+7697c419f45fd59ac9c55c7e71ee2fa6924a9e31
+=== tests tree hashes (base / HEAD) ===
+72887d998986fdb98bc6bd9cb84f24a6a362ad5f
+0a266c637aa3082fef2fddf1c8d0fdae1358ce0b
+=== README/AGENTS/contract-doc diffs vs base (expected empty) ===
+=== runtime/fixture/test paths changed vs base ===
+tests/test_execution_observation_request.py
+=== test file numstat vs base ===
+160	0	tests/test_execution_observation_request.py
+=== test file diff lines that are removals (excluding file headers) ===
+=== docs/validation changes vs base ===
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.json
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.txt
+A	docs/validation/deepseek-s06-focused-resourcewarning-as-error-2026-12-31.txt
+A	docs/validation/deepseek-s06-inheritance-2026-12-31.txt
+A	docs/validation/deepseek-s06-request-probes-2026-12-31.txt
+A	docs/validation/deepseek-s06-resourcewarning-repro-2026-12-31.txt
+A	docs/validation/deepseek-s06-review-2026-12-31.md
+A	docs/validation/deepseek-s06-timestamp-failure-2026-12-31.txt
+A	docs/validation/deepseek-s06-timestamp-probe-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03a-focused-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03b-focused-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.json
+A	docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.txt
+=== existing validation records modified (expected empty) ===
+=== test method comparison ===
+base test methods: 11
+current test methods: 22
+base methods preserved: True
+added methods: test_malformed_json_refused, test_non_finite_values_refused, test_invalid_utf8_refused, test_excessive_nesting_refused, test_duplicate_nested_keys_refused, test_non_bytes_input_refused, test_valid_declared_producer_builds_accepted, test_invalid_build_structures_refused, test_build_boolean_and_float_aliases_refused, test_leading_and_trailing_whitespace_accepted, test_utf8_bom_refused

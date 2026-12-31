@@ -327,3 +327,16 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   remains FAIL RECORDED. S07 is complete within authorised D03 test-only scope;
   D01 and D02 remain outstanding. S08 remains pending for DeepSeek's independent
   preservation audit. See the checkpoint register for the remote comparison.
+
+- **S08 preservation audit (independently remote-verified, 2027-01-01):**
+  [report](validation/deepseek-s08-preservation-audit-2027-01-01.md) and
+  [command output](validation/deepseek-s08-preservation-audit-2027-01-01.txt)
+  imported byte-for-byte from recovered commit
+  [`0b7db8093fecb2f96f6fb03306fb7ea3148343ab`](https://github.com/gregvaneyk/Priory-Sentinel/commit/0b7db8093fecb2f96f6fb03306fb7ea3148343ab).
+  Compared the exact tested revision `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` against
+  `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`; verified complete remote trees and matching
+  SHA-256 of the retained log, identical runtime/fixtures/contracts, 160 additive
+  test lines, 11 original plus 11 new methods, and no changed historical test
+  or validation record. S08 done — REVIEW/NO CHANGE (preservation PASS).
+  Numeric per-command audit exit codes are unavailable in that log; no new
+  runtime tests were executed. D01/D02 remain open; S09 is pending.
