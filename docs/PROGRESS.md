@@ -736,3 +736,30 @@ checkout absolute path and memory addresses were sanitized. No application
 code, test or fixture changed and no fix was attempted. S07.D03.c is done — FAIL
 RECORDED (known D01 failure remains); next is S08 (audit preservation against
 the exact partial base).
+
+## 2027-01-01 — S07.D03.c reconciliation and S08 preservation audit
+
+Greg pushed the local S07.D03.c checkpoint; remote
+`deepseek/observation-validation` is
+`5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`, independently verified by Hal. S07 is
+complete within the authorised D03 test-coverage scope; D01 (Python 3.14
+timestamp compatibility) and D02 (test-only SQLite connection hygiene) remain
+outstanding inherited issues for Hal and were not addressed.
+
+S08 audited the branch against the exact original partial development
+checkpoint `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. The `sentinel` tree
+(`384ff4c88d95b587ae28f7eecd7b36071f468533`) and `fixtures` tree
+(`7697c419f45fd59ac9c55c7e71ee2fa6924a9e31`) are byte-identical at base and
+current head. `README.md`, `AGENTS.md`, the observation/provenance design and the
+LibreNMS/timestamp/migration-prefix/bridge contract documents have no diff. The
+only changed runtime/fixture/test path is
+`tests/test_execution_observation_request.py`: **160 insertions, 0 deletions**,
+no removed lines; all 11 base test methods remain and 11 new methods were added
+(22 total). `docs/validation` changes are additions only; no existing validation
+record was modified. All other test files are unchanged.
+
+Evidence: [deepseek-s08-preservation-audit-2027-01-01.md](validation/deepseek-s08-preservation-audit-2027-01-01.md)
+and [deepseek-s08-preservation-audit-2027-01-01.txt](validation/deepseek-s08-preservation-audit-2027-01-01.txt)
+(SHA-256 `63cc5f461afe8178562790f2f7ba40dd8e97ec7c785fac2db15a696840b43dac`).
+No application code, test or fixture was modified in S08. S08 is done — REVIEW/
+NO CHANGE; next is S09 (final project checker).

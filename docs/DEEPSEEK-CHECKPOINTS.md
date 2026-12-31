@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c complete locally (FAIL RECORDED); later execution stages remain unchecked.  
-**Next:** S08 — audit preservation against the exact partial base.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c remote-verified by Hal at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`; S07 complete within the authorised D03 scope; S08 complete locally (REVIEW/NO CHANGE); later execution stages remain unchecked.  
+**Next:** S09 — run the final project checker.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -37,9 +37,9 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
   - Self-check: Actual result/count/elapsed time and evidence that no source/test/fixture was edited before baseline. Preserve first failures.
 - [x] **S06 — Review request parser and tests independently; produce a prioritised, reproducible defect/gap list** — done — REVIEW/NO CHANGE (read-only review at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; reproduced inherited Python 3.14 timestamp failure; no request-admission defect; D01-D04 recorded with evidence; no source/test/fixture change; see history and [review](validation/deepseek-s06-review-2026-12-31.md)).
   - Self-check: For each candidate: code reference, reproduction or specific missing test, impact, proposed narrow action. No speculative rewrite.
-- [ ] **S07 — Address confirmed in-scope defects one at a time using child checkpoints below** — in progress; S07.D03.a-c complete; D01/D02 are outside request-admission scope and remain for Hal.
+- [x] **S07 — Address confirmed in-scope defects one at a time using child checkpoints below** — done — PASS within the authorised D03 scope (S07.D03.a-c complete; D01 timestamp compatibility and D02 test SQLite hygiene remain outstanding inherited issues for Hal and were not addressed).
   - Self-check: For each defect record failing case before correction, narrow fix, focused result, changed files and commit. If no defect, record justified no-change review. Out-of-scope defects are handed to Hal.
-- [ ] **S08 — Audit preservation: compare changed runtime, tests, fixtures and contracts with the exact partial base** — pending.
+- [x] **S08 — Audit preservation: compare changed runtime, tests, fixtures and contracts with the exact partial base** — done — REVIEW/NO CHANGE (audited at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` against partial base `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`; runtime and fixture trees identical; only `tests/test_execution_observation_request.py` changed, 160 insertions/0 deletions; 11 original methods preserved and 11 added; see history and [audit](validation/deepseek-s08-preservation-audit-2027-01-01.md)).
   - Self-check: List changed files and confirm old formats/identities and fixtures untouched or report any unexpected drift as a blocker.
 - [ ] **S09 — Run final project checker** — pending.
   - Self-check: Actual exit and result, at final candidate source revision.
@@ -234,6 +234,19 @@ Development checks passed. Run the unittest suite separately; no VM or CI execut
 - Exact next smallest action: S08 — audit preservation by comparing changed runtime, tests, fixtures and contracts with the exact partial base.
 - Owner decision required: no for S07.D03.c; D01 remains for Hal's review and D02 remains test-only hygiene outside this stage.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S07.D03.c: record full-suite regression evidence`; Greg handles the authenticated push.
+- Reconciliation 2027-01-01: Greg pushed the local S07.D03.c checkpoint; remote `deepseek/observation-validation` is `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`, and Hal independently verified S07.D03.c at that remote commit.
+
+### S08 — 2027-01-01 (attempt 1)
+
+- Stage/substep ID and attempt: S08, attempt 1.
+- Date/time and start/tested revision: 2027-01-01; started at clean `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`, matching remote; remote `main` remained `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote `dev/execution-observation-request-20261213` remained `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`.
+- Action/command and observed exit/result: compared current HEAD with exact partial base `3f4b56c91df9f5ef674df0e4fb36382ecc584be0` using `git diff --name-status`, tree hashes and a method comparison. `sentinel` tree hash `384ff4c88d95b587ae28f7eecd7b36071f468533` and `fixtures` tree hash `7697c419f45fd59ac9c55c7e71ee2fa6924a9e31` are identical at base and HEAD. `README.md`, `AGENTS.md`, the observation/provenance design and the LibreNMS/timestamp/migration-prefix/bridge contract documents have no diff. The only changed runtime/fixture/test path is `tests/test_execution_observation_request.py`: 160 insertions, 0 deletions, no removed lines; all 11 base test methods remain and 11 new methods were added (22 total). `docs/validation` changes are additions only; no existing validation record was modified. All other test files are unchanged.
+- First failures/interruptions and evidence path: none; read-only audit. Evidence: `docs/validation/deepseek-s08-preservation-audit-2027-01-01.md` and `docs/validation/deepseek-s08-preservation-audit-2027-01-01.txt` (SHA-256 `63cc5f461afe8178562790f2f7ba40dd8e97ec7c785fac2db15a696840b43dac`).
+- Files changed; compatibility notes: documentation and validation evidence only (this register, PROGRESS.md, NEXT-STEPS.md, assignment status, TEST-RESULTS.md and the two S08 audit files). No application code, test, fixture or preserved-branch change.
+- Outcome: done — REVIEW/NO CHANGE.
+- Exact next smallest action: S09 — run `python3 scripts/check_project.py` on the final candidate source revision and record the actual exit code, output and tested revision.
+- Owner decision required: no for S08; D01/D02 remain outstanding inherited issues for Hal.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S08: record preservation audit`; Greg handles the authenticated push.
 
 ### Stage entry template (copy for each attempt)
 

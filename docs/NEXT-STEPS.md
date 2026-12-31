@@ -158,7 +158,7 @@ This branch is a separate assignment from the partial execution-observation chec
 
 ## Resumable staged DeepSeek assignment (2026-12-30)
 
-Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 is remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 is remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 is remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a is remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b is remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c is complete locally (FAIL RECORDED); S08 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
+Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 is remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 is remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 is remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a is remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b is remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c is remote-verified by Hal at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`; S07 is complete within the authorised D03 scope; S08 is complete locally (REVIEW/NO CHANGE); S09 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
 
 ## DeepSeek S00 checkpoint — 2026-12-31
 
@@ -352,6 +352,26 @@ Full sanitized output:
 with metadata in the matching `.json` file. No application code, test or fixture
 changed and no fix was attempted. **Next: S08** — audit preservation against the
 exact partial base.
+The local S07.D03.c checkpoint is now remote-verified by Hal at
+`5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452`. S07 is complete within the authorised
+D03 test-coverage scope; D01 and D02 remain outstanding inherited issues for Hal.
+
+## DeepSeek S08 preservation audit handoff — 2027-01-01
+
+S08 audited `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` against the exact original
+partial development checkpoint `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. The
+`sentinel` tree (`384ff4c88d95b587ae28f7eecd7b36071f468533`) and `fixtures` tree
+(`7697c419f45fd59ac9c55c7e71ee2fa6924a9e31`) are identical at base and current
+head; `README.md`, `AGENTS.md` and the observation/provenance/LibreNMS/timestamp/
+migration-prefix/bridge contract documents have no diff. The only changed
+runtime/fixture/test path is `tests/test_execution_observation_request.py`:
+**160 insertions, 0 deletions**; all 11 base test methods remain and 11 new
+methods were added (22 total). `docs/validation` changes are additions only and
+no existing validation record was modified. All other test files are unchanged.
+No application code, test or fixture changed in S08. Full evidence:
+[validation/deepseek-s08-preservation-audit-2027-01-01.md](validation/deepseek-s08-preservation-audit-2027-01-01.md)
+and the matching `.txt` audit output. **Next: S09** — run the final project
+checker and record the actual exit code, output and tested revision.
 
 ## Next Pro-mode prompt — current handoff
 

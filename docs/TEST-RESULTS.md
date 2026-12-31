@@ -317,3 +317,11 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   unexpected failures were found. The run also produced 86 unclosed-database
   `ResourceWarning` messages (172 `ResourceWarning` lines), matching S05. This
   is execution evidence, not a validation pass; D01/D02 remain open.
+- [S08 preservation audit](validation/deepseek-s08-preservation-audit-2027-01-01.md)
+  and [command output](validation/deepseek-s08-preservation-audit-2027-01-01.txt):
+  compared `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` with the exact partial base
+  `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. Runtime and fixture trees are
+  identical; no existing contract document or historical test changed; the only
+  test-file change is additive (160 insertions, 0 deletions; 11 original methods
+  preserved, 11 added). S07 is complete within the authorised D03 scope; D01 and
+  D02 remain outstanding inherited issues.
