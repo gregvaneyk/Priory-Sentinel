@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 complete locally (read-only); later execution stages remain unchecked.  
-**Next:** S03 — run unmodified baseline project checker, `python3 scripts/check_project.py`.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 complete locally (PASS); later execution stages remain unchecked.  
+**Next:** S04 — run unmodified focused request suite, `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -27,9 +27,9 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
   - Self-check: Record exact starting SHA/status and that preserved branches were not modified; no credentials in output.
 - [x] **S01 — Read current README, PROGRESS, NEXT-STEPS and TEST-RESULTS** — done — REVIEW/NO CHANGE (read at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; historical 0.0.10 692-test evidence distinguished from unexecuted partial 0.0.11 branch; see history).
   - Self-check: Record source revision and baseline/version/limitations in a short handoff. Distinguish historical 692 results from untested new branch.
-- [x] **S02 — Read observation/provenance design and preservation contracts listed in assignment; split into substeps if necessary** — done — REVIEW/NO CHANGE (design and preservation contracts read at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; no source edits; summary in history).
+- [x] **S02 — Read observation/provenance design and preservation contracts listed in assignment; split into substeps if necessary** — done — REVIEW/NO CHANGE (design and preservation contracts read at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; no source edits; summary in history).
   - Self-check: Summarise strict request contract, O01–O12 boundaries and prohibited changes. No source edits.
-- [ ] **S03 — Run unmodified baseline project checker, `python3 scripts/check_project.py`** — pending.
+- [x] **S03 — Run unmodified baseline project checker, `python3 scripts/check_project.py`** — done — PASS (exit 0 at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; output in history and PROGRESS.md).
   - Self-check: Actual exit code, output and tested revision.
 - [ ] **S04 — Run unmodified focused request suite, `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`** — pending.
   - Self-check: Actual result, count, elapsed time, first failures, tested revision.
@@ -123,6 +123,33 @@ AgentRouter connectivity may be lost after its retry limit. This file is the rec
 - Exact next smallest action: S03 — run `python3 scripts/check_project.py` on the unmodified branch and record the actual exit code, output and tested revision.
 - Owner decision required: no.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S02: record design and preservation reading handoff`; Greg handles the authenticated push.
+- Reconciliation 2026-12-31: Greg pushed the local S02 checkpoint; remote `deepseek/observation-validation` is `fa0aacaf22461925a54855dcb837bc1f25ada2bf`, and Hal independently verified S02 at that remote commit.
+
+### S03 — 2026-12-31 (attempt 1)
+
+- Stage/substep ID and attempt: S03, attempt 1.
+- Date/time and start/tested revision: 2026-12-31 21:17 +02:00; started at clean `fa0aacaf22461925a54855dcb837bc1f25ada2bf` on `deepseek/observation-validation`, matching remote; remote `main` remained `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote `dev/execution-observation-request-20261213` remained `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`.
+- Action/command and observed exit/result: `python3 scripts/check_project.py` exited **0** on the unmodified branch. Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27. Exact stdout:
+
+```text
+Development metadata: version 0.0.10; no external runtime dependencies.
+Candidate manifest: 3 profiles; upstream deployments remain gated.
+Synthetic replay fixture: 5 events parsed.
+normalized-health.jsonl: 2 unique events, 0 duplicates, 0 explicit skips.
+wazuh-windows.jsonl: 4 unique events, 1 duplicates, 2 explicit skips.
+collection/wazuh.jsonl: 4 original observations, 5 parsed occurrences, 0 rejected.
+collection/forwarder.jsonl: 4 original observations, 4 parsed occurrences, 0 rejected.
+collection/health.jsonl: 2 original observations, 2 parsed occurrences, 0 rejected.
+collection/rejected.jsonl: 1 original observations, 1 parsed occurrences, 1 rejected.
+Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.
+```
+
+- First failures/interruptions and evidence path: none; exit 0. No test suite was run in S03.
+- Files changed; compatibility notes: documentation only (this register, PROGRESS.md, NEXT-STEPS.md, assignment status). No runtime, test, fixture or preserved-branch changes.
+- Outcome: done — PASS.
+- Exact next smallest action: S04 — run `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v` and record the actual result, count, elapsed time, first failures and tested revision.
+- Owner decision required: no.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S03: record project checker baseline`; Greg handles the authenticated push.
 
 ### Stage entry template (copy for each attempt)
 

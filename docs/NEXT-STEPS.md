@@ -158,7 +158,7 @@ This branch is a separate assignment from the partial execution-observation chec
 
 ## Resumable staged DeepSeek assignment (2026-12-30)
 
-Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is complete locally (read-only); S03 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
+Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is complete locally (PASS); S04 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
 
 ## DeepSeek S00 checkpoint — 2026-12-31
 
@@ -208,6 +208,21 @@ original development branch, and preservation of old timestamp/migration-prefix/
 bridge/provenance contracts) are recorded in
 [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). **Next: S03** — run the
 unmodified project checker and record the actual exit code, output and revision.
+The local S02 checkpoint is now remote-verified by Hal at
+`fa0aacaf22461925a54855dcb837bc1f25ada2bf`.
+
+## DeepSeek S03 project-checker handoff — 2026-12-31
+
+S03 ran the unmodified `python3 scripts/check_project.py` at
+`fa0aacaf22461925a54855dcb837bc1f25ada2bf` and it exited **0**. Environment:
+Python 3.14.4, SQLite 3.46.1, Linux Mint 27. The exact stdout is retained in
+[PROGRESS.md](PROGRESS.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md):
+version 0.0.10 metadata, three candidate profiles, synthetic replay 5 events,
+normalized-health 2 events, Wazuh 4 unique/1 duplicate/2 explicit skips, and
+collection counts 4/5, 4/4, 2/2 and 1/1/1 across the four fixtures. No test suite
+was run and no runtime, test or fixture changed. **Next: S04** — run the focused
+request-admission suite and record the actual result, count, elapsed time, first
+failures and tested revision.
 
 ## Next Pro-mode prompt — current handoff
 

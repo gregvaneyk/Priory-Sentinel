@@ -516,3 +516,29 @@ getter/loader hooks, retry to hide instability, truncate evidence, or modify
 `main` or the original development branch. Old timestamp, migration-prefix,
 bridge and provenance contracts remain preserved. S02 is done — REVIEW/NO
 CHANGE; next is S03 (run the unmodified project checker).
+
+## 2026-12-31 — S02 reconciliation and S03 project checker
+
+Greg pushed the local S02 checkpoint; remote
+`deepseek/observation-validation` is
+`fa0aacaf22461925a54855dcb837bc1f25ada2bf`, independently verified by Hal.
+
+S03 ran the unmodified `python3 scripts/check_project.py` at that revision and
+exited **0**. Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27. Exact
+stdout:
+
+```text
+Development metadata: version 0.0.10; no external runtime dependencies.
+Candidate manifest: 3 profiles; upstream deployments remain gated.
+Synthetic replay fixture: 5 events parsed.
+normalized-health.jsonl: 2 unique events, 0 duplicates, 0 explicit skips.
+wazuh-windows.jsonl: 4 unique events, 1 duplicates, 2 explicit skips.
+collection/wazuh.jsonl: 4 original observations, 5 parsed occurrences, 0 rejected.
+collection/forwarder.jsonl: 4 original observations, 4 parsed occurrences, 0 rejected.
+collection/health.jsonl: 2 original observations, 2 parsed occurrences, 0 rejected.
+collection/rejected.jsonl: 1 original observations, 1 parsed occurrences, 1 rejected.
+Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.
+```
+
+No test suite was run in S03 and no runtime, test or fixture file changed. S03 is
+done — PASS; next is S04 (run the focused request-admission suite).
