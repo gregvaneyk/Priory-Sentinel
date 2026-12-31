@@ -432,3 +432,22 @@ Created the dedicated `deepseek/observation-validation` branch from exact partia
 ## 2026-12-30 — resumable, one-stage DeepSeek execution (coordination only)
 
 Greg reported intermittent AgentRouter connectivity loss after retries and requested task-by-task completion checks. Updated the DeepSeek assignment and added [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md) as a durable staged register (S00–S13, with separate child checkpoints for individual defect reproductions/fixes). DeepSeek must recover the current local/remote checkpoint, execute one unchecked stage/substep, self-check evidence, update the register and continuation, commit/push/verify the branch and stop; incomplete or local-only work is retained and reported accurately. The new resume prompt is in NEXT-STEPS and the assignment file. All execution stages remain pending at this coordination checkpoint; no application/test/fixture changes or new validation runs, no production access, costs or external provider invocation. Original assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`, main and the original development branch remain preserved. Next action: Greg launches DeepSeek on the authorised private branch; S00 only.
+
+## 2026-12-31 — DeepSeek S00: isolated baseline recovery (documentation only)
+
+Resumed the DS-SENT-001 assignment on `deepseek/observation-validation` at clean
+`84c08f5fc55c792fa6e514b8ad023b834b9fe811`. The owner made the repository public
+on 2026-12-31, so the isolated checkout was cloned over unauthenticated HTTPS
+without inspecting credentials. Remote `main` remained
+`c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote
+`dev/execution-observation-request-20261213` remained
+`3f4b56c91df9f5ef674df0e4fb36382ecc584be0`; the assignment branch descends from
+the latter and has main as an ancestor. Environment: Python 3.14.4, Linux Mint
+27, SQLite 3.46.1. Working tree was clean before and after this stage. No
+runtime, test, fixture or preserved-branch changes were made; no tests were run
+in S00. S00 is done — PASS; next is S01 (read current README, PROGRESS,
+NEXT-STEPS and TEST-RESULTS and record the historical-versus-current baseline
+handoff). A local S00 checkpoint commit was created, but pushing to GitHub failed
+with exit 128 because this environment has no Git credentials; the checkpoint is
+local-only and was not remotely verified. Full command evidence is in
+[DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md).

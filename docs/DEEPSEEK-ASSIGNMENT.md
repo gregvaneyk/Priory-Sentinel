@@ -1,10 +1,15 @@
 # DeepSeek — Sentinel development assignment
 
-**Status:** assigned; implementation/validation not started by DeepSeek.  
+**Status:** in progress; S00 execution verified locally on 2026-12-31, remote checkpoint blocked (no Git credentials); next stage S01 after checkpoint sync.  
 **Assigned:** 2026-12-30.  
 **Task ID:** DS-SENT-001 — independent 0.0.11 request-admission validation.  
 **Owner:** Greg. **Architecture and integration reviewer:** Hal.  
 **Working branch:** `deepseek/observation-validation` only.
+
+**Repository visibility:** the owner made `gregvaneyk/Priory-Sentinel` public on
+2026-12-31 so the isolated agent could read it; S00 was verified over
+unauthenticated HTTPS without inspecting credentials. This does not broaden the
+assignment's data, production or publication scope.
 
 This file is DeepSeek's stable entry point. The owner can direct DeepSeek to check out the working branch and read this file; the active assignment below defines the authorised scope. Do not infer permission to undertake another assignment from the project's broader backlog. Read and follow [AGENTS.md](../AGENTS.md) in addition to these task-specific limits. If a later assignment exists, use the current verified branch version of this file, not an old chat prompt.
 
@@ -93,4 +98,4 @@ The assignment is complete only when the baseline and focused checks were attemp
 
 **Agent launch/resume prompt**
 
-> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the private branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.
+> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the assignment branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.

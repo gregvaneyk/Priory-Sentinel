@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** not started; all execution stages remain unchecked.  
-**Next:** S00 — isolated checkout and recovery preflight.  
+**Status:** in progress; S00 execution complete locally, remote checkpoint blocked (no Git credentials); all later execution stages remain unchecked.  
+**Next:** push/verify the S00 local checkpoint, then S01 — read current README, PROGRESS, NEXT-STEPS and TEST-RESULTS.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -23,7 +23,7 @@ A checked box is not trusted on its own. It must have a corresponding entry in t
 
 One invocation normally completes exactly one numbered stage, or one bounded S07 substep. Do not start the next stage in the same invocation unless Greg explicitly asks for another. For any longer stage, split into small, named substeps with the same evidence/checkpoint protocol.
 
-- [ ] **S00 — Confirm authorised isolated repo access; recover current local/remote branch and pending checkpoints; inspect branch, ancestry, working tree and Python/OS/SQLite versions. Read AGENTS and assignment/checkpoint register first** — pending.
+- [x] **S00 — Confirm authorised isolated repo access; recover current local/remote branch and pending checkpoints; inspect branch, ancestry, working tree and Python/OS/SQLite versions. Read AGENTS and assignment/checkpoint register first** — done — PASS (2026-12-31; remote refs verified, clean tree at `84c08f5fc55c792fa6e514b8ad023b834b9fe811`; see history).
   - Self-check: Record exact starting SHA/status and that preserved branches were not modified; no credentials in output.
 - [ ] **S01 — Read current README, PROGRESS, NEXT-STEPS and TEST-RESULTS** — pending.
   - Self-check: Record source revision and baseline/version/limitations in a short handoff. Distinguish historical 692 results from untested new branch.
@@ -83,6 +83,18 @@ AgentRouter connectivity may be lost after its retry limit. This file is the rec
 - No DeepSeek execution yet; no runtime/test/fixture changes.
 - **Next:** S00.
 
+### S00 — 2026-12-31 (attempt 1)
+
+- Stage/substep ID and attempt: S00, attempt 1.
+- Date/time and start/tested revision: 2026-12-31 ~19:40 +02:00; started at clean `84c08f5fc55c792fa6e514b8ad023b834b9fe811` on `deepseek/observation-validation`, tracking `origin/deepseek/observation-validation` at the same commit.
+- Action/command and observed exit/result: cloned the repository over unauthenticated HTTPS (the owner made `gregvaneyk/Priory-Sentinel` public on 2026-12-31); `git status --short --branch` clean; `git ls-remote origin` returned main `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58`, development `3f4b56c91df9f5ef674df0e4fb36382ecc584be0` and assignment `84c08f5fc55c792fa6e514b8ad023b834b9fe811`; `git merge-base HEAD origin/main` = `c57a875...` and `git merge-base HEAD origin/dev/execution-observation-request-20261213` = `3f4b56c...`; Python 3.14.4, Linux Mint 27, SQLite 3.46.1. Read AGENTS.md, DEEPSEEK-ASSIGNMENT.md and this register before work.
+- First failures/interruptions and evidence path: none in S00; no tests were executed in this stage. No credentials or unrelated home-directory data were inspected.
+- Files changed; compatibility notes: documentation only (this register, PROGRESS.md, NEXT-STEPS.md, assignment status). No runtime, test, fixture, identity or preserved branch changes.
+- Outcome: done — PASS (local execution); remote checkpoint blocked by missing Git credentials.
+- Exact next smallest action: push/verify this local S00 checkpoint with an authenticated Git session, then S01 — read current README, PROGRESS, NEXT-STEPS and TEST-RESULTS and record the baseline/limitations handoff.
+- Owner decision required: no; repository visibility is now public by owner decision and is recorded rather than reversed.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S00: verify isolated baseline and recover branch`. The local commit was created, then `git push origin deepseek/observation-validation` failed with exit 128 (`could not read Username for 'https://github.com'`) because the environment has no Git credentials. The checkpoint is local-only and not remote verified; no secrets were requested or inspected.
+
 ### Stage entry template (copy for each attempt)
 
 - Stage/substep ID and attempt:
@@ -97,4 +109,4 @@ AgentRouter connectivity may be lost after its retry limit. This file is the rec
 
 ## Resume prompt
 
-> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the private branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.
+> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the assignment branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.

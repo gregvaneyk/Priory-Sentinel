@@ -158,10 +158,24 @@ This branch is a separate assignment from the partial execution-observation chec
 
 ## Resumable staged DeepSeek assignment (2026-12-30)
 
-Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). All stages are initially unchecked; S00 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the private assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
+Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 execution is complete locally; push/verify the checkpoint before S01. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
+
+## DeepSeek S00 checkpoint — 2026-12-31
+
+S00 execution is complete locally on `deepseek/observation-validation` at clean starting commit
+`84c08f5fc55c792fa6e514b8ad023b834b9fe811`; remote main and the original
+execution-observation branch were unchanged, and the isolated environment is
+Python 3.14.4 on Linux Mint 27 with SQLite 3.46.1. The owner made the repository
+public so it could be read over unauthenticated HTTPS; no credentials were
+inspected. Only documentation was changed in this stage; no tests were run.
+The local S00 checkpoint commit could not be pushed because this environment has
+no Git credentials; it remains local-only until pushed by an authenticated
+checkpoint. **Next: S01** — read current README, PROGRESS, NEXT-STEPS and
+TEST-RESULTS and record the historical 692-test/90-gate results as prior
+evidence, not a fresh result for this unvalidated partial branch.
 
 ## Next Pro-mode prompt — current handoff
 
 Copy this exact prompt into the DeepSeek development session (repeat on reconnect):
 
-> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the private branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.
+> DeepSeek, work only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md and docs/DEEPSEEK-CHECKPOINTS.md. Recover any interrupted checkpoint without discarding work, then complete only the next unchecked stage (or its next small substep). Record actual results, update the checklist and handoff, commit, push and verify the assignment branch. Stop and report the checkpoint and exact next stage; do not start another stage or modify either preserved branch.
