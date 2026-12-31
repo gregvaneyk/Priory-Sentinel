@@ -1,0 +1,26 @@
+{
+  "task": "DS-SENT-001",
+  "stage": "S09",
+  "date": "2027-01-01",
+  "branch": "deepseek/observation-validation",
+  "tested_revision": "2cb183366381eab657747f04d0bb3f9222adab6b",
+  "status": "## deepseek/observation-validation...origin/deepseek/observation-validation",
+  "command": "python3 scripts/check_project.py",
+  "exit_code": 0,
+  "stdout_lines": 10,
+  "stderr_lines": 0,
+  "stdout_sha256": "5a41e77d9cd4145eb84fcf4130df6ce08fe69030f9f031bdbc2d9504b071628e",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "result": "Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.",
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "evidence": {
+    "combined_text": "docs/validation/deepseek-s09-check-project-2027-01-01.txt",
+    "stdout_included_verbatim": true,
+    "stderr_included_verbatim": true
+  },
+  "notes": "Unmodified project checker at the authoritative head; no application code, test or fixture was changed. No test suite was run in S09."
+}

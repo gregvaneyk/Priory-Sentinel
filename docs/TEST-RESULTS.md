@@ -340,3 +340,13 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   or validation record. S08 done — REVIEW/NO CHANGE (preservation PASS).
   Numeric per-command audit exit codes are unavailable in that log; no new
   runtime tests were executed. D01/D02 remain open; S09 is pending.
+
+- [S09 final project checker](validation/deepseek-s09-check-project-2027-01-01.txt)
+  and [metadata](validation/deepseek-s09-check-project-2027-01-01.json): the
+  unmodified `python3 scripts/check_project.py` at
+  `2cb183366381eab657747f04d0bb3f9222adab6b` exited **0** with 10 stdout lines
+  and empty stderr. The output reports version 0.0.10 metadata, three candidate
+  profiles, synthetic replay 5 events, normalized-health 2 events, Wazuh 4
+  unique/1 duplicate/2 explicit skips, and collection counts 4/5, 4/4, 2/2 and
+  1/1/1. No test suite was run in S09; S09 is PASS and awaits Greg's push and
+  Hal's independent verification before S10.

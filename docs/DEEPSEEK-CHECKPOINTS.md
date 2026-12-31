@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c remote-verified by Hal at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` (FAIL RECORDED); S07 closed within approved D03 scope (no application-code correction; D01/D02 remain open); S08 remote-verified by Hal at recovered commit `0b7db8093fecb2f96f6fb03306fb7ea3148343ab` (REVIEW/NO CHANGE; preservation PASS); later execution stages remain unchecked.  
-**Next:** S09 — run the final project checker.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c remote-verified by Hal at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` (FAIL RECORDED); S07 closed within approved D03 scope (no application-code correction; D01/D02 remain open); S08 remote-verified by Hal at recovered commit `0b7db8093fecb2f96f6fb03306fb7ea3148343ab` (REVIEW/NO CHANGE; preservation PASS); S09 complete locally (PASS); later execution stages remain unchecked.  
+**Next:** S10 — run the final focused request suite.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -41,7 +41,7 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
   - Self-check: For each defect record failing case before correction, narrow fix, focused result, changed files and commit. If no defect, record justified no-change review. Out-of-scope defects are handed to Hal.
 - [x] **S08 — Audit preservation: compare changed runtime, tests, fixtures and contracts with the exact partial base** — done — REVIEW/NO CHANGE (preservation PASS; audited at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` against `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`; independently remote-verified at original recovery commit `0b7db8093fecb2f96f6fb03306fb7ea3148343ab`; see history and [audit](validation/deepseek-s08-preservation-audit-2027-01-01.md)).
   - Self-check: List changed files and confirm old formats/identities and fixtures untouched or report any unexpected drift as a blocker.
-- [ ] **S09 — Run final project checker** — pending.
+- [x] **S09 — Run final project checker** — done — PASS (exit 0 at `2cb183366381eab657747f04d0bb3f9222adab6b`; 10 stdout lines, empty stderr; see history and [evidence](validation/deepseek-s09-check-project-2027-01-01.txt)).
   - Self-check: Actual exit and result, at final candidate source revision.
 - [ ] **S10 — Run final focused request suite** — pending.
   - Self-check: Actual exit, counts, result, final candidate source revision.
@@ -274,6 +274,33 @@ no visibility change, live access or provider invocation was made.
 - Owner decision required: no for S08; D01/D02 remain outstanding inherited issues for Hal.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S08: record preservation audit`; Greg handles the authenticated push.
 
+### S09 — 2027-01-01 (attempt 1)
+
+- Stage/substep ID and attempt: S09, attempt 1.
+- Date/time and start/tested revision: 2027-01-01 ~00:49 +02:00; started at clean `2cb183366381eab657747f04d0bb3f9222adab6b` on the authoritative `deepseek/observation-validation` branch, with local HEAD equal to the actual remote head; remote `main` remained `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote `dev/execution-observation-request-20261213` remained `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. S08 was not repeated and the recovery branch was not used or modified.
+- Action/command and observed exit/result: `python3 scripts/check_project.py` exited **0**. Complete stdout was 10 lines and stderr was empty:
+
+```text
+Development metadata: version 0.0.10; no external runtime dependencies.
+Candidate manifest: 3 profiles; upstream deployments remain gated.
+Synthetic replay fixture: 5 events parsed.
+normalized-health.jsonl: 2 unique events, 0 duplicates, 0 explicit skips.
+wazuh-windows.jsonl: 4 unique events, 1 duplicates, 2 explicit skips.
+collection/wazuh.jsonl: 4 original observations, 5 parsed occurrences, 0 rejected.
+collection/forwarder.jsonl: 4 original observations, 4 parsed occurrences, 0 rejected.
+collection/health.jsonl: 2 original observations, 2 parsed occurrences, 0 rejected.
+collection/rejected.jsonl: 1 original observations, 1 parsed occurrences, 1 rejected.
+Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.
+```
+
+- Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27.
+- First failures/interruptions and evidence path: none; exit 0. Evidence: `docs/validation/deepseek-s09-check-project-2027-01-01.txt` (25 lines, SHA-256 `149de17572de9763f96f502d67d6474c07bc7640a45934a74019868c1a7637e5`) and `docs/validation/deepseek-s09-check-project-2027-01-01.json`; stdout SHA-256 `5a41e77d9cd4145eb84fcf4130df6ce08fe69030f9f031bdbc2d9504b071628e`, stderr SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`. No test suite was run in S09.
+- Files changed; compatibility notes: documentation and validation evidence only (this register, PROGRESS.md, NEXT-STEPS.md, assignment status, TEST-RESULTS.md and the two S09 evidence files). No application code, test, fixture or preserved-branch change.
+- Outcome: done — PASS.
+- Exact next smallest action: S10 — run the final focused request suite and record the actual result, count, elapsed time, failures and tested revision.
+- Owner decision required: no for S09; D01/D02 remain outstanding inherited issues for Hal.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S09: record final project checker`; Greg handles the authenticated non-forced push and Hal independently verifies before S10.
+
 ### Hal reconciliation — 2027-01-01 (S08 preservation independently verified)
 
 Greg's authenticated push preserved the original DeepSeek S08 commit
@@ -332,4 +359,4 @@ Main and the original partial dev branch remain at their pinned SHAs.
 
 ## Resume prompt
 
-> DeepSeek, resume DS-SENT-001 only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md, docs/DEEPSEEK-CHECKPOINTS.md and docs/NEXT-STEPS.md at the latest Hal-verified authoritative remote head. S08 is complete, independently verified from recovery commit 0b7db8093fecb2f96f6fb03306fb7ea3148343ab; do not repeat it or work on the recovery branch. Verify the checkout is clean and on the authoritative branch with local HEAD equal to the actual remote head before running anything; stop for Greg if stale, diverged or dirty. Execute ONLY S09: from the repository root run python3 scripts/check_project.py. Record exact tested HEAD, branch/status, Python version, complete stdout/stderr and actual process exit code (not the exit status of a pipeline). Retain the dated evidence in docs/validation; do not claim a result if interrupted. Mark PASS only if exit 0; otherwise record the completed failure and stop for Hal review. Update DEEPSEEK-CHECKPOINTS.md, PROGRESS.md, TEST-RESULTS.md, NEXT-STEPS.md and assignment status; commit only the intended S09 documentation/evidence locally. Report the exact local SHA and result, then stop for Greg's authenticated non-forced push and Hal's independent verification before S10. No S10 or later stage, application/test/fixture edit, D01/D02 fix, merge, rebase, reset, force-push, change to preserved branches, recovery-branch edit, provider/production change or O01–O12 completion claim.
+> DeepSeek, resume DS-SENT-001 only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md, docs/DEEPSEEK-CHECKPOINTS.md and docs/NEXT-STEPS.md at the latest Hal-verified authoritative remote head. S09 is complete locally (PASS) and awaits Greg's authenticated non-forced push and Hal's independent verification; do not proceed until that remote verification is recorded. Verify the checkout is clean and on the authoritative branch with local HEAD equal to the actual remote head before running anything; stop for Greg if stale, diverged or dirty. Execute ONLY S10: from the repository root run python3 -m unittest discover -s tests -p test_execution_observation_request.py -v. Record exact tested HEAD, branch/status, Python version, complete stdout/stderr, actual process exit code, test count and elapsed time. Retain the dated evidence in docs/validation; do not claim a result if interrupted. Update DEEPSEEK-CHECKPOINTS.md, PROGRESS.md, TEST-RESULTS.md, NEXT-STEPS.md and assignment status; commit only the intended S10 documentation/evidence locally. Report the exact local SHA and result, then stop for Greg's authenticated non-forced push and Hal's independent verification before S11. No S11 or later stage, application/test/fixture edit, D01/D02 fix, merge, rebase, reset, force-push, change to preserved branches, recovery-branch edit, provider/production change or O01–O12 completion claim.

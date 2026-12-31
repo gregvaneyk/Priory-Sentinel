@@ -817,3 +817,33 @@ authorised after Greg synchronises the clean checkout to the new authoritative
 head. Do not merge or reset the diverged local branch; preserve it under a
 local backup name and create a tracking branch from the verified remote.
 Main and the original partial dev branch remain at their pinned SHAs.
+
+## 2027-01-01 — S09 final project checker
+
+S09 ran the unmodified `python3 scripts/check_project.py` from the repository
+root at the authoritative head
+`2cb183366381eab657747f04d0bb3f9222adab6b` on
+`deepseek/observation-validation`, with local HEAD equal to the actual remote
+head and a clean working tree. The command exited **0**. Complete stdout was 10
+lines and stderr was empty:
+
+```text
+Development metadata: version 0.0.10; no external runtime dependencies.
+Candidate manifest: 3 profiles; upstream deployments remain gated.
+Synthetic replay fixture: 5 events parsed.
+normalized-health.jsonl: 2 unique events, 0 duplicates, 0 explicit skips.
+wazuh-windows.jsonl: 4 unique events, 1 duplicates, 2 explicit skips.
+collection/wazuh.jsonl: 4 original observations, 5 parsed occurrences, 0 rejected.
+collection/forwarder.jsonl: 4 original observations, 4 parsed occurrences, 0 rejected.
+collection/health.jsonl: 2 original observations, 2 parsed occurrences, 0 rejected.
+collection/rejected.jsonl: 1 original observations, 1 parsed occurrences, 1 rejected.
+Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.
+```
+
+Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27. Evidence:
+[deepseek-s09-check-project-2027-01-01.txt](validation/deepseek-s09-check-project-2027-01-01.txt)
+(SHA-256 `149de17572de9763f96f502d67d6474c07bc7640a45934a74019868c1a7637e5`)
+and [metadata](validation/deepseek-s09-check-project-2027-01-01.json). No test
+suite was run in S09 and no application code, test or fixture changed. S09 is
+done — PASS; next is S10 (final focused request suite) after Greg's
+authenticated non-forced push and Hal's independent remote verification.
