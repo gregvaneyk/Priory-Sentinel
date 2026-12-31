@@ -1,0 +1,57 @@
+valid-fixture: ACCEPT execution_id='synthetic-observation-001' build='unknown'
+bytearray: REJECT code=observation_request_bytes_limit
+str: REJECT code=observation_request_bytes_limit
+none: REJECT code=observation_request_bytes_limit
+over-raw-limit: REJECT code=observation_request_bytes_limit
+malformed-json: REJECT code=observation_request_json_invalid
+duplicate-top: REJECT code=observation_request_json_invalid
+duplicate-nested-build: REJECT code=observation_request_json_invalid
+nan-extra: REJECT code=observation_request_json_invalid
+invalid-utf8: REJECT code=observation_request_json_invalid
+depth-over-64: REJECT code=observation_request_json_invalid
+schema_version-bool-true: REJECT code=observation_request_schema_invalid
+schema_version-bool-false: REJECT code=observation_request_schema_invalid
+schema_version-float-1.0: REJECT code=observation_request_schema_invalid
+schema_version-str-1: REJECT code=observation_request_schema_invalid
+schema_version-int-2: REJECT code=observation_request_schema_invalid
+contains_real_data-int-0: REJECT code=observation_request_provenance_invalid
+contains_real_data-int-1: REJECT code=observation_request_provenance_invalid
+contains_real_data-null: REJECT code=observation_request_provenance_invalid
+contains_real_data-str-false: REJECT code=observation_request_provenance_invalid
+execution-real: REJECT code=observation_request_schema_invalid
+execution-empty: REJECT code=observation_request_schema_invalid
+execution-true: REJECT code=observation_request_schema_invalid
+execution-null: REJECT code=observation_request_schema_invalid
+declaration-real: REJECT code=observation_request_provenance_invalid
+declaration-empty: REJECT code=observation_request_provenance_invalid
+declaration-null: REJECT code=observation_request_provenance_invalid
+declaration-int: REJECT code=observation_request_provenance_invalid
+execution_id-1char: ACCEPT execution_id='a' build='unknown'
+execution_id-64char: ACCEPT execution_id='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' build='unknown'
+execution_id-65char: REJECT code=observation_execution_id_invalid
+execution_id-leading-dash: REJECT code=observation_execution_id_invalid
+execution_id-leading-under: REJECT code=observation_execution_id_invalid
+execution_id-newline: REJECT code=observation_execution_id_invalid
+execution_id-unicode: REJECT code=observation_execution_id_invalid
+execution_id-int: REJECT code=observation_execution_id_invalid
+fixture_author-1char: ACCEPT execution_id='synthetic-observation-001' build='unknown'
+fixture_author-64char: ACCEPT execution_id='synthetic-observation-001' build='unknown'
+fixture_author-65char: REJECT code=observation_request_provenance_invalid
+fixture_author-space: REJECT code=observation_request_provenance_invalid
+fixture_author-newline: REJECT code=observation_request_provenance_invalid
+extra-top: REJECT code=observation_request_schema_invalid
+missing-operation: REJECT code=observation_request_schema_invalid
+extra-provenance: REJECT code=observation_request_provenance_invalid
+missing-provenance-declaration: REJECT code=observation_request_provenance_invalid
+wrong-operation: REJECT code=observation_request_schema_invalid
+wrong-observer-profile: REJECT code=observation_request_schema_invalid
+wrong-source-profile: REJECT code=observation_request_schema_invalid
+build-extra: REJECT code=build_schema_invalid
+build-list: REJECT code=build_schema_invalid
+build-declared-missing: REJECT code=build_schema_invalid
+provenance-list: REJECT code=observation_request_provenance_invalid
+valid-declared-build: ACCEPT execution_id='synthetic-observation-001' build='declared'
+declared-bool-bytes: REJECT code=module_bytes_limit
+declared-float-bytes: REJECT code=module_bytes_limit
+whitespace-valid: ACCEPT execution_id='synthetic-observation-001' build='unknown'
+utf8-bom: REJECT code=observation_request_json_invalid

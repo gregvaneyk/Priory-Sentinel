@@ -1,0 +1,7 @@
+<stdin>:17: ResourceWarning: unclosed database in <sqlite3.Connection object at <addr>>
+Object allocated at (most recent call last):
+  File "<stdin>", lineno 14
+  File "<repo>/tests/prefix_support.py", lineno 57
+    with sqlite3.connect(path) as conn:
+rows: [('lab-a', '{}', '0000000000000000000000000000000000000000000000000000000000000000')]
+done

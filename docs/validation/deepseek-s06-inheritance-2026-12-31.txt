@@ -1,0 +1,28 @@
+=== git rev-parse HEAD ===
+730e5e6d956c5f5f60ab808b46e6997e54fb5d04
+=== diff vs main c57a875 for sentinel/replay.py and tests/test_replay_security.py ===
+diff_main_exit:0
+=== diff vs partial base 3f4b56c for the same files ===
+diff_base_exit:0
+=== files changed from partial base 3f4b56c to current HEAD ===
+A	docs/DEEPSEEK-ASSIGNMENT.md
+A	docs/DEEPSEEK-CHECKPOINTS.md
+M	docs/NEXT-STEPS.md
+M	docs/PROGRESS.md
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.json
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.txt
+=== files changed from main c57a875 to current HEAD (non-doc summary) ===
+A	docs/DEEPSEEK-ASSIGNMENT.md
+A	docs/DEEPSEEK-CHECKPOINTS.md
+M	docs/NEXT-STEPS.md
+M	docs/PROGRESS.md
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.json
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.txt
+A	sentinel/execution_observation.py
+A	tests/test_execution_observation_request.py
+=== historical 0.0.10 full-suite line and summary ===
+666:test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) ... ok
+----------------------------------------------------------------------
+Ran 692 tests in 34.762s
+
+OK

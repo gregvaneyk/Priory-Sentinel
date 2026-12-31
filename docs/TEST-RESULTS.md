@@ -275,3 +275,21 @@ races, power-loss behavior and independent performance/detection comparison
 remain unvalidated. Browser visual rendering remains pending. Original licence,
 public name, operational capacity/retention and pilot approval remain owner
 decisions. No owner action is needed for the next offline development session.
+
+## DeepSeek DS-SENT-001 assignment records (separate from 0.0.10)
+
+The records below belong to the separate `deepseek/observation-validation`
+assignment branch and do not reclassify the historical 0.0.10 results above.
+
+- [S05 full-suite baseline](validation/deepseek-s05-full-suite-2026-12-31.txt)
+  and [metadata](validation/deepseek-s05-full-suite-2026-12-31.json): the
+  unmodified full suite at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575` ran
+  **703 tests in 90.073 seconds**, exited 1, and recorded **one failure** in
+  `test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
+  (`timestamp='2026-01-01T24:00:00Z'`). This is execution evidence, not a
+  validation pass.
+- [S06 independent review](validation/deepseek-s06-review-2026-12-31.md):
+  reproduces the failure, identifies the Python 3.14 `datetime.fromisoformat`
+  change and the inherited 0.0.10 baseline, reviews request admission and the
+  SQLite `ResourceWarning`s, and lists prioritised findings D01-D04 with proposed
+  corrections. No application code, test or fixture was changed in S06.

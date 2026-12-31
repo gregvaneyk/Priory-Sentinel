@@ -1,0 +1,16 @@
+test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) ... 
+  test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) (timestamp='2026-01-01T24:00:00Z') ... FAIL
+
+======================================================================
+FAIL: test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) (timestamp='2026-01-01T24:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_replay_security.py", line 81, in test_timestamp_profile_rejects_silent_coercions
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (failures=1)

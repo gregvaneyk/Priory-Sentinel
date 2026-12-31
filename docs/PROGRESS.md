@@ -602,3 +602,47 @@ failure traceback and summary are otherwise verbatim. No runtime, test or
 fixture file changed and no correction was attempted. S05 is done — FAIL
 RECORDED (execution recorded, not validation passed); next is S06 (independent
 request-parser/test review and defect/gap list).
+
+## 2026-12-31 — S05 reconciliation and S06 independent review
+
+Greg pushed the local S05 checkpoint; remote
+`deepseek/observation-validation` is
+`730e5e6d956c5f5f60ab808b46e6997e54fb5d04`, independently verified by Hal.
+
+S06 reproduced the timestamp failure at that revision with the focused method
+(exit 1; one test in 0.003 seconds; `FAILED (failures=1)`). Direct probes show
+Python 3.14.4's `datetime.fromisoformat` accepts `2026-01-01T24:00:00Z` and
+normalizes it to `2026-01-02 00:00:00+00:00`, while `24:00:01Z` still raises.
+The historical 0.0.10 full-suite output records the same test as `ok` on Python
+3.12.16 (line 666, `Ran 692 tests in 34.762s`, `OK`). CPython's 3.14 changelog
+records the `fromisoformat` change (gh-102450 / PR #105856). `git diff` shows
+`sentinel/replay.py` and `tests/test_replay_security.py` are identical to main
+`c57a875` and partial base `3f4b56c`; the failure is **inherited**, not
+introduced by the partial request-admission branch.
+
+The independent request-admission probe matrix exercised valid/invalid schema,
+provenance, token boundaries, duplicate keys, non-finite JSON, invalid UTF-8,
+depth, non-bytes input, declared/unknown builds and whitespace. No
+request-admission acceptance or payload-disclosure defect was reproduced. The
+focused suite also passes with `-W error::ResourceWarning` (11 tests, 0.003s,
+OK).
+
+The seven SQLite `ResourceWarning`s are inherited test hygiene: ten test files
+use `with sqlite3.connect(...)` without closing (the context manager commits or
+rolls back but does not close); runtime modules close connections explicitly in
+`finally` blocks. A clean reproduction of
+`tests/prefix_support.py::archived_rows` shows the warning allocated at line 57.
+One broader tracemalloc diagnostic was interrupted before completion and is not
+claimed as a completed run; its captured allocation tracebacks pointed to
+`tests/test_migration_prefix.py` and `tests/prefix_support.py`.
+
+Prioritised findings are D01 (High; inherited Python 3.14 timestamp acceptance,
+requires Hal review and a separate focused change), D02 (Low; test-only SQLite
+connection cleanup), D03 (Low; focused-test coverage gaps with no confirmed
+parser defect) and D04 (Info; fixed build-validator error codes, no change
+recommended). The full review, evidence links, commands and proposed corrections
+are in
+[deepseek-s06-review-2026-12-31.md](validation/deepseek-s06-review-2026-12-31.md).
+No application code, test or fixture was modified and no fix was attempted. S06
+is done — REVIEW/NO CHANGE; next is S07, with D01/D02 outside request-admission
+scope and D03 requiring owner/Hal approval before adding tests.
