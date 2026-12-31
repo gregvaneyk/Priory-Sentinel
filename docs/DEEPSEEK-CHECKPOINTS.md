@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 complete locally (read-only); later execution stages remain unchecked.  
-**Next:** S02 — read observation/provenance design and preservation contracts listed in assignment.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 complete locally (read-only); later execution stages remain unchecked.  
+**Next:** S03 — run unmodified baseline project checker, `python3 scripts/check_project.py`.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -25,9 +25,9 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
 
 - [x] **S00 — Confirm authorised isolated repo access; recover current local/remote branch and pending checkpoints; inspect branch, ancestry, working tree and Python/OS/SQLite versions. Read AGENTS and assignment/checkpoint register first** — done — PASS (2026-12-31; remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; started clean at `84c08f5fc55c792fa6e514b8ad023b834b9fe811`; see history).
   - Self-check: Record exact starting SHA/status and that preserved branches were not modified; no credentials in output.
-- [x] **S01 — Read current README, PROGRESS, NEXT-STEPS and TEST-RESULTS** — done — REVIEW/NO CHANGE (read at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; historical 0.0.10 692-test evidence distinguished from unexecuted partial 0.0.11 branch; see history).
+- [x] **S01 — Read current README, PROGRESS, NEXT-STEPS and TEST-RESULTS** — done — REVIEW/NO CHANGE (read at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; historical 0.0.10 692-test evidence distinguished from unexecuted partial 0.0.11 branch; see history).
   - Self-check: Record source revision and baseline/version/limitations in a short handoff. Distinguish historical 692 results from untested new branch.
-- [ ] **S02 — Read observation/provenance design and preservation contracts listed in assignment; split into substeps if necessary** — pending.
+- [x] **S02 — Read observation/provenance design and preservation contracts listed in assignment; split into substeps if necessary** — done — REVIEW/NO CHANGE (design and preservation contracts read at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; no source edits; summary in history).
   - Self-check: Summarise strict request contract, O01–O12 boundaries and prohibited changes. No source edits.
 - [ ] **S03 — Run unmodified baseline project checker, `python3 scripts/check_project.py`** — pending.
   - Self-check: Actual exit code, output and tested revision.
@@ -107,6 +107,22 @@ AgentRouter connectivity may be lost after its retry limit. This file is the rec
 - Exact next smallest action: S02 — read the observation/provenance design and preservation contracts listed in the assignment (split into substeps if necessary).
 - Owner decision required: no.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S01: record baseline reading handoff`; Greg handles the authenticated push.
+- Reconciliation 2026-12-31: Greg pushed the local S01 checkpoint; remote `deepseek/observation-validation` is `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`, and Hal independently verified S01 at that remote commit.
+
+### S02 — 2026-12-31 (attempt 1)
+
+- Stage/substep ID and attempt: S02, attempt 1.
+- Date/time and start/tested revision: 2026-12-31; started at clean `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`, matching remote; remote `main` remained `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote `dev/execution-observation-request-20261213` remained `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. No source, test or fixture was edited and no tests were run.
+- Action/command and observed exit/result: read `docs/EXECUTION-OBSERVATION.md`, `docs/EXECUTION-PROVENANCE.md`, `docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md`, `docs/LIBRENMS-RECORDINGS.md`, `docs/TIMESTAMP-COMPATIBILITY.md`, `docs/MIGRATION-PREFIX.md` and `docs/LEDGER-CAPTURE.md`; also inspected the partial `sentinel/execution_observation.py`, `tests/test_execution_observation_request.py` and `fixtures/execution-observation/request.json`. All commands were read-only and exited 0.
+- Request contract summary: `parse_request(bytes)` admits one exact, strict, synthetic request only (`schema`, `schema_version` actual integer 1, `execution: synthetic`, exact `provenance`, bounded ASCII `execution_id`, fixed `operation`/`observer_profile`/`source_profile`, and the unchanged 0.0.10 `producer_build` unknown/declared shape). Raw and canonical request bounds are 65,536 bytes each; duplicate keys, non-finite JSON, Boolean/float schema aliases, unknown/missing keys and inferred values are refused. The request cannot select a callable, import, command, package root or loader. The old 23/25-module descriptor profiles remain unchanged; the new observer profile explicitly names 27 source files. Only `parse_request` is implemented on this branch; the observer, assessor wrapper, result parser and result validator are not.
+- O01-O12 boundaries: all twelve recorder cases remain **unexecuted**; 0.0.10 descriptor/preservation tests do not count. They cover ordinary installed-package before/after source files and loaded subset (O01), unknown historical/claimed producer and unloaded modules (O02), missing/mismatched/unexpected/`__main__` origins with no assessor call (O03), lazy/proxy/custom/bytecode/zip/namespace/frozen/external origins without getter/import hooks (O04), read-time or between-point changes including reverted changes and endpoint limits (O05), registry replacement/addition/removal with retained outcome and no retry (O06), all-failed valid recording/replay/later success with complete history (O07), invalid manifest or fatal body rejection with distinct failed/not-started and null assessment (O08), real-data/synthetic contradiction refusal without relabelling (O09), unexpected exceptions/output failures with fixed payload-free codes and no fabricated hashes (O10), module/registry/record/assessment/canonical bounds, symlinks and no-overwrite refusal (O11), and installed-package plus old descriptor/LibreNMS/timestamp/ledger/migration-prefix/backup/bridge preservation (O12). The design also retains a monkey-patch limitation test: stable source hashes must not imply executed-code attestation.
+- Prohibited changes and preservation: do not implement the broader observer/result/CLI/file-output/durable-ingestion/ledger-publication/crash-recovery/signature/runtime-attestation scope on this assignment; do not overload `retrospective_assertion`, widen the format-1 descriptor, alter the 23/25-module profiles or change old assessment/identity/receipt/ledger/timestamp/migration-prefix/bridge formats; do not import descriptor-named code, invoke getters/loaders, retry to manufacture stability, truncate evidence, or modify `main` or the original development branch. Preserve the 0.0.6 timestamp spelling rule (8/9 fractional digits only with trailing zeros; no legacy/core widening), 0.0.8 same-transaction migration-prefix reconstruction and strict integer types, and the 0.0.7 bridge's explicit phases, first-committed receipt semantics and internal-consistency-only verification. Any correction outside request admission must stop for Hal.
+- First failures/interruptions and evidence path: none; read-only stage.
+- Files changed; compatibility notes: documentation only (this register, PROGRESS.md, NEXT-STEPS.md, assignment status). No runtime, test, fixture or preserved-branch changes.
+- Outcome: done — REVIEW/NO CHANGE.
+- Exact next smallest action: S03 — run `python3 scripts/check_project.py` on the unmodified branch and record the actual exit code, output and tested revision.
+- Owner decision required: no.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S02: record design and preservation reading handoff`; Greg handles the authenticated push.
 
 ### Stage entry template (copy for each attempt)
 

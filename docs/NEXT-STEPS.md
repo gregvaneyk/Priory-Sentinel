@@ -158,7 +158,7 @@ This branch is a separate assignment from the partial execution-observation chec
 
 ## Resumable staged DeepSeek assignment (2026-12-30)
 
-Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is complete locally (read-only); S02 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
+Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is complete locally (read-only); S03 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
 
 ## DeepSeek S00 checkpoint — 2026-12-31
 
@@ -184,7 +184,30 @@ branch. The eleven focused request-admission tests and O01-O12 remain
 **unexecuted**. The current environment is Python 3.14.4/Linux Mint 27/SQLite
 3.46.1. S01 was read-only; no tests ran and no runtime, test or fixture changed.
 **Next: S02** — read the observation/provenance design and preservation contracts
-listed in the assignment.
+listed in the assignment. The local S01 checkpoint is now remote-verified by Hal
+at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`.
+
+## DeepSeek S02 design and preservation handoff — 2026-12-31
+
+S02 read the observation/provenance design and preservation contracts at
+`c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; no source, test or fixture changed
+and no tests ran. The strict request admits one exact synthetic JSON object with
+fixed schema/profile values, actual-integer version 1, exact provenance, bounded
+ASCII execution ID and the unchanged unknown/declared producer-build shape;
+raw/canonical request limits are 65,536 bytes each. It cannot select a callable,
+import, command, package root or loader. The old 23/25-module profiles stay
+fixed and the new observer profile explicitly names 27 source files. Only
+`parse_request` is implemented; the observer, wrapper and result validators are
+not.
+
+All O01-O12 cases remain unexecuted. The case-by-case boundaries and the
+prohibited changes (no broader recorder/CLI/durable/ledger/attestation work, no
+descriptor or profile widening, no descriptor-selected imports or getter/loader
+calls, no retry-to-hide-instability, no truncation, no changes to `main` or the
+original development branch, and preservation of old timestamp/migration-prefix/
+bridge/provenance contracts) are recorded in
+[DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). **Next: S03** — run the
+unmodified project checker and record the actual exit code, output and revision.
 
 ## Next Pro-mode prompt — current handoff
 

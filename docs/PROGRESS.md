@@ -475,3 +475,44 @@ and O01-O12 **unexecuted**. The current environment is Python 3.14.4, Linux Mint
 27, SQLite 3.46.1. S01 was read-only: no tests ran and no runtime, test or
 fixture file changed. Next: S02 — read the observation/provenance design and
 preservation contracts listed in the assignment.
+
+## 2026-12-31 — S01 reconciliation and S02 design/preservation reading
+
+Greg pushed the local S01 checkpoint; remote
+`deepseek/observation-validation` is
+`c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`, independently verified by Hal.
+
+S02 read the observation/provenance design and preservation contracts at that
+revision: `EXECUTION-OBSERVATION.md`, `EXECUTION-PROVENANCE.md`,
+`research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md`,
+`LIBRENMS-RECORDINGS.md`, `TIMESTAMP-COMPATIBILITY.md`, `MIGRATION-PREFIX.md` and
+`LEDGER-CAPTURE.md`, plus the partial request module, its eleven-method focused
+test file and the request fixture. No source, test or fixture changed and no
+tests ran.
+
+The strict request contract admits one exact synthetic JSON object with fixed
+`schema`, actual-integer `schema_version: 1`, fixed `execution`/`operation`/
+`observer_profile`/`source_profile`, exact synthetic provenance, a bounded ASCII
+`execution_id` and the unchanged 0.0.10 unknown/declared `producer_build` shape.
+Raw and canonical request limits are 65,536 bytes each. Duplicate keys,
+non-finite JSON, Boolean/float aliases, unknown/missing keys and inferred values
+are refused. The request cannot select a callable, import, command, package root
+or loader. The old 23/25-module descriptor profiles remain fixed; the new
+observer profile explicitly names 27 source files. Only `parse_request` is
+implemented; the observer, assessor wrapper, result parser and validator are
+not.
+
+All O01-O12 recorder cases remain **unexecuted**; 0.0.10 tests do not execute
+them. The design requires separate evidence for declared producer builds,
+observed source files, loaded module relationships, invocation outcome and
+unknown executed/historical attribution, with all authentication/attestation
+fields false and coverage unknown. The full case-by-case summary and prohibited
+changes are recorded in
+[DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). In particular this
+assignment must not implement the broader observer/result/CLI/durable/ledger/
+attestation scope, overload `retrospective_assertion`, widen format-1
+descriptors or module profiles, import descriptor-selected code, call
+getter/loader hooks, retry to hide instability, truncate evidence, or modify
+`main` or the original development branch. Old timestamp, migration-prefix,
+bridge and provenance contracts remain preserved. S02 is done — REVIEW/NO
+CHANGE; next is S03 (run the unmodified project checker).
