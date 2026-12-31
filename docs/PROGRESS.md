@@ -566,3 +566,39 @@ failures/errors/skips. All eleven methods reported `ok`:
 Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27. No failure was
 observed and no correction was attempted. No runtime, test or fixture file
 changed. S04 is done — PASS; next is S05 (run the full regression suite).
+
+## 2026-12-31 — S04 reconciliation and S05 full-suite baseline
+
+Greg pushed the local S04 checkpoint; remote
+`deepseek/observation-validation` is
+`c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`, independently verified by Hal.
+
+S05 ran the complete unmodified regression suite at that revision:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+It exited **1** with **703 tests in 90.073 seconds** and **FAILED
+(failures=1)**, no errors or skips reported. The single failure is
+`test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
+subtest `timestamp='2026-01-01T24:00:00Z'`: at
+`tests/test_replay_security.py:81`, `with self.assertRaises(ValueError)`
+reported `AssertionError: ValueError not raised`. Seven `ResourceWarning`
+messages about unclosed SQLite connections were interleaved with otherwise
+passing test lines; they were not reported as failures or errors. Environment:
+Python 3.14.4, SQLite 3.46.1, Linux Mint 27.
+
+Full sanitized output is retained as
+[deepseek-s05-full-suite-2026-12-31.txt](validation/deepseek-s05-full-suite-2026-12-31.txt)
+(976 lines, SHA-256
+`8f5b66afebab34da7490e96ad8fd9508911d5009448f470866a2022c2ce08d7a`);
+metadata is in
+[deepseek-s05-full-suite-2026-12-31.json](validation/deepseek-s05-full-suite-2026-12-31.json).
+The raw local copy's SHA-256 is
+`9be497ca42bccbc2aaf89aaebd88cf989093b2d11b994c2e38f05ceb2d79faa4`. Only the
+checkout absolute path and memory addresses were sanitized; test results,
+failure traceback and summary are otherwise verbatim. No runtime, test or
+fixture file changed and no correction was attempted. S05 is done — FAIL
+RECORDED (execution recorded, not validation passed); next is S06 (independent
+request-parser/test review and defect/gap list).

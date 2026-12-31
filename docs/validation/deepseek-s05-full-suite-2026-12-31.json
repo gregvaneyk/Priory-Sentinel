@@ -1,0 +1,33 @@
+{
+  "task": "DS-SENT-001",
+  "stage": "S05",
+  "date": "2026-12-31",
+  "branch": "deepseek/observation-validation",
+  "tested_revision": "c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575",
+  "command": "python3 -m unittest discover -s tests -v",
+  "exit_code": 1,
+  "tests_run": 703,
+  "elapsed_seconds_reported_by_unittest": 90.073,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "result": "FAILED (failures=1)",
+  "failure": {
+    "test": "test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions",
+    "subtest": "timestamp='2026-01-01T24:00:00Z'",
+    "location": "tests/test_replay_security.py:81",
+    "observation": "ValueError not raised"
+  },
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "evidence": {
+    "sanitized_full_output": "docs/validation/deepseek-s05-full-suite-2026-12-31.txt",
+    "sanitized_full_output_sha256": "8f5b66afebab34da7490e96ad8fd9508911d5009448f470866a2022c2ce08d7a",
+    "raw_output_sha256_local_only": "9be497ca42bccbc2aaf89aaebd88cf989093b2d11b994c2e38f05ceb2d79faa4",
+    "sanitization": "Replaced the local checkout absolute path with <repo> and memory addresses with <addr>; test results, failure traceback and summary are otherwise verbatim."
+  },
+  "notes": "Unmodified full-suite baseline execution. No runtime, test or fixture change and no correction attempted in S05."
+}

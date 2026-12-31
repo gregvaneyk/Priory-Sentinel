@@ -158,7 +158,7 @@ This branch is a separate assignment from the partial execution-observation chec
 
 ## Resumable staged DeepSeek assignment (2026-12-30)
 
-Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 is complete locally (PASS); S05 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
+Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 is remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 is complete locally (FAIL RECORDED); S06 is next. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
 
 ## DeepSeek S00 checkpoint — 2026-12-31
 
@@ -237,6 +237,26 @@ DEEPSEEK-CHECKPOINTS.md. Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint
 27. No correction was attempted and no runtime, test or fixture changed.
 **Next: S05** — run the full regression suite and record the actual result,
 count, elapsed time, first failures and tested revision.
+The local S04 checkpoint is now remote-verified by Hal at
+`c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`.
+
+## DeepSeek S05 full-suite handoff — 2026-12-31
+
+S05 ran the unmodified `python3 -m unittest discover -s tests -v` at
+`c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575` and it exited **1** with **703 tests
+in 90.073 seconds** and **FAILED (failures=1)**; no errors or skips were
+reported. The single failure is
+`test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
+subtest `timestamp='2026-01-01T24:00:00Z'` at `tests/test_replay_security.py:81`:
+`ValueError not raised`. Seven `ResourceWarning` messages about unclosed SQLite
+connections were interleaved with passing tests and were not failures/errors.
+Full sanitized evidence is in
+[validation/deepseek-s05-full-suite-2026-12-31.txt](validation/deepseek-s05-full-suite-2026-12-31.txt)
+and its metadata in the matching `.json` file. No runtime, test or fixture
+changed and no correction was attempted. **Next: S06** — review the request
+parser and tests independently, reproduce/classify the failure and produce a
+prioritised defect/gap list; stop for Hal if a fix would leave the authorised
+request-admission scope.
 
 ## Next Pro-mode prompt — current handoff
 

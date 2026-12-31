@@ -2,8 +2,8 @@
 
 **Assignment:** [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md)  
 **Branch:** `deepseek/observation-validation` only.  
-**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 complete locally (PASS); later execution stages remain unchecked.  
-**Next:** S05 — run unmodified full suite, `python3 -m unittest discover -s tests -v`.  
+**Status:** in progress; S00 remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 complete locally (FAIL RECORDED); later execution stages remain unchecked.  
+**Next:** S06 — review request parser and tests independently and produce a prioritised, reproducible defect/gap list.  
 **Register introduced:** 2026-12-30, following assignment commit `42bb107d2f5e519eb717b116bec08bcf9464cef3`.
 
 This is the durable task queue, not a record of successful execution until actual evidence is attached. DeepSeek updates it after each bounded stage; Greg can restart the agent with the same short launch prompt. Do not mark work complete from chat memory or the planning document.
@@ -31,9 +31,9 @@ One invocation normally completes exactly one numbered stage, or one bounded S07
   - Self-check: Summarise strict request contract, O01–O12 boundaries and prohibited changes. No source edits.
 - [x] **S03 — Run unmodified baseline project checker, `python3 scripts/check_project.py`** — done — PASS (exit 0 at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; output in history and PROGRESS.md).
   - Self-check: Actual exit code, output and tested revision.
-- [x] **S04 — Run unmodified focused request suite, `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`** — done — PASS (exit 0; 11 tests passed in 0.008s at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; no failures; see history).
+- [x] **S04 — Run unmodified focused request suite, `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`** — done — PASS (exit 0; 11 tests passed in 0.008s at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; no failures; see history).
   - Self-check: Actual result, count, elapsed time, first failures, tested revision.
-- [ ] **S05 — Run unmodified full suite, `python3 -m unittest discover -s tests -v`** — pending.
+- [x] **S05 — Run unmodified full suite, `python3 -m unittest discover -s tests -v`** — done — FAIL RECORDED (exit 1; 703 tests in 90.073s; 1 failure in `test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions` at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; full evidence retained; no fix attempted; see history).
   - Self-check: Actual result/count/elapsed time and evidence that no source/test/fixture was edited before baseline. Preserve first failures.
 - [ ] **S06 — Review request parser and tests independently; produce a prioritised, reproducible defect/gap list** — pending.
   - Self-check: For each candidate: code reference, reproduction or specific missing test, impact, proposed narrow action. No speculative rewrite.
@@ -163,6 +163,19 @@ Development checks passed. Run the unittest suite separately; no VM or CI execut
 - Exact next smallest action: S05 — run `python3 -m unittest discover -s tests -v` and record the actual result/count/elapsed time, any first failures and the tested revision.
 - Owner decision required: no.
 - Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S04: record focused request suite baseline`; Greg handles the authenticated push.
+- Reconciliation 2026-12-31: Greg pushed the local S04 checkpoint; remote `deepseek/observation-validation` is `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`, and Hal independently verified S04 at that remote commit.
+
+### S05 — 2026-12-31 (attempt 1)
+
+- Stage/substep ID and attempt: S05, attempt 1.
+- Date/time and start/tested revision: 2026-12-31 21:47 +02:00; started at clean `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575` on `deepseek/observation-validation`, matching remote; remote `main` remained `c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58` and remote `dev/execution-observation-request-20261213` remained `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`.
+- Action/command and observed exit/result: `python3 -m unittest discover -s tests -v` exited **1**. **Ran 703 tests in 90.073 seconds; FAILED (failures=1)**, no errors or skips reported. The single failure is `test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions` subtest `timestamp='2026-01-01T24:00:00Z'`: at `tests/test_replay_security.py:81`, `with self.assertRaises(ValueError)` reported `AssertionError: ValueError not raised`. Seven `ResourceWarning` messages about unclosed SQLite connections were interleaved with otherwise passing test lines; they were not reported as failures or errors. Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27.
+- First failures/interruptions and evidence path: the failure above was the first and only failure. Full sanitized output is retained as `docs/validation/deepseek-s05-full-suite-2026-12-31.txt` (976 lines, SHA-256 `8f5b66afebab34da7490e96ad8fd9508911d5009448f470866a2022c2ce08d7a`); metadata is in `docs/validation/deepseek-s05-full-suite-2026-12-31.json`; the raw local copy's SHA-256 is `9be497ca42bccbc2aaf89aaebd88cf989093b2d11b994c2e38f05ceb2d79faa4`. Only the checkout absolute path and memory addresses were sanitized; test results, failure traceback and summary are otherwise verbatim.
+- Files changed; compatibility notes: documentation and validation evidence only (this register, PROGRESS.md, NEXT-STEPS.md, assignment status, and the two S05 validation files). No runtime, test, fixture or preserved-branch changes. No correction was attempted.
+- Outcome: done — FAIL RECORDED (execution recorded, not validation passed).
+- Exact next smallest action: S06 — review the request parser and tests independently; reproduce and classify the observed failure/gaps and produce a prioritised defect/gap list. If a correction requires a change outside request admission, stop and raise it for Hal.
+- Owner decision required: no at S05; S06 review determines whether the failure is in-scope.
+- Commit description; report remote verified SHA (or local-only SHA) after commit: `DS-SENT-001 S05: record full-suite failure evidence`; Greg handles the authenticated push.
 
 ### Stage entry template (copy for each attempt)
 
