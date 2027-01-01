@@ -1,5 +1,9 @@
 # Next steps — read before continuing
 
+## Active handoff — 2027-01-01
+
+DS-SENT-001 is closed and independently verified at `1b5340983ada1bd202fe23056ed41bd5067bb23b`. The development baseline for the next Hal-owned D01 workstream is the separate `hal/d01-timestamp-compatibility-20270101` branch rooted at S13; do not resume the completed assignment or change main. See the [independent receipt](validation/hal-s13-remote-verification-2027-01-01.md). Earlier sections below retain chronological context. The current prompt at the end controls this workstream.
+
 ## Current verified development state
 
 Version **0.0.10**, developed on **13 December 2026**. Current private GitHub main
@@ -487,8 +491,12 @@ final independent verification; no claim is made that the full regression suite
 passes or that version 0.0.11 is ready for integration. No further DeepSeek
 stage is authorised.
 
+## Hal final independent S13 verification — 2027-01-01
+
+S13 remote-verified by Hal at `1b5340983ada1bd202fe23056ed41bd5067bb23b` (REVIEW/NO CHANGE; preservation and evidence integrity PASS); DS-SENT-001 closed within authorised validation scope. See [Hal's independent receipt](validation/hal-s13-remote-verification-2027-01-01.md). All 23 frozen evidence files and the manifest were read byte-for-byte and independently verified: 24 matches, zero mismatches, verification exit 0. Main, original development and S08 recovery unchanged; only approved additive request tests differ from the original partial base outside documentation. S11 remains FAIL RECORDED; no new project tests or runtime changes in this review. Separate Hal-owned branch for inherited D01; D02 deferred, observer and all O01–O12 remain unimplemented/unexecuted. 0.0.11 not ready for integration. Do not start another DeepSeek stage.
+
 ## Next Pro-mode prompt — current handoff
 
-Copy this exact prompt into the DeepSeek development session (repeat on reconnect):
+Copy into Hal's next development session, not the completed DeepSeek assignment:
 
-> DeepSeek, DS-SENT-001 is complete within its authorised validation scope at the S13 checkpoint. Do not start another stage or modify application code/tests/fixtures. Greg must perform the authenticated non-forced push of `deepseek/observation-validation` and Hal must independently verify the S13 remote checkpoint. If resumed, read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md, docs/DEEPSEEK-CHECKPOINTS.md and docs/NEXT-STEPS.md at the latest Hal-verified remote head; stop if the checkout is stale, diverged or dirty. Retain S11 as FAIL RECORDED (714 tests executed, 713 passed, one known D01 failure, zero unexpected failures); retain D01 as a Hal-owned integration blocker and D02 as deferred test maintenance; retain all O01-O12 cases and the monkey-patch limitation test as unimplemented and unexecuted; retain the future explicit 27-file observation profile as separate from the unchanged 23/25-module provenance profiles. No application/test/fixture edit, D01/D02 fix, merge, rebase, reset, force-push, preserved-branch or recovery-branch change, provider/production change, O01–O12 implementation/completion claim, or claim that the full regression suite passes or version 0.0.11 is ready for integration.
+> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md and docs/validation/hal-s13-remote-verification-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only the next bounded D01 step: reproduce the inherited Python 3.14 midnight-hour acceptance at the exact starting revision, audit relevant timestamp parsers and existing error/identity contracts, and define the smallest compatibility correction and regression matrix. Preserve the existing rejected timestamp spelling and all accepted offsets, precision, normalization, epoch/overflow rules, legacy/Wazuh timestamp behavior, evidence schemas and identifiers. Do not broaden scope, fix D02, implement O01–O12, merge or force-push. Use synthetic offline data; record actual interpreter versions, exact commands, exit codes and limitations; if Python 3.14 is unavailable, request the specific isolated LenovoMint reproduction rather than claiming a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, verify the remote checkpoint and provide the next exact continuation prompt. No production changes, paid services, hosted CI or release.

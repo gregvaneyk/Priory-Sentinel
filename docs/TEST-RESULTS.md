@@ -394,3 +394,5 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   Hal-owned integration blocker; D02 is deferred test maintenance; O01-O12 and
   the monkey-patch limitation test remain unimplemented/unexecuted. No
   application code, test or fixture was changed in S13.
+
+- [Hal independent S13 verification](validation/hal-s13-remote-verification-2027-01-01.md): remote S13 `1b5340983ada1bd202fe23056ed41bd5067bb23b` verified. 23 evidence files plus manifest matched exact byte sizes, SHA-256 and Git blob SHA-1 (verification subprocess exit 0). Preservation PASS, all 11 original request tests retained plus 11 additive methods; main, original dev and S08 recovery unchanged. S11 execution at `07ba3545b1992058cd36f574853418d21fb17dbb` remains FAIL RECORDED; evidence checkpoint `1d162c9e7226777be643a5cc03c6c0a471043d30`. No fresh project test run, D01 correction or observer validation is claimed. Assignment closed within authorised scope; integration blocked.
