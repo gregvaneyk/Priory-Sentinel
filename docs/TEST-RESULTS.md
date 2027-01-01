@@ -517,3 +517,19 @@ D01.4b PASS. Greg confirmed the LenovoMint Hal agent stopped with no unpushed ch
 Hal independently verified exact remote D01.5 `47362ac9e84346659e34c89e0eeeb1970ae1eb01`: all protected refs, complete tree preservation and 60 unique remote file hashes (66 listed checks), 199 verified input references, only three narrow runtime corrections and 14 additive test methods. No mismatch. Full regression remains 728/728 on actual Python 3.12.16, 3.13.5 and 3.14.4; 3.11 not freshly tested; no fresh test execution in this remote review. D01 closed within authorised scope. D02 deferred, structural UTC_TIME limitation retained, S13 and historical S11 FAIL RECORDED preserved. No integration or release approval. See [Hal closure receipt](validation/hal-d01-5-remote-verification-2027-01-01.md) and its [verification metadata](validation/hal-d01-5-remote-verification-2027-01-01.json).
 
 New `dev/execution-observation-implementation-20270101` child branch starts from exact D01.5. DS-SENT-001 stays closed, new DS-SENT-002 [assignment and stage register](OBSERVATION-IMPLEMENTATION.md) authorises **I01 only**: freeze standalone static 27-file observer inventory and bound constants, five additive tests. No existing code/test/fixture or contract change in this authorisation checkpoint; no O01–O12/monkey-patch implementation or evidence. The observer source inventory is independent of legacy declared producer 23/25 profiles. Greg switches only the clean, synchronised completed DeepSeek checkout to the new branch, then runs the exact I01 prompt. Hal verifies every subsequent checkpoint before another stage.
+
+## 2027-01-01 — DS-SENT-002 I01 static observer source inventory
+
+- [I01 validation report](validation/deepseek-i01-validation-2027-01-01.md),
+  [checker](validation/deepseek-i01-checker-2027-01-01.txt),
+  [new suite](validation/deepseek-i01-new-suite-2027-01-01.txt),
+  [request suite](validation/deepseek-i01-request-suite-2027-01-01.txt) and
+  [execution-provenance suite](validation/deepseek-i01-provenance-suite-2027-01-01.txt):
+  at parent `4029b781732ad387994f3e840acdc30a7936f1ef` on Python 3.14.4, the
+  project checker exited 0 (wall 0.218514s), the new five-method inventory suite
+  passed 5 tests in 0.005s, the existing request suite passed 22 tests in
+  0.025s, and the existing execution-provenance suite passed 57 tests in
+  20.199s. All exited 0 with zero failures/errors/skips; the provenance suite
+  emitted 14 ResourceWarning lines / 7 unclosed-database warnings. Full
+  regression, installed-package, bound-enforcement and end-to-end O01-O12 tests
+  were not executed in I01.

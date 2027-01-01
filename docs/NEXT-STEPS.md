@@ -738,8 +738,40 @@ Hal independently verified exact remote D01.5 `47362ac9e84346659e34c89e0eeeb1970
 
 New `dev/execution-observation-implementation-20270101` child branch starts from exact D01.5. DS-SENT-001 stays closed, new DS-SENT-002 [assignment and stage register](OBSERVATION-IMPLEMENTATION.md) authorises **I01 only**: freeze standalone static 27-file observer inventory and bound constants, five additive tests. No existing code/test/fixture or contract change in this authorisation checkpoint; no O01–O12/monkey-patch implementation or evidence. The observer source inventory is independent of legacy declared producer 23/25 profiles. Greg switches only the clean, synchronised completed DeepSeek checkout to the new branch, then runs the exact I01 prompt. Hal verifies every subsequent checkpoint before another stage.
 
+
+## DS-SENT-002 I01 static observer inventory — 2027-01-01
+
+I01 completed locally on `dev/execution-observation-implementation-20270101` at
+parent `4029b781732ad387994f3e840acdc30a7936f1ef` (clean, local/remote HEAD
+equal). Only `sentinel/source_observation.py` and
+`tests/test_source_observation_inventory.py` were added as non-documentation
+files. The module is a standalone static 27-path inventory plus five fixed
+bounds; the profile is independent of the unchanged 23/25-module producer
+profiles. No existing runtime, fixture, test, contract, `MODULE_PROFILES`,
+version metadata or request parser was modified.
+
+Results on `/usr/bin/python3` (Python 3.14.4, SQLite 3.46.1, Linux Mint 27):
+checker exit 0 (wall 0.218514s); new five-method suite 5 tests in 0.005s, OK;
+existing request suite 22 tests in 0.025s, OK; existing execution-provenance
+suite 57 tests in 20.199s, OK. All exited 0 with zero failures/errors/skips;
+the provenance suite emitted 14 ResourceWarning lines / 7 unclosed-database
+warnings. Full regression, installed-package, bound-enforcement, source
+reading, registry inspection, wrapper/result API, O01-O12 and the monkey-patch
+limitation test remain unexecuted in I01.
+
+Evidence:
+[validation report](validation/deepseek-i01-validation-2027-01-01.md),
+[checker](validation/deepseek-i01-checker-2027-01-01.txt),
+[new suite](validation/deepseek-i01-new-suite-2027-01-01.txt),
+[request suite](validation/deepseek-i01-request-suite-2027-01-01.txt),
+[execution-provenance suite](validation/deepseek-i01-provenance-suite-2027-01-01.txt)
+and [manifest](validation/deepseek-i01-evidence-2027-01-01.json).
+I01 is complete locally and awaits Greg's authenticated non-forced push and
+Hal's independent review. I02 and later stages remain unauthorised; do not start
+I02 without Hal's next prompt.
+
 ## Next Pro-mode prompt — current handoff
 
 Copy into DeepSeek in the correctly synchronised new branch only:
 
-> DeepSeek, this is NEW assignment DS-SENT-002, stage I01 ONLY, on `dev/execution-observation-implementation-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. Greg authorises this isolated synthetic development task in the established harness; do not use another provider, paid resources, production data or credentials. DS-SENT-001 is closed and immutable at `1b5340983ada1bd202fe23056ed41bd5067bb23b`; D01 is closed within its verified compatibility scope at `47362ac9e84346659e34c89e0eeeb1970ae1eb01`. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, and the D01 closure receipt. Verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Follow the exact I01 scope and acceptance checks in docs/OBSERVATION-IMPLEMENTATION.md: add ONLY sentinel/source_observation.py with the frozen standalone literal 27-path source-observation inventory and five fixed bound constants, plus only tests/test_source_observation_inventory.py with five additive methods; the profile is not a declared producer-build layout. Do not modify existing runtime, fixtures, tests, contracts, MODULE_PROFILES, version metadata or request parser. No source reading, registry inspection, wrapper, result API, O01–O12 or monkey-patch limitation implementation is authorised. Run the project checker, new five-method focused suite, existing 22-method request suite and existing 57-method execution-provenance suite exactly as recorded in the I01 acceptance checks; record actual interpreter/SQLite/OS, tested parent and changed-file hashes, stdout/stderr, exit codes, counts and limitations. Do not run a later stage or present unexecuted bounds/end-to-end tests as passed. Save evidence and update docs/OBSERVATION-IMPLEMENTATION.md, PROGRESS, TEST-RESULTS and NEXT-STEPS, commit locally on this branch, report exact SHA and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action. If interrupted, recover existing work without discarding it; do not classify an unexecuted check as PASS.
+> DeepSeek, DS-SENT-002 I01 is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02 or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt and the I01 validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the completed I01 inventory and all existing contracts, tests and fixtures; no O01–O12, source reading, registry inspection, wrapper/result API or monkey-patch implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.
