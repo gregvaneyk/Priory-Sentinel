@@ -372,3 +372,13 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   `ResourceWarning` messages (172 `ResourceWarning` lines), matching S05 and
   S07.D03.c. This is execution evidence, not a validation pass; D01 remains an
   integration blocker and D02 remains deferred test maintenance.
+
+- [S12 O01-O12 coverage review](validation/deepseek-s12-o01-o12-coverage-2027-01-01.md):
+  reviewed the design and observation contract at
+  `1d162c9e7226777be643a5cc03c6c0a471043d30`. Request admission is implemented
+  with 22 passing focused tests; the observer, wrapper, result parser/validator
+  and `source_observation.py` are absent, and **all O01-O12 remain
+  unimplemented/unexecuted**. The 27-file observer inventory is missing
+  `source_observation.py`; no 0.0.11 module profile or O01-O12 fixtures/tests
+  exist. No tests were executed and no application code, test or fixture was
+  changed in S12. D01/D02 remain outstanding inherited issues.

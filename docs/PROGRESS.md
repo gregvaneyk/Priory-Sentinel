@@ -911,3 +911,29 @@ application code, test or fixture changed and no fix was attempted. S11 is done
 — FAIL RECORDED (the known D01 failure remains and blocks a successful full-suite
 handoff); next is S12 (O01-O12 coverage review) after Greg's authenticated
 non-forced push and Hal's independent remote verification.
+
+## 2027-01-01 — S11 verification and S12 O01-O12 coverage review
+
+Hal independently verified S11 FAIL RECORDED at remote commit
+`1d162c9e7226777be643a5cc03c6c0a471043d30`: 714 tests executed, 713 passed,
+one known D01 failure, zero unexpected failures. Greg's authenticated push moved
+the authoritative `deepseek/observation-validation` branch to that commit.
+
+S12 reviewed O01-O12 against the same-process design and the observation
+contract at that head. The request-admission portion is implemented with 22
+passing focused tests; `observe_assessment`, `ObservationResult`,
+`parse_observation`, `validate_result` and `source_observation.py` are absent.
+`sentinel` has 26 `.py` files, the 27-file observer inventory is missing
+`source_observation.py`, no 0.0.11 inventory profile exists in
+`MODULE_PROFILES`, and no test source file references O01-O12. All twelve
+recorder cases remain **unimplemented and unexecuted**; request-admission
+overlaps (malformed request JSON, synthetic declarations, token/request bounds)
+are not observer/wrapper case evidence. The monkey-patch limitation
+requirement is also unexecuted.
+
+The full case-by-case matrix, acceptance gaps and recommendation are in
+[deepseek-s12-o01-o12-coverage-2027-01-01.md](validation/deepseek-s12-o01-o12-coverage-2027-01-01.md).
+No application code, test or fixture was changed and no tests were executed in
+S12. S12 is done — REVIEW/NO CHANGE; next is S13 (freeze evidence, final branch
+review and independent-review handoff) after Greg's authenticated non-forced
+push and Hal's independent remote verification.
