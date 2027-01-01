@@ -1,0 +1,30 @@
+DS-SENT-002 I02.a validation transcript
+Date: 2027-01-01 (Africa/Johannesburg)
+Tested parent commit: 7e0b1c2f1a545692312c99ee155232377740938b
+Branch: dev/execution-observation-implementation-20270101
+Runtime executable: /usr/bin/python3
+Python: 3.14.4
+SQLite: 3.46.1
+OS: Linux Mint 27
+Platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.43
+Changed source file SHA-256: 681165e9fad97d08c6deb12627a7eec967155ed2c1fa96f9dc8ca1c8b260320e
+Changed test file SHA-256: 9c64565639b5e3b6672660696fafa5ff4e4a2a9e74ab35733f22f8eda02d3ad6
+
+Command: python3 scripts/check_project.py
+Exit code: 0
+Elapsed wall seconds: 0.141844
+Stdout lines: 10
+Stderr lines: 0
+
+=== stdout ===
+Development metadata: version 0.0.10; no external runtime dependencies.
+Candidate manifest: 3 profiles; upstream deployments remain gated.
+Synthetic replay fixture: 5 events parsed.
+normalized-health.jsonl: 2 unique events, 0 duplicates, 0 explicit skips.
+wazuh-windows.jsonl: 4 unique events, 1 duplicates, 2 explicit skips.
+collection/wazuh.jsonl: 4 original observations, 5 parsed occurrences, 0 rejected.
+collection/forwarder.jsonl: 4 original observations, 4 parsed occurrences, 0 rejected.
+collection/health.jsonl: 2 original observations, 2 parsed occurrences, 0 rejected.
+collection/rejected.jsonl: 1 original observations, 1 parsed occurrences, 1 rejected.
+Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.
+=== stderr ===

@@ -2,9 +2,10 @@
 
 **Start:** 2027-01-01. **Owner:** Greg. **Supervisor and integration reviewer:** Hal.
 **Branch:** `dev/execution-observation-implementation-20270101`. **Frozen parent:** `47362ac9e84346659e34c89e0eeeb1970ae1eb01`.
-**Status:** I01 complete locally; awaiting Greg's authenticated non-forced push and
-Hal's independent review. I02 and later stages are not authorised. DS-SENT-001
-remains closed.
+**Status:** I01 independently verified PASS at remote commit
+`7e0b1c2f1a545692312c99ee155232377740938b`. I02.a is complete locally and awaits
+Greg's authenticated non-forced push and Hal's independent review; I02.b, I02.c
+and later stages are not authorised. DS-SENT-001 remains closed.
 The previous 728-test baseline passed on 3.12.16, 3.13.5 and 3.14.4. No release,
 merge, product-readiness or O01–O12 result is implied. Metadata remains 0.0.10
 until a separately authorised integration milestone. D01 is independently closed
@@ -36,8 +37,9 @@ the isolated external model session is required before it reads private source.
 
 | Stage | Scope | Status |
 | --- | --- | --- |
-| I01 | Explicit separate 27-file static inventory and bound constants, five focused tests | Complete locally — awaiting Greg's push and Hal's independent review |
-| I02 | Hal review and freeze detailed snapshot/record structures and safe failure codes within contract; staged bounded regular-file/source read | Not authorised |
+| I01 | Explicit separate 27-file static inventory and bound constants, five focused tests | Complete — independently verified PASS at `7e0b1c2...` |
+| I02 | Hal review and freeze detailed snapshot/record structures and safe failure codes within contract; staged bounded regular-file/source read | Partially authorised: I02.a only; I02.b/I02.c not authorised |
+| I02.a | Bounded single-source-file descriptor-relative read helper and eight focused tests | Complete locally — awaiting Greg's push and Hal's independent review |
 | I03 | Exact-type bounded registry capture, safe origin and alias validation (split into small substages) | Not authorised |
 | I04 | Before/after snapshot construction and private identity comparison, unavailable/change detection | Not authorised |
 | I05 | Hal review of exact observation/result schema, canonical binding and bounded structural validation, with synthetic fixtures | Not authorised |
@@ -163,12 +165,96 @@ unclosed-database warnings. The only non-documentation additions are
 
 Full regression, installed package, bound enforcement, source reading, registry
 inspection, wrapper/result API, O01–O12 and the monkey-patch limitation test
-remain unexecuted in I01. I01 is not independently verified yet; do not start
-I02 without Hal's next prompt. Evidence:
+remain unexecuted in I01. I01 is independently verified PASS at remote
+`7e0b1c2f1a545692312c99ee155232377740938b` (eight evidence/source hashes
+matched; 84 focused tests passed; checker exit 0; exact 27-file inventory and
+five new methods confirmed; protected branches unchanged). Evidence:
 [I01 validation report](validation/deepseek-i01-validation-2027-01-01.md),
 [transcripts](validation/deepseek-i01-checker-2027-01-01.txt) and
 [manifest](validation/deepseek-i01-evidence-2027-01-01.json).
 
+## I02.a authorisation — 2027-01-01
+
+Hal's explicit authorisation for I02.a only (bounded single-source-file reading):
+
+> DeepSeek, continue DS-SENT-002 on `dev/execution-observation-implementation-20270101` in the existing `/home/greg/Documents/deepseek-harness/default-workspace/Priory-Sentinel-i01` checkout.
+>
+> Hal has independently verified I01 PASS at remote commit `7e0b1c2f1a545692312c99ee155232377740938b`. All eight evidence/source hashes matched; all 84 focused tests passed, the checker exited 0, the exact 27-file inventory and five new methods were confirmed, and all five protected branches remain unchanged.
+>
+> Reconcile I01 as independently verified and complete. This prompt is Hal's explicit authorisation for **I02.a ONLY — bounded single-source-file reading**. Record it in the assignment register and NEXT-STEPS as part of this stage's commit.
+>
+> Read AGENTS.md, README.md, PROGRESS, TEST-RESULTS, NEXT-STEPS, OBSERVATION-IMPLEMENTATION.md, EXECUTION-OBSERVATION.md, the same-process observation design and I01 evidence. Verify that local HEAD and actual remote HEAD match the exact I01 checkpoint and that the working tree is clean.
+>
+> **Implementation scope**
+>
+> Modify only `sentinel/source_observation.py` and add `tests/test_source_observation_read.py` outside documentation. Preserve the frozen I01 inventory, constants, existing tests and all legacy producer profiles.
+>
+> Implement the private helper `_read_source_file(package_fd, path, remaining_bytes)`.
+>
+> - Accept only an already-open trusted package-directory descriptor, an exact string member of SOURCE_FILES, and an actual integer remaining-byte budget between zero and MAX_TOTAL_SOURCE_BYTES.
+> - Do not accept arbitrary paths, traverse directories, resolve symlinks, derive a package root or inspect the registry.
+> - Verify the supplied descriptor identifies a directory.
+> - Use descriptor-relative, non-following stat and open operations, including `O_NOFOLLOW` and `O_NONBLOCK`. Refuse unsupported platform capabilities safely; do not implement an insecure fallback.
+> - Refuse missing, symlinked or non-regular files before reading. Verify the opened file with fstat.
+> - Compare device, inode, mode, size, nanosecond modification and change timestamps before and after reading; exclude access timestamps. Also check the directory entry afterward to detect replacement.
+> - Enforce the smaller of MAX_SOURCE_BYTES and the remaining budget before reading. Never read beyond the admitted size. Use one bounded read pass with incremental SHA-256, without retrying to manufacture stability.
+> - Never return a complete reference for incomplete, changed, oversized, refused or failed reads.
+> - Always close the opened file descriptor, without closing the caller's directory descriptor.
+>
+> Use this internal result structure: `path`, `status`, `code`, `filesystem_bytes`, `bytes_read`, `reference`.
+>
+> Status is `available` or `unavailable`. On success, code is null and reference contains exactly `bytes` and `sha256`. On failure, reference is null. Preserve actual measured metadata and read count; unavailable measurements remain null. An invalid supplied path must not be echoed.
+>
+> Use fixed safe failure codes: `source_read_invalid_input`, `source_read_unsupported`, `source_read_unavailable`, `source_read_not_regular`, `source_read_symlink`, `source_read_limit`, `source_read_changed`, `source_read_incomplete`, `source_read_io_error`.
+>
+> Do not expose absolute paths, file contents, exception messages, tracebacks or secret markers in results. This is an internal reader structure, not the final public observation schema or an executed-code attestation.
+>
+> **Focused regression tests**
+>
+> Add eight test methods covering:
+>
+> 1. Exact digest and byte counts for ordinary and empty synthetic files.
+> 2. Exact and overflow per-file/remaining-budget boundaries; no read on preflight overflow.
+> 3. Invalid paths, argument types, descriptors and budgets.
+> 4. Missing files, symlinks, directories and synthetic FIFO refusal.
+> 5. File replacement between stat and open.
+> 6. Detectable modification during reading and directory-entry replacement.
+> 7. Short reads and injected I/O failures, including partial read counts, safe diagnostics and descriptor cleanup.
+> 8. Unsupported capability refusal and preservation of the caller's directory descriptor.
+>
+> Use temporary synthetic directories and deterministic fault injection. Do not access real system files or create device nodes.
+>
+> **Validation**
+>
+> Run and record the actual results of:
+>
+> - `python3 scripts/check_project.py`
+> - `python3 -m unittest discover -s tests -p test_source_observation_read.py -v`
+> - `python3 -m unittest discover -s tests -p test_source_observation_inventory.py -v`
+> - `python3 -m unittest discover -s tests -p test_execution_observation_request.py -v`
+>
+> Expected test counts: 8 new, 5 inventory and 22 request tests. Record actual interpreter, SQLite version, OS, exact tested revision, changed-file hashes, command outputs, exit codes, elapsed times and any warnings or failures. Do not classify skipped or interrupted checks as passed.
+>
+> Save validation evidence and update OBSERVATION-IMPLEMENTATION.md, PROGRESS, TEST-RESULTS and NEXT-STEPS. Commit locally and stop for Greg's authenticated non-forced push and Hal's independent verification.
+>
+> Do not implement I02.b, I02.c, registry inspection, the wrapper, public result APIs, O01–O12 or the monkey-patch limitation case. Do not fix D02, alter historical contracts, merge, force-push, use hosted CI, release or access production systems.
+
+## I02.a execution record — 2027-01-01
+
+I02.a ran at parent `7e0b1c2f1a545692312c99ee155232377740938b` on
+`/usr/bin/python3` (Python 3.14.4, SQLite 3.46.1, Linux Mint 27). Results:
+checker exit 0 (0.141844s); new eight-method suite 8 tests in 0.020s, OK;
+I01 inventory suite 5 tests in 0.005s, OK; existing request suite 22 tests in
+0.020s, OK. All four commands exited 0 with zero failures/errors/skips and no
+ResourceWarning lines. Only `sentinel/source_observation.py` was modified and
+`tests/test_source_observation_read.py` was added as non-documentation files;
+the frozen I01 inventory, constants and tests are preserved. Full regression,
+installed-package checks, I02.b/I02.c, registry inspection, wrapper/result APIs,
+O01–O12 and the monkey-patch limitation test remain unexecuted. Evidence:
+[I02.a validation report](validation/deepseek-i02a-validation-2027-01-01.md),
+[transcripts](validation/deepseek-i02a-checker-2027-01-01.txt) and
+[manifest](validation/deepseek-i02a-evidence-2027-01-01.json).
+
 ## Exact current launch prompt
 
-> DeepSeek, DS-SENT-002 I01 is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02 or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt and the I01 validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the completed I01 inventory and all existing contracts, tests and fixtures; no O01–O12, source reading, registry inspection, wrapper/result API or monkey-patch implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.
+> DeepSeek, DS-SENT-002 I02.a is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02.b, I02.c or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt, the I01 validation report and the I02.a validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the frozen I01 inventory, the I02.a reader and tests, and all existing contracts, tests and fixtures; no registry inspection, wrapper, public result API, O01–O12 or monkey-patch limitation implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.

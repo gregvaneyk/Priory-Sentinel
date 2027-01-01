@@ -1308,3 +1308,60 @@ authorised. Evidence:
 [deepseek-i01-validation-2027-01-01.md](validation/deepseek-i01-validation-2027-01-01.md),
 [transcripts](validation/deepseek-i01-checker-2027-01-01.txt) and
 [manifest](validation/deepseek-i01-evidence-2027-01-01.json).
+
+## 2027-01-01 — DS-SENT-002 I01 verified; I02.a bounded single-source-file reading
+
+Hal independently verified I01 PASS at remote commit
+`7e0b1c2f1a545692312c99ee155232377740938b`: all eight evidence/source hashes
+matched, all 84 focused tests passed, the project checker exited 0, the exact
+27-file inventory and five new methods were confirmed, and all five protected
+branches remained unchanged. I01 is complete.
+
+Hal's I02.a authorisation (bounded single-source-file reading only) was recorded
+in the assignment register and NEXT-STEPS and executed at parent
+`7e0b1c2f1a545692312c99ee155232377740938b` on `/usr/bin/python3` (Python
+3.14.4, SQLite 3.46.1, Linux Mint 27). Only `sentinel/source_observation.py`
+was modified and `tests/test_source_observation_read.py` was added outside
+documentation; the frozen I01 inventory, constants and tests and all legacy
+producer profiles were preserved.
+
+`_read_source_file(package_fd, path, remaining_bytes)` now performs one bounded,
+descriptor-relative read: it accepts only a trusted package-directory
+descriptor, an exact `SOURCE_FILES` member and an actual integer budget; verifies
+the descriptor is a directory; uses non-following `stat`/`open` with
+`O_NOFOLLOW`/`O_NONBLOCK` and refuses unsupported capabilities; refuses missing,
+symlinked and non-regular entries; verifies the opened file with `fstat`;
+compares device, inode, mode, size, nanosecond modification and change
+timestamps before/after and checks the directory entry afterward; enforces
+`min(MAX_SOURCE_BYTES, remaining_bytes)` before reading; uses one bounded read
+pass with incremental SHA-256; returns a reference only on success; and always
+closes the opened file descriptor without closing the caller's directory
+descriptor. Results use the internal structure with fixed safe codes and do not
+echo invalid paths, absolute paths, file contents, exception messages or secret
+markers.
+
+The eight additive tests cover ordinary/empty digests; exact and overflow
+per-file/remaining-budget boundaries with no preflight read; invalid paths,
+types, descriptors and budgets; missing/symlink/directory/synthetic FIFO
+refusal; replacement between stat and open; modification during reading and
+directory-entry replacement; short/incomplete reads, injected I/O failures,
+partial counts, safe diagnostics and descriptor cleanup; and unsupported
+capability refusal with caller-directory-descriptor preservation. They use
+temporary synthetic directories and deterministic fault injection only.
+
+Results: checker exit 0 (10 stdout lines, empty stderr; wall 0.141844s); new
+eight-method suite 8 tests in 0.020s, OK (exit 0; wall 0.291401s); I01 inventory
+suite 5 tests in 0.005s, OK (exit 0; wall 0.208106s); existing request suite 22
+tests in 0.020s, OK (exit 0; wall 0.215682s). All had zero failures, errors,
+skips and ResourceWarning lines. Full regression, installed-package checks,
+I02.b/I02.c, registry inspection, wrapper/result APIs, O01-O12 and the
+monkey-patch limitation test remain unexecuted in I02.a; only Python 3.14.4 was
+available. D02 remains deferred; no historical contract, merge, force-push,
+hosted CI, release or production action was performed.
+
+Evidence:
+[deepseek-i02a-validation-2027-01-01.md](validation/deepseek-i02a-validation-2027-01-01.md),
+[transcripts](validation/deepseek-i02a-checker-2027-01-01.txt) and
+[manifest](validation/deepseek-i02a-evidence-2027-01-01.json).
+I02.a is complete locally and awaits Greg's authenticated non-forced push and
+Hal's independent review; I02.b and I02.c are not authorised.

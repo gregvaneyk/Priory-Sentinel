@@ -1,0 +1,33 @@
+DS-SENT-002 I02.a validation transcript
+Date: 2027-01-01 (Africa/Johannesburg)
+Tested parent commit: 7e0b1c2f1a545692312c99ee155232377740938b
+Branch: dev/execution-observation-implementation-20270101
+Runtime executable: /usr/bin/python3
+Python: 3.14.4
+SQLite: 3.46.1
+OS: Linux Mint 27
+Platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.43
+Changed source file SHA-256: 681165e9fad97d08c6deb12627a7eec967155ed2c1fa96f9dc8ca1c8b260320e
+Changed test file SHA-256: 9c64565639b5e3b6672660696fafa5ff4e4a2a9e74ab35733f22f8eda02d3ad6
+
+Command: python3 -m unittest discover -s tests -p test_source_observation_read.py -v
+Exit code: 0
+Elapsed wall seconds: 0.291401
+Unittest result: Ran 8 tests in 0.020s; OK
+Failures: 0; Errors: 0; Skips: 0
+ResourceWarning lines: 0; Unclosed database warnings: 0
+
+=== complete output ===
+test_exact_and_overflow_bounds_refuse_before_reading (test_source_observation_read.SourceObservationReadTests.test_exact_and_overflow_bounds_refuse_before_reading) ... ok
+test_exact_digest_and_byte_counts_for_ordinary_and_empty_files (test_source_observation_read.SourceObservationReadTests.test_exact_digest_and_byte_counts_for_ordinary_and_empty_files) ... ok
+test_file_replacement_between_stat_and_open_detected (test_source_observation_read.SourceObservationReadTests.test_file_replacement_between_stat_and_open_detected) ... ok
+test_invalid_paths_arguments_descriptors_and_budgets (test_source_observation_read.SourceObservationReadTests.test_invalid_paths_arguments_descriptors_and_budgets) ... ok
+test_missing_symlink_directory_and_fifo_refused (test_source_observation_read.SourceObservationReadTests.test_missing_symlink_directory_and_fifo_refused) ... ok
+test_modification_during_read_and_directory_entry_replacement_detected (test_source_observation_read.SourceObservationReadTests.test_modification_during_read_and_directory_entry_replacement_detected) ... ok
+test_short_reads_io_failures_partial_counts_and_descriptor_cleanup (test_source_observation_read.SourceObservationReadTests.test_short_reads_io_failures_partial_counts_and_descriptor_cleanup) ... ok
+test_unsupported_capability_and_caller_directory_descriptor_preserved (test_source_observation_read.SourceObservationReadTests.test_unsupported_capability_and_caller_directory_descriptor_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.020s
+
+OK

@@ -533,3 +533,23 @@ New `dev/execution-observation-implementation-20270101` child branch starts from
   emitted 14 ResourceWarning lines / 7 unclosed-database warnings. Full
   regression, installed-package, bound-enforcement and end-to-end O01-O12 tests
   were not executed in I01.
+
+## 2027-01-01 — DS-SENT-002 I02.a bounded single-source-file reading
+
+- I01 was independently verified PASS by Hal at remote commit
+  `7e0b1c2f1a545692312c99ee155232377740938b`: eight evidence/source hashes
+  matched, 84 focused tests passed, the checker exited 0, the exact 27-file
+  inventory and five new methods were confirmed, and all five protected branches
+  remained unchanged. I01 is complete.
+- [I02.a validation report](validation/deepseek-i02a-validation-2027-01-01.md),
+  [checker](validation/deepseek-i02a-checker-2027-01-01.txt),
+  [new suite](validation/deepseek-i02a-read-suite-2027-01-01.txt),
+  [inventory suite](validation/deepseek-i02a-inventory-suite-2027-01-01.txt) and
+  [request suite](validation/deepseek-i02a-request-suite-2027-01-01.txt): at
+  parent `7e0b1c2f1a545692312c99ee155232377740938b` on Python 3.14.4, the
+  project checker exited 0 (wall 0.141844s), the new eight-method reader suite
+  passed 8 tests in 0.020s, the I01 inventory suite passed 5 tests in 0.005s,
+  and the request suite passed 22 tests in 0.020s. All exited 0 with zero
+  failures/errors/skips and no ResourceWarning lines. Full regression,
+  installed-package, I02.b/I02.c, registry, wrapper/result and end-to-end
+  O01-O12 tests were not executed in I02.a.
