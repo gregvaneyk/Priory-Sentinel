@@ -1431,3 +1431,69 @@ Evidence:
 [manifest](validation/deepseek-i02a1-evidence-2027-01-01.json).
 I02.a.1 is complete locally and awaits Greg's authenticated non-forced push and
 Hal's independent review; I02.b and I02.c are not authorised.
+
+## 2027-01-02 — I02.a.1 verified; I02.b.1 safe package-root validation
+
+Hal independently verified remote I02.a.1 commit
+`f567647b830e6908c256ca9ea5e937da106f172a`: nine source/evidence SHA-256 hashes
+verified with matching Git blob identities; all five protected branches
+unchanged; all eight original reader test methods AST-identical and three
+additive methods confirmed; frozen I01 inventory and constants unchanged; Python
+3.14.4 checker exit 0 with 11 reader, 5 inventory and 22 request tests passed;
+Hal independently executed the exact 11-method reader suite from a verified
+isolated source snapshot on Python 3.12.16 (0.016s) and Python 3.13.5 (0.009s),
+both exit 0; and Hal's independent truncation/EOF, `PermissionError` and
+`NotImplementedError` probes passed. I02.a and I02.a.1 are complete within their
+authorised scope; all historical failing and passing evidence is preserved.
+
+I02.b was split into I02.b.1 (safe package-root validation/opening helper) and
+I02.b.2 (aggregate source limits). Hal authorised I02.b.1 only; I02.b.2 remains
+pending Hal's review. I02.b.1 ran at parent
+`f567647b830e6908c256ca9ea5e937da106f172a` on `/usr/bin/python3` (Python 3.14.4,
+SQLite 3.46.1, Linux Mint 27). Only `sentinel/source_observation.py` was modified
+and `tests/test_source_observation_package_root.py` was added outside
+documentation; `_read_source_file`, its 11 tests, the frozen I01
+inventory/constants and all existing contracts, fixtures and tests are preserved.
+
+The new private `_open_package_root(candidate)` helper accepts only an internal
+candidate absolute lexical POSIX path ending in the literal component `sentinel`,
+with documented conservative bounds of 4096 UTF-8 bytes and 64 components applied
+before filesystem operations. It rejects malformed/relative/traversal paths,
+embedded NULs, ASCII controls, backslashes and unsupported forms without
+normalising them. On supported POSIX platforms it traverses from `/` using
+descriptor-relative non-following directory opens (`O_DIRECTORY`, `O_NOFOLLOW`,
+`O_NONBLOCK`), rejects missing directories, symlinked components and
+non-directory entries, verifies identity before/after opening with a non-following
+directory-entry recheck, and refuses detected replacement. It returns `(fd, None)`
+on success (caller owns the descriptor) or `(None, code)` on refusal with private
+codes pending the final observation schema review, never returning paths,
+exception messages or filesystem contents. Intermediate and unsuccessful
+descriptors are closed; the trusted stable outer-parent and
+no-hostile-process-protection limitations remain. The helper does not read
+source-file contents.
+
+The initial authoring run of the new package-root suite failed with exit 1 (8
+tests in 0.016s; 1 failure, 1 error) because of two test-harness issues (raw
+fd-number reuse in the ownership assertion and duplicate directory creation); the
+helper implementation was not changed. The captured failure is retained.
+
+Final results: checker exit 0 (10 stdout lines, empty stderr; wall 0.149836s);
+new package-root suite 8 tests in 0.016s, OK (exit 0; wall 0.291253s); existing
+11-method reader suite 11 tests in 0.028s, OK (exit 0; wall 0.310522s); I01
+inventory suite 5 tests in 0.005s, OK (exit 0; wall 0.207718s); existing request
+suite 22 tests in 0.021s, OK (exit 0; wall 0.222249s). All five commands had zero
+failures/errors/skips and no ResourceWarning lines. Full regression,
+installed-package checks, I02.b.2 aggregate reading, registry inspection,
+wrapper/result APIs, O01-O12 and the monkey-patch limitation test remain
+unexecuted; only Python 3.14.4 was available. D02 remains deferred; no historical
+contract, producer profile, fixture, existing test, version metadata or protected
+branch was changed; no merge, force-push, hosted CI, release or production action
+was performed.
+
+Evidence:
+[deepseek-i02b1-validation-2027-01-02.md](validation/deepseek-i02b1-validation-2027-01-02.md),
+[retained initial test-harness failure](validation/deepseek-i02b1-initial-test-harness-failure-2027-01-02.txt),
+[transcripts](validation/deepseek-i02b1-checker-2027-01-02.txt) and
+[manifest](validation/deepseek-i02b1-evidence-2027-01-02.json).
+I02.b.1 is complete locally and awaits Greg's authenticated non-forced push and
+Hal's independent review; I02.b.2 and I02.c are not authorised.

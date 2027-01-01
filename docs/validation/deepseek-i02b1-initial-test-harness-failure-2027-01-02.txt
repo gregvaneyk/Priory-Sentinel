@@ -1,0 +1,52 @@
+DS-SENT-002 I02.b.1 retained failed experiment
+Date: 2027-01-02 (Africa/Johannesburg)
+Tested parent commit: f567647b830e6908c256ca9ea5e937da106f172a
+Phase: initial authoring run of the new package-root focused test suite, before two
+test-harness corrections. The helper implementation was not changed in response;
+the ownership assertion was corrected to track descriptor lifetimes rather than
+raw fd numbers (which the OS reuses), and the cleanup subcase no longer creates a
+directory that the preceding subcase already created.
+Command: python3 -m unittest discover -s tests -p test_source_observation_package_root.py -v
+Exit code: 1
+Unittest result: Ran 8 tests in 0.016s; FAILED (failures=1, errors=1)
+Notes: Captured initial-run output retained as a failed experiment. Repository and
+temporary-directory paths are sanitized; the failure and error tracebacks are
+otherwise complete.
+
+=== captured output ===
+test_descriptor_ownership_and_cleanup_on_success_and_failure (test_source_observation_package_root.PackageRootValidationTests.test_descriptor_ownership_and_cleanup_on_success_and_failure) ... 
+  test_descriptor_ownership_and_cleanup_on_success_and_failure (test_source_observation_package_root.PackageRootValidationTests.test_descriptor_ownership_and_cleanup_on_success_and_failure) [successful nested open] ... FAIL
+  test_descriptor_ownership_and_cleanup_on_success_and_failure (test_source_observation_package_root.PackageRootValidationTests.test_descriptor_ownership_and_cleanup_on_success_and_failure) [unsuccessful open cleanup] ... ERROR
+test_deterministic_directory_replacement_during_open_or_verification (test_source_observation_package_root.PackageRootValidationTests.test_deterministic_directory_replacement_during_open_or_verification) ... ok
+test_final_and_intermediate_symlinks_rejected (test_source_observation_package_root.PackageRootValidationTests.test_final_and_intermediate_symlinks_rejected) ... ok
+test_injected_filesystem_errors_and_safe_diagnostics (test_source_observation_package_root.PackageRootValidationTests.test_injected_filesystem_errors_and_safe_diagnostics) ... ok
+test_invalid_input_types_malformed_paths_and_bounds_rejected (test_source_observation_package_root.PackageRootValidationTests.test_invalid_input_types_malformed_paths_and_bounds_rejected) ... ok
+test_missing_and_non_directory_components_rejected (test_source_observation_package_root.PackageRootValidationTests.test_missing_and_non_directory_components_rejected) ... ok
+test_successful_open_returns_owned_directory_descriptor (test_source_observation_package_root.PackageRootValidationTests.test_successful_open_returns_owned_directory_descriptor) ... ok
+test_unsupported_capabilities_refused (test_source_observation_package_root.PackageRootValidationTests.test_unsupported_capabilities_refused) ... ok
+
+======================================================================
+ERROR: test_descriptor_ownership_and_cleanup_on_success_and_failure (test_source_observation_package_root.PackageRootValidationTests.test_descriptor_ownership_and_cleanup_on_success_and_failure) [unsuccessful open cleanup]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_source_observation_package_root.py", line 342, in test_descriptor_ownership_and_cleanup_on_success_and_failure
+    self.base.joinpath("a").mkdir()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 1012, in mkdir
+    os.mkdir(self, mode)
+    ~~~~~~~~^^^^^^^^^^^^
+FileExistsError: [Errno 17] File exists: '<tmp>/a'
+
+======================================================================
+FAIL: test_descriptor_ownership_and_cleanup_on_success_and_failure (test_source_observation_package_root.PackageRootValidationTests.test_descriptor_ownership_and_cleanup_on_success_and_failure) [successful nested open]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_source_observation_package_root.py", line 336, in test_descriptor_ownership_and_cleanup_on_success_and_failure
+    self.assertNotIn(fd, closed)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: 4 unexpectedly found in [3, 4, 3, 4, 3]
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.016s
+
+FAILED (failures=1, errors=1)

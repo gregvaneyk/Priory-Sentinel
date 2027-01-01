@@ -1,0 +1,205 @@
+{
+  "task": "DS-SENT-002 I02.b.1 safe package-root validation and opening",
+  "date": "2027-01-02",
+  "branch": "dev/execution-observation-implementation-20270101",
+  "tested_parent_commit": "f567647b830e6908c256ca9ea5e937da106f172a",
+  "i02a1_remote_verification": {
+    "remote_commit": "f567647b830e6908c256ca9ea5e937da106f172a",
+    "hal_verified": true,
+    "source_evidence_sha256_hashes_verified": 9,
+    "git_blob_identities_matched": true,
+    "protected_branches_unchanged": 5,
+    "original_eight_reader_methods_ast_identical": true,
+    "three_additive_methods_confirmed": true,
+    "frozen_i01_inventory_and_constants_unchanged": true,
+    "python314_checker_exit": 0,
+    "python314_reader_tests_passed": 11,
+    "python314_inventory_tests_passed": 5,
+    "python314_request_tests_passed": 22,
+    "hal_python31216_reader_suite": "exit 0, 0.016s",
+    "hal_python3135_reader_suite": "exit 0, 0.009s",
+    "hal_truncation_eof_permissionerror_notimplementederror_probes": "passed",
+    "i02a_and_i02a1": "complete within authorised scope; historical failing and passing evidence preserved"
+  },
+  "i02b_split": {
+    "I02.b.1": "safe package-root validation/opening helper (authorised and completed locally in this stage)",
+    "I02.b.2": "aggregate source limits (pending Hal review; not authorised)"
+  },
+  "runtime": {
+    "executable": "/usr/bin/python3",
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43"
+  },
+  "commands": [
+    {
+      "command": "python3 scripts/check_project.py",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.149836,
+      "stdout_lines": 10,
+      "stderr_lines": 0,
+      "result": "Development checks passed."
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_source_observation_package_root.py -v",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.291253,
+      "tests_run": 8,
+      "unittest_seconds": 0.016,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "result": "OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_source_observation_read.py -v",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.310522,
+      "tests_run": 11,
+      "unittest_seconds": 0.028,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "result": "OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_source_observation_inventory.py -v",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.207718,
+      "tests_run": 5,
+      "unittest_seconds": 0.005,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "result": "OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_execution_observation_request.py -v",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.222249,
+      "tests_run": 22,
+      "unittest_seconds": 0.021,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "result": "OK"
+    }
+  ],
+  "failed_experiments": [
+    {
+      "phase": "initial authoring run of the package-root focused test suite",
+      "command": "python3 -m unittest discover -s tests -p test_source_observation_package_root.py -v",
+      "exit_code": 1,
+      "tests_run": 8,
+      "unittest_seconds": 0.016,
+      "failures": 1,
+      "errors": 1,
+      "cause": "test-harness issues: raw fd-number reuse in ownership assertion and duplicate directory creation in cleanup subcase; helper implementation not changed",
+      "evidence": "docs/validation/deepseek-i02b1-initial-test-harness-failure-2027-01-02.txt"
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "sentinel/source_observation.py",
+      "bytes": 18953,
+      "sha256": "c50e579cdcac31eb24ec070c8d3b5b31c3663134d73de1692f1018bd4fa23fcd",
+      "git_blob_sha1": "06dd1b90a5a4891230b025379c10ab2715f49665"
+    },
+    {
+      "path": "tests/test_source_observation_package_root.py",
+      "bytes": 14956,
+      "sha256": "6c569134960be8d511ffb42913f6c1e08a22d6a86618c7aee9a4cf9a58243579",
+      "git_blob_sha1": "cc5f7b4a8a9ea4f77cb681a8d7d45d02d8506fc8"
+    }
+  ],
+  "scope": {
+    "authorised_stage": "I02.b.1 only: safe package-root validation and opening",
+    "added_private_helper": "_open_package_root(candidate)",
+    "return_contract": "(fd, None) on success with caller ownership; (None, code) on refusal",
+    "private_codes": [
+      "source_root_invalid_input",
+      "source_root_unsupported",
+      "source_root_unavailable",
+      "source_root_symlink",
+      "source_root_not_directory",
+      "source_root_changed",
+      "source_root_io_error"
+    ],
+    "lexical_bounds": {
+      "max_utf8_bytes": 4096,
+      "max_components": 64
+    },
+    "non_following_descriptor_relative_traversal": true,
+    "before_after_identity_and_entry_recheck": true,
+    "trusted_stable_outer_parent_and_no_hostile_process_protection_limitations_retained": true,
+    "source_file_contents_not_read": true,
+    "completed_read_source_file_implementation_unchanged": true,
+    "existing_reader_tests_unchanged": true,
+    "frozen_i01_inventory_constants_interfaces_and_reader_codes_preserved": true,
+    "not_implemented": [
+      "I02.b.2 aggregate source limits",
+      "registry inspection",
+      "wrapper",
+      "public result APIs",
+      "O01-O12",
+      "monkey-patch limitation case",
+      "D02 fix"
+    ]
+  },
+  "limitations": [
+    "Only Python 3.14.4 was available for this execution; no fresh 3.11/3.12/3.13 run is claimed here.",
+    "Aggregate source reading, registry inspection, wrapper/result APIs and end-to-end O01-O12 tests were not executed.",
+    "The trusted stable outer-parent and no-hostile-process-protection limitations remain; no continuous observation or executed-code attestation is claimed."
+  ],
+  "status": {
+    "I02.b.1": "complete locally; awaiting Greg authenticated non-forced push and Hal independent review",
+    "I02.b.2": "pending Hal review; not authorised",
+    "I02.c": "not authorised/not started"
+  },
+  "evidence_files": [
+    {
+      "path": "docs/validation/deepseek-i02b1-validation-2027-01-02.md",
+      "bytes": 7700,
+      "sha256": "63b698e67ce0e0afca18f1d495cb22f54650a86ea2a6990fcb438785e151c263"
+    },
+    {
+      "path": "docs/validation/deepseek-i02b1-initial-test-harness-failure-2027-01-02.txt",
+      "bytes": 4378,
+      "sha256": "6b764143909eac3c22c6849afd93db2aa1848126bae260ba3144de2f740be96b"
+    },
+    {
+      "path": "docs/validation/deepseek-i02b1-checker-2027-01-02.txt",
+      "bytes": 1450,
+      "sha256": "3d0b0c90a817239d68e0a074b59b8f357461ee9aa9df2dbe7ea7fab99bcb88d2"
+    },
+    {
+      "path": "docs/validation/deepseek-i02b1-package-root-suite-2027-01-02.txt",
+      "bytes": 2384,
+      "sha256": "0954a0314b9f799f5cee24f6d4c684e58ada04504d414b1dbb3394ce72ecbe28"
+    },
+    {
+      "path": "docs/validation/deepseek-i02b1-read-suite-2027-01-02.txt",
+      "bytes": 2979,
+      "sha256": "c2b7ae2b343a8ab646f44c0feca59dc13592047415a5ebc76e83ca3fa5292f8a"
+    },
+    {
+      "path": "docs/validation/deepseek-i02b1-inventory-suite-2027-01-02.txt",
+      "bytes": 1862,
+      "sha256": "d39b8f3a19da5dcdceff96f088778f8566dce7370e90430b0673323bfee85e0d"
+    },
+    {
+      "path": "docs/validation/deepseek-i02b1-request-suite-2027-01-02.txt",
+      "bytes": 3910,
+      "sha256": "62971dbf1fde5f87ec9b6dcb0b4db25689dab7d04078558755f73db24ce38d8c"
+    }
+  ]
+}

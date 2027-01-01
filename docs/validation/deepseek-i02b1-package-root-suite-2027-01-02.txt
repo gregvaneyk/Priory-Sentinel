@@ -1,0 +1,33 @@
+DS-SENT-002 I02.b.1 validation transcript
+Date: 2027-01-02 (Africa/Johannesburg)
+Tested parent commit: f567647b830e6908c256ca9ea5e937da106f172a
+Branch: dev/execution-observation-implementation-20270101
+Runtime executable: /usr/bin/python3
+Python: 3.14.4
+SQLite: 3.46.1
+OS: Linux Mint 27
+Platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.43
+Changed source file SHA-256: c50e579cdcac31eb24ec070c8d3b5b31c3663134d73de1692f1018bd4fa23fcd
+New package-root test file SHA-256: 6c569134960be8d511ffb42913f6c1e08a22d6a86618c7aee9a4cf9a58243579
+
+Command: python3 -m unittest discover -s tests -p test_source_observation_package_root.py -v
+Exit code: 0
+Elapsed wall seconds: 0.291253
+Unittest result: Ran 8 tests in 0.016s; OK
+Failures: 0; Errors: 0; Skips: 0
+ResourceWarning lines: 0; Unclosed database warnings: 0
+
+=== complete output ===
+test_descriptor_ownership_and_cleanup_on_success_and_failure (test_source_observation_package_root.PackageRootValidationTests.test_descriptor_ownership_and_cleanup_on_success_and_failure) ... ok
+test_deterministic_directory_replacement_during_open_or_verification (test_source_observation_package_root.PackageRootValidationTests.test_deterministic_directory_replacement_during_open_or_verification) ... ok
+test_final_and_intermediate_symlinks_rejected (test_source_observation_package_root.PackageRootValidationTests.test_final_and_intermediate_symlinks_rejected) ... ok
+test_injected_filesystem_errors_and_safe_diagnostics (test_source_observation_package_root.PackageRootValidationTests.test_injected_filesystem_errors_and_safe_diagnostics) ... ok
+test_invalid_input_types_malformed_paths_and_bounds_rejected (test_source_observation_package_root.PackageRootValidationTests.test_invalid_input_types_malformed_paths_and_bounds_rejected) ... ok
+test_missing_and_non_directory_components_rejected (test_source_observation_package_root.PackageRootValidationTests.test_missing_and_non_directory_components_rejected) ... ok
+test_successful_open_returns_owned_directory_descriptor (test_source_observation_package_root.PackageRootValidationTests.test_successful_open_returns_owned_directory_descriptor) ... ok
+test_unsupported_capabilities_refused (test_source_observation_package_root.PackageRootValidationTests.test_unsupported_capabilities_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.016s
+
+OK

@@ -1,0 +1,36 @@
+DS-SENT-002 I02.b.1 validation transcript
+Date: 2027-01-02 (Africa/Johannesburg)
+Tested parent commit: f567647b830e6908c256ca9ea5e937da106f172a
+Branch: dev/execution-observation-implementation-20270101
+Runtime executable: /usr/bin/python3
+Python: 3.14.4
+SQLite: 3.46.1
+OS: Linux Mint 27
+Platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.43
+Changed source file SHA-256: c50e579cdcac31eb24ec070c8d3b5b31c3663134d73de1692f1018bd4fa23fcd
+New package-root test file SHA-256: 6c569134960be8d511ffb42913f6c1e08a22d6a86618c7aee9a4cf9a58243579
+
+Command: python3 -m unittest discover -s tests -p test_source_observation_read.py -v
+Exit code: 0
+Elapsed wall seconds: 0.310522
+Unittest result: Ran 11 tests in 0.028s; OK
+Failures: 0; Errors: 0; Skips: 0
+ResourceWarning lines: 0; Unclosed database warnings: 0
+
+=== complete output ===
+test_exact_and_overflow_bounds_refuse_before_reading (test_source_observation_read.SourceObservationReadTests.test_exact_and_overflow_bounds_refuse_before_reading) ... ok
+test_exact_digest_and_byte_counts_for_ordinary_and_empty_files (test_source_observation_read.SourceObservationReadTests.test_exact_digest_and_byte_counts_for_ordinary_and_empty_files) ... ok
+test_file_replacement_between_stat_and_open_detected (test_source_observation_read.SourceObservationReadTests.test_file_replacement_between_stat_and_open_detected) ... ok
+test_final_metadata_inspection_failure_unsupported_and_disappearance (test_source_observation_read.SourceObservationReadTests.test_final_metadata_inspection_failure_unsupported_and_disappearance) ... ok
+test_invalid_paths_arguments_descriptors_and_budgets (test_source_observation_read.SourceObservationReadTests.test_invalid_paths_arguments_descriptors_and_budgets) ... ok
+test_missing_symlink_directory_and_fifo_refused (test_source_observation_read.SourceObservationReadTests.test_missing_symlink_directory_and_fifo_refused) ... ok
+test_modification_during_read_and_directory_entry_replacement_detected (test_source_observation_read.SourceObservationReadTests.test_modification_during_read_and_directory_entry_replacement_detected) ... ok
+test_modification_then_read_error_and_unchanged_metadata_controls (test_source_observation_read.SourceObservationReadTests.test_modification_then_read_error_and_unchanged_metadata_controls) ... ok
+test_short_reads_io_failures_partial_counts_and_descriptor_cleanup (test_source_observation_read.SourceObservationReadTests.test_short_reads_io_failures_partial_counts_and_descriptor_cleanup) ... ok
+test_truncation_followed_by_eof_is_classified_as_changed (test_source_observation_read.SourceObservationReadTests.test_truncation_followed_by_eof_is_classified_as_changed) ... ok
+test_unsupported_capability_and_caller_directory_descriptor_preserved (test_source_observation_read.SourceObservationReadTests.test_unsupported_capability_and_caller_directory_descriptor_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.028s
+
+OK

@@ -927,11 +927,85 @@ Python 3.14.4 was available. Evidence:
 [inventory suite](validation/deepseek-i02a1-inventory-suite-2027-01-01.txt),
 [request suite](validation/deepseek-i02a1-request-suite-2027-01-01.txt) and
 [manifest](validation/deepseek-i02a1-evidence-2027-01-01.json).
-I02.a.1 is complete locally and awaits Greg's authenticated non-forced push and
-Hal's independent review; I02.b and I02.c are not authorised.
+I02.a.1 was subsequently independently verified by Hal at remote commit
+`f567647b830e6908c256ca9ea5e937da106f172a`: nine source/evidence SHA-256 hashes
+with matching Git blob identities, all five protected branches unchanged, all
+eight original reader methods AST-identical and three additive methods
+confirmed, frozen I01 inventory/constants unchanged, Python 3.14.4 checker exit
+0 with 11 reader/5 inventory/22 request tests passed, and Hal's isolated Python
+3.12.16 (0.016s) and 3.13.5 (0.009s) 11-method reader runs both exit 0; Hal's
+truncation/EOF, PermissionError and NotImplementedError probes passed. I02.a and
+I02.a.1 are complete within their authorised scope; all historical failing and
+passing evidence is preserved. I02.b was split into I02.b.1 (package-root
+validation) and I02.b.2 (aggregate source limits); only I02.b.1 was authorised
+and completed locally.
+
+
+## DS-SENT-002 I02.b.1 safe package-root validation — 2027-01-02
+
+Hal independently verified remote I02.a.1 commit
+`f567647b830e6908c256ca9ea5e937da106f172a`: nine source/evidence SHA-256 hashes
+verified with matching Git blob identities; all five protected branches
+unchanged; all eight original reader test methods AST-identical and three
+additive methods confirmed; frozen I01 inventory and constants unchanged; Python
+3.14.4 checker exit 0 with 11 reader, 5 inventory and 22 request tests passed;
+Hal independently executed the exact 11-method reader suite from a verified
+isolated source snapshot on Python 3.12.16 (0.016s) and Python 3.13.5 (0.009s),
+both exit 0; and Hal's independent truncation/EOF, `PermissionError` and
+`NotImplementedError` probes passed. I02.a and I02.a.1 are complete within their
+authorised scope; all historical failing and passing evidence is preserved.
+
+I02.b was split into I02.b.1 (safe package-root validation/opening helper) and
+I02.b.2 (aggregate source limits). Only I02.b.1 was authorised; I02.b.2 remains
+pending Hal's review. I02.b.1 ran at parent
+`f567647b830e6908c256ca9ea5e937da106f172a` on `/usr/bin/python3` (Python 3.14.4,
+SQLite 3.46.1, Linux Mint 27). Only `sentinel/source_observation.py` was modified
+and `tests/test_source_observation_package_root.py` was added outside
+documentation; `_read_source_file`, its 11 tests, the frozen I01
+inventory/constants and all existing contracts, fixtures and tests are preserved.
+
+The new private `_open_package_root(candidate)` helper accepts only an internal
+absolute lexical POSIX candidate path ending in the literal component `sentinel`,
+with conservative bounds of 4096 UTF-8 bytes and 64 components applied before
+filesystem operations. It rejects malformed/relative/traversal paths, embedded
+NULs, ASCII controls, backslashes and unsupported forms without normalising them;
+traverses from `/` with descriptor-relative non-following directory opens;
+rejects missing directories, symlinked components and non-directory entries;
+verifies identity before/after opening with a non-following directory-entry
+recheck; and refuses detected replacement. It returns `(fd, None)` on success
+(caller owns the descriptor) or `(None, code)` on refusal with private codes,
+without returning paths, exception messages or filesystem contents. Intermediate
+and unsuccessful descriptors are closed; the trusted stable outer-parent and
+no-hostile-process-protection limitations remain. It does not read source-file
+contents.
+
+The initial authoring run of the new package-root suite failed with exit 1 (8
+tests in 0.016s; 1 failure, 1 error) because of two test-harness issues (raw
+fd-number reuse in the ownership assertion and duplicate directory creation); the
+helper implementation was not changed. The captured failure is retained.
+
+Final results: checker exit 0 (10 stdout lines, empty stderr; wall 0.149836s);
+new package-root suite 8 tests in 0.016s, OK (exit 0; wall 0.291253s); existing
+11-method reader suite 11 tests in 0.028s, OK (exit 0; wall 0.310522s); I01
+inventory suite 5 tests in 0.005s, OK (exit 0; wall 0.207718s); existing request
+suite 22 tests in 0.021s, OK (exit 0; wall 0.222249s). All five commands had zero
+failures/errors/skips and no ResourceWarning lines. Full regression,
+installed-package checks, I02.b.2 aggregate reading, registry inspection,
+wrapper/result APIs, O01-O12 and the monkey-patch limitation test remain
+unexecuted in I02.b.1; only Python 3.14.4 was available. Evidence:
+[I02.b.1 validation report](validation/deepseek-i02b1-validation-2027-01-02.md),
+[retained initial test-harness failure](validation/deepseek-i02b1-initial-test-harness-failure-2027-01-02.txt),
+[checker](validation/deepseek-i02b1-checker-2027-01-02.txt),
+[package-root suite](validation/deepseek-i02b1-package-root-suite-2027-01-02.txt),
+[reader suite](validation/deepseek-i02b1-read-suite-2027-01-02.txt),
+[inventory suite](validation/deepseek-i02b1-inventory-suite-2027-01-02.txt),
+[request suite](validation/deepseek-i02b1-request-suite-2027-01-02.txt) and
+[manifest](validation/deepseek-i02b1-evidence-2027-01-02.json).
+I02.b.1 is complete locally and awaits Greg's authenticated non-forced push and
+Hal's independent review; I02.b.2 and I02.c are not authorised.
 
 ## Next Pro-mode prompt — current handoff
 
 Copy into DeepSeek in the correctly synchronised new branch only:
 
-> DeepSeek, DS-SENT-002 I02.a.1 is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02.b, I02.c or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt, the I01 validation report, the I02.a evidence and the I02.a.1 validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the frozen I01 inventory, the corrected reader and all reader tests, and all existing contracts, tests and fixtures; no registry inspection, wrapper, public result API, O01–O12 or monkey-patch limitation implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.
+> DeepSeek, DS-SENT-002 I02.b.1 is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02.b.2, I02.c or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt, the I02.a/I02.a.1 evidence and the I02.b.1 validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the frozen I01 inventory, the corrected reader and all reader tests, the package-root helper and tests, and all existing contracts, tests and fixtures; no aggregate reading, registry inspection, wrapper, public result API, O01–O12 or monkey-patch limitation implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.

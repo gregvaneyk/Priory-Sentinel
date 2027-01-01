@@ -1,11 +1,16 @@
-"""Static source-observation profile and private bounded source-file reader.
+"""Static source-observation profile and private bounded source helpers.
 
 The profile constants are an explicit, standalone, frozen literal inventory and
 bound declaration. The private ``_read_source_file`` helper performs one bounded,
-descriptor-relative read for an already-open trusted package directory. It does
-not inspect the module registry, import Sentinel modules, resolve a package root,
-wrap the assessor or expose a public observation/result API. The profile is
-separate from the 23/25-module producer-build declaration layouts.
+descriptor-relative read for an already-open trusted package directory. The
+private ``_open_package_root`` helper validates and opens an internal candidate
+absolute package-root path ending in ``sentinel`` for later use; actual
+running-module origin admission and registry integration remain reserved for I03.
+These helpers do not inspect the module registry, import Sentinel modules, wrap
+the assessor, resolve symlinks or expose a public observation/result API. The
+profile is separate from the 23/25-module producer-build declaration layouts.
+The trusted stable outer-parent and no-hostile-process-protection limitations
+remain.
 """
 
 import errno
@@ -54,6 +59,18 @@ MAX_RELEVANT_REGISTRY_ENTRIES = 64
 _READ_CHUNK_BYTES = 65_536
 _OS_OPEN = os.open
 _OS_STAT = os.stat
+
+# Conservative internal lexical bounds for candidate package roots, applied
+# before any filesystem operation.
+_PACKAGE_ROOT_MAX_BYTES = 4096
+_PACKAGE_ROOT_MAX_COMPONENTS = 64
+_PACKAGE_ROOT_INVALID_INPUT = "source_root_invalid_input"
+_PACKAGE_ROOT_UNSUPPORTED = "source_root_unsupported"
+_PACKAGE_ROOT_UNAVAILABLE = "source_root_unavailable"
+_PACKAGE_ROOT_SYMLINK = "source_root_symlink"
+_PACKAGE_ROOT_NOT_DIRECTORY = "source_root_not_directory"
+_PACKAGE_ROOT_CHANGED = "source_root_changed"
+_PACKAGE_ROOT_IO_ERROR = "source_root_io_error"
 
 
 def _read_result(path, status, code, filesystem_bytes=None, bytes_read=None,
@@ -289,3 +306,188 @@ def _read_source_file(package_fd, path, remaining_bytes):
                     bytes_read=result["bytes_read"],
                 )
     return result
+
+
+def _close_quietly(fd):
+    try:
+        os.close(fd)
+    except Exception:
+        return False
+    return True
+
+
+def _validated_package_root_components(candidate):
+    if type(candidate) is not str or not candidate:
+        return None
+    if candidate[0] != "/" or candidate == "/" or candidate.endswith("/"):
+        return None
+    if "\x00" in candidate or "\\" in candidate:
+        return None
+    if any(ord(character) < 0x20 or ord(character) == 0x7F for character in candidate):
+        return None
+    try:
+        encoded = candidate.encode("utf-8")
+    except UnicodeEncodeError:
+        return None
+    if len(encoded) > _PACKAGE_ROOT_MAX_BYTES:
+        return None
+    components = candidate[1:].split("/")
+    if len(components) > _PACKAGE_ROOT_MAX_COMPONENTS:
+        return None
+    if any(component in ("", ".", "..") for component in components):
+        return None
+    if components[-1] != "sentinel":
+        return None
+    return tuple(components)
+
+
+def _package_root_capabilities_supported():
+    return (
+        bool(getattr(os, "O_DIRECTORY", 0))
+        and _descriptor_relative_reads_supported()
+    )
+
+
+def _classify_package_root_stat_error(exc):
+    if exc.errno in (errno.EOPNOTSUPP, getattr(errno, "ENOTSUP", errno.EOPNOTSUPP)):
+        return _PACKAGE_ROOT_UNSUPPORTED
+    if exc.errno in (errno.ENOENT, errno.ENOTDIR):
+        return _PACKAGE_ROOT_UNAVAILABLE
+    if exc.errno == errno.ELOOP:
+        return _PACKAGE_ROOT_SYMLINK
+    return _PACKAGE_ROOT_IO_ERROR
+
+
+def _classify_package_root_open_error(exc, root):
+    if exc.errno in (errno.EOPNOTSUPP, getattr(errno, "ENOTSUP", errno.EOPNOTSUPP)):
+        return _PACKAGE_ROOT_UNSUPPORTED
+    if exc.errno == errno.ELOOP:
+        return _PACKAGE_ROOT_SYMLINK
+    if root:
+        if exc.errno == errno.ENOENT:
+            return _PACKAGE_ROOT_UNAVAILABLE
+        if exc.errno == errno.ENOTDIR:
+            return _PACKAGE_ROOT_NOT_DIRECTORY
+    elif exc.errno in (errno.ENOENT, errno.ENOTDIR):
+        return _PACKAGE_ROOT_CHANGED
+    return _PACKAGE_ROOT_IO_ERROR
+
+
+def _open_package_root(candidate):
+    """Validate and open an internal absolute candidate package root.
+
+    ``candidate`` is an internal lexical POSIX path, not a public
+    request-selected path; running-module origin admission and registry
+    integration remain reserved for I03.  It must be an exact string starting
+    with a single ``/``, ending in the literal component ``sentinel``, containing
+    no empty, ``.`` or ``..`` components, no NUL, ASCII control or backslash
+    characters, at most ``_PACKAGE_ROOT_MAX_BYTES`` UTF-8 bytes and at most
+    ``_PACKAGE_ROOT_MAX_COMPONENTS`` components.  Traversal is descriptor-relative
+    with non-following directory opens, before/after identity checks and a
+    non-following directory-entry recheck.
+
+    Returns ``(fd, None)`` on success; the caller owns ``fd`` and must close it.
+    Returns ``(None, code)`` on refusal, where ``code`` is one of the private
+    ``_PACKAGE_ROOT_*`` codes.  No path, exception text or filesystem content is
+    returned.  The trusted stable outer-parent and no-hostile-process-protection
+    limitations remain.
+    """
+    components = _validated_package_root_components(candidate)
+    if components is None:
+        return None, _PACKAGE_ROOT_INVALID_INPUT
+    if not _package_root_capabilities_supported():
+        return None, _PACKAGE_ROOT_UNSUPPORTED
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_NONBLOCK
+    current_fd = None
+    child_fd = None
+    try:
+        try:
+            current_fd = os.open("/", flags)
+        except NotImplementedError:
+            return None, _PACKAGE_ROOT_UNSUPPORTED
+        except OSError as exc:
+            return None, _classify_package_root_open_error(exc, root=True)
+        try:
+            root_stat = os.fstat(current_fd)
+        except NotImplementedError:
+            return None, _PACKAGE_ROOT_UNSUPPORTED
+        except OSError:
+            return None, _PACKAGE_ROOT_IO_ERROR
+        if not stat.S_ISDIR(root_stat.st_mode):
+            return None, _PACKAGE_ROOT_NOT_DIRECTORY
+        for index, component in enumerate(components):
+            try:
+                before = os.stat(component, dir_fd=current_fd, follow_symlinks=False)
+            except NotImplementedError:
+                return None, _PACKAGE_ROOT_UNSUPPORTED
+            except OSError as exc:
+                return None, _classify_package_root_stat_error(exc)
+            if stat.S_ISLNK(before.st_mode):
+                return None, _PACKAGE_ROOT_SYMLINK
+            if not stat.S_ISDIR(before.st_mode):
+                return None, _PACKAGE_ROOT_NOT_DIRECTORY
+            try:
+                child_fd = os.open(component, flags, dir_fd=current_fd)
+            except NotImplementedError:
+                child_fd = None
+                return None, _PACKAGE_ROOT_UNSUPPORTED
+            except OSError as exc:
+                child_fd = None
+                return None, _classify_package_root_open_error(exc, root=False)
+            changed = False
+            unsupported = False
+            inspection_error = False
+            try:
+                opened = os.fstat(child_fd)
+            except NotImplementedError:
+                unsupported = True
+            except OSError:
+                inspection_error = True
+            else:
+                if (not stat.S_ISDIR(opened.st_mode)
+                        or not _same_source_metadata(before, opened)):
+                    changed = True
+            try:
+                after = os.stat(component, dir_fd=current_fd, follow_symlinks=False)
+            except NotImplementedError:
+                unsupported = True
+            except OSError as exc:
+                if exc.errno in (errno.ENOENT, errno.ENOTDIR):
+                    changed = True
+                elif exc.errno in (
+                    errno.EOPNOTSUPP,
+                    getattr(errno, "ENOTSUP", errno.EOPNOTSUPP),
+                ):
+                    unsupported = True
+                else:
+                    inspection_error = True
+            else:
+                if not _same_source_metadata(before, after):
+                    changed = True
+            if changed:
+                return None, _PACKAGE_ROOT_CHANGED
+            if unsupported:
+                return None, _PACKAGE_ROOT_UNSUPPORTED
+            if inspection_error:
+                return None, _PACKAGE_ROOT_IO_ERROR
+            if index == len(components) - 1:
+                if not _close_quietly(current_fd):
+                    current_fd = None
+                    return None, _PACKAGE_ROOT_IO_ERROR
+                current_fd = None
+                owned_fd = child_fd
+                child_fd = None
+                return owned_fd, None
+            if not _close_quietly(current_fd):
+                current_fd = None
+                return None, _PACKAGE_ROOT_IO_ERROR
+            current_fd = child_fd
+            child_fd = None
+        return None, _PACKAGE_ROOT_IO_ERROR
+    except Exception:
+        return None, _PACKAGE_ROOT_IO_ERROR
+    finally:
+        if child_fd is not None:
+            _close_quietly(child_fd)
+        if current_fd is not None:
+            _close_quietly(current_fd)

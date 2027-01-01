@@ -584,3 +584,35 @@ New `dev/execution-observation-implementation-20270101` child branch starts from
   failures/errors/skips and no ResourceWarning lines. Full regression,
   installed-package, I02.b/I02.c, registry, wrapper/result and end-to-end
   O01-O12 tests were not executed in I02.a.1.
+
+## 2027-01-02 — DS-SENT-002 I02.b.1 safe package-root validation
+
+- Hal independently verified I02.a.1 at remote commit
+  `f567647b830e6908c256ca9ea5e937da106f172a`: nine source/evidence SHA-256 hashes
+  with matching Git blob identities, all five protected branches unchanged, all
+  eight original reader methods AST-identical and three additive methods
+  confirmed, frozen I01 inventory/constants unchanged, Python 3.14.4 checker exit
+  0 with 11 reader/5 inventory/22 request tests passed, and Hal's isolated
+  Python 3.12.16 (0.016s) and 3.13.5 (0.009s) 11-method reader runs both exit 0.
+  Hal's truncation/EOF, `PermissionError` and `NotImplementedError` probes passed.
+  I02.a and I02.a.1 are complete within scope; historical evidence is preserved.
+- I02.b was split into I02.b.1 (package-root validation) and I02.b.2 (aggregate
+  source limits); only I02.b.1 is authorised and complete locally.
+- Retained failed experiment:
+  [deepseek-i02b1-initial-test-harness-failure-2027-01-02.txt](validation/deepseek-i02b1-initial-test-harness-failure-2027-01-02.txt)
+  — initial authoring run exit 1, 8 tests in 0.016s, 1 failure and 1 error from
+  test-harness issues (raw fd-number reuse and duplicate directory creation); the
+  helper implementation was not changed.
+- [I02.b.1 validation report](validation/deepseek-i02b1-validation-2027-01-02.md),
+  [checker](validation/deepseek-i02b1-checker-2027-01-02.txt),
+  [package-root suite](validation/deepseek-i02b1-package-root-suite-2027-01-02.txt),
+  [11-method reader suite](validation/deepseek-i02b1-read-suite-2027-01-02.txt),
+  [inventory suite](validation/deepseek-i02b1-inventory-suite-2027-01-02.txt) and
+  [request suite](validation/deepseek-i02b1-request-suite-2027-01-02.txt): at
+  parent `f567647b830e6908c256ca9ea5e937da106f172a` on Python 3.14.4, the checker
+  exited 0 (wall 0.149836s), the new package-root suite passed 8 tests in 0.016s,
+  the reader suite passed 11 tests in 0.028s, the inventory suite passed 5 tests
+  in 0.005s, and the request suite passed 22 tests in 0.021s. All exited 0 with
+  zero failures/errors/skips and no ResourceWarning lines. Full regression,
+  installed-package, aggregate reading/I02.b.2, registry, wrapper/result and
+  end-to-end O01-O12 tests were not executed in I02.b.1.
