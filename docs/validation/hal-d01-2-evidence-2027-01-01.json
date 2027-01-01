@@ -1,0 +1,98 @@
+{
+  "task": "Hal D01.2 LibreNMS hour-24 timestamp compatibility",
+  "date": "2027-01-01",
+  "branch": "hal/d01-timestamp-compatibility-20270101",
+  "starting_revision": "1a15e68be2e6cb3ac3e92c025f77017d216de75c",
+  "d01_1_verified_by_hal": true,
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s tests -p test_d01_librenms_hour24_compatibility.py -v",
+      "phase": "pre-fix",
+      "exit_code": 1,
+      "result": "4 tests, 21 failures"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_d01_librenms_hour24_compatibility.py -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "4 tests in 0.021s, OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_librenms_scenarios.py' -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "26 tests in 0.130s, OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_librenms_adversarial.py' -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "39 tests in 1.601s, OK"
+    }
+  ],
+  "changed_files": [
+    "sentinel/librenms.py",
+    "tests/test_d01_librenms_hour24_compatibility.py"
+  ],
+  "not_changed": [
+    "sentinel/execution_provenance.py",
+    "sentinel/replay.py",
+    "sentinel/adapters.py",
+    "sentinel/collection.py",
+    "fixtures",
+    "historical evidence",
+    "version constants",
+    "schema/profile definitions"
+  ],
+  "preservation": {
+    "device_body_timestamp_rejection": "rejected receipt timestamp_unsupported, no observations",
+    "fault_body_timestamp_rejection": "rejected receipt timestamp_unsupported, no observations",
+    "manifest_capture_timestamp_rejection": "fatal RecordingError timestamp_unsupported",
+    "valid_device_fault_times": "raw, utc, profile, time_basis and observation identity preserved",
+    "valid_midnight_hour23_offsets_precision": "accepted",
+    "existing_librenms_suites": "26 scenarios + 39 adversarial tests passed"
+  },
+  "stage_register": {
+    "D01.1": "complete and Hal-verified at 1a15e68",
+    "D01.2": "complete locally in this checkpoint",
+    "D01.3": "execution provenance UTC_TIME hour restriction and focused tests; pending",
+    "D01.4": "final full regression and cross-version validation; pending",
+    "D01.5": "final preservation review; pending"
+  },
+  "limitations": [
+    "Only Python 3.14.4 was available; no fresh Python 3.12/3.13 run.",
+    "Final full regression suite was not run in D01.2."
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/validation/hal-d01-2-fix-2027-01-01.md",
+      "bytes": 5799,
+      "sha256": "390dd0361dda21e02e1b6c4c3af39f99c201f3244326be2d6b5eedc2cd7e4403"
+    },
+    {
+      "path": "docs/validation/hal-d01-2-pre-fix-new-tests-2027-01-01.txt",
+      "bytes": 62826,
+      "sha256": "1d07c1b6fea5e845756202e828ea488b464a19c8699dcf19de9b20104cf94ae0"
+    },
+    {
+      "path": "docs/validation/hal-d01-2-test-evidence-2027-01-01.txt",
+      "bytes": 14228,
+      "sha256": "508bf6501607d7bbc2fae6d4395c41691d694ae4ea557f58e28582c164e91714"
+    },
+    {
+      "path": "sentinel/librenms.py",
+      "bytes": 26606,
+      "sha256": "8b8ecd77ef375f7ed2a55cf0e99de395d4facabd02d1a67e63da97b4a96e46b7"
+    },
+    {
+      "path": "tests/test_d01_librenms_hour24_compatibility.py",
+      "bytes": 5987,
+      "sha256": "fd1d307f322a2a36631f0fc8d6199792fe919ead27d28d32693d50de97db442c"
+    }
+  ]
+}

@@ -424,3 +424,19 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   seventh-tick preservation and unsupported-event skip behavior were preserved.
   No forbidden parser modules, fixtures, historical evidence, versions or
   schemas were changed; the final full regression suite was not run in D01.1.
+
+- [D01.2 LibreNMS hour-24 compatibility](validation/hal-d01-2-fix-2027-01-01.md),
+  [pre-fix tests](validation/hal-d01-2-pre-fix-new-tests-2027-01-01.txt) and
+  [post-fix test evidence](validation/hal-d01-2-test-evidence-2027-01-01.txt):
+  starting at Hal-verified `1a15e68be2e6cb3ac3e92c025f77017d216de75c` on Python
+  3.14.4, the new standalone LibreNMS regression file ran 4 tests with 21
+  pre-fix failures (exit 1). After restricting the `ISO`/`NAIVE` hour components
+  in `sentinel/librenms.py`, the new tests passed 4 tests in 0.021s (exit 0),
+  the existing LibreNMS scenarios suite passed 26 tests in 0.130s (exit 0), and
+  the existing LibreNMS adversarial suite passed 39 tests in 1.601s (exit 0).
+  Invalid body timestamps retain rejected receipts with `timestamp_unsupported`
+  and no observations; invalid manifest capture timestamps remain fatal
+  `RecordingError`s. Valid raw/UTC/profile/time-basis values and observation
+  identities remain unchanged. No other runtime module, fixture, historical
+  evidence, version or schema/profile was changed. The final full regression
+  suite was not run in D01.2.

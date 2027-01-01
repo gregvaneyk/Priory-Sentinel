@@ -1061,7 +1061,49 @@ Evidence:
 [hal-d01-1-test-evidence-2027-01-01.txt](validation/hal-d01-1-test-evidence-2027-01-01.txt)
 and [hal-d01-1-evidence-2027-01-01.json](validation/hal-d01-1-evidence-2027-01-01.json).
 The final full regression suite was not run in D01.1; S11's historical FAIL
-RECORDED evidence remains unchanged. D01.2 remains for the separate hour
-restrictions in `sentinel/librenms.py` and `sentinel/execution_provenance.py`.
-The checkpoint is committed locally and awaits Greg's authenticated non-forced
-push and Hal's independent verification.
+RECORDED evidence remains unchanged. The corrected stage register is: D01.2
+LibreNMS, D01.3 execution provenance, D01.4 final full regression and
+cross-version validation, D01.5 final preservation review. The D01.1 checkpoint
+was committed locally and subsequently independently verified by Hal at remote
+`1a15e68be2e6cb3ac3e92c025f77017d216de75c`.
+
+## 2027-01-01 — D01.1 verification and D01.2 LibreNMS hour-24 compatibility
+
+Hal independently verified D01.1 PASS at remote commit
+`1a15e68be2e6cb3ac3e92c025f77017d216de75c`, including its evidence hashes, code
+changes and seven additive tests. Greg's authenticated push moved the remote Hal
+branch to that commit; D01.2 started from a clean checkout at that exact
+revision.
+
+D01.2 added the additive standalone regression file
+`tests/test_d01_librenms_hour24_compatibility.py` (4 methods) covering
+LibreNMS device timestamps, naive UTC fault timestamps and manifest attempt
+capture timestamps, using synthetic recordings and the public `assess_recording`
+API. Pre-fix execution produced **4 tests, 21 failures** (exit 1); device/fault
+midnight timestamps were accepted and emitted observations, manifest
+`started_at` hour 24 produced `capture_interval_invalid`, and `finished_at` hour
+24 was accepted. The only runtime change was restricting the hour components of
+`ISO` and `NAIVE` in `sentinel/librenms.py` to
+`(?:[01][0-9]|2[0-3])`.
+
+Post-fix results on Python 3.14.4: the new tests passed **4 tests in 0.021s**
+(exit 0), the existing LibreNMS scenarios suite passed **26 tests in 0.130s**
+(exit 0), and the existing LibreNMS adversarial suite passed **39 tests in
+1.601s** (exit 0). Invalid body timestamps produce the established rejected
+receipt with `timestamp_unsupported` and no observations; invalid manifest
+capture timestamps are fatal `RecordingError` with `timestamp_unsupported`.
+Valid raw timestamps, canonical UTC values, profile names, time basis and
+observation identities remain unchanged. No `sentinel/execution_provenance.py`,
+`sentinel/replay.py`, `sentinel/adapters.py`, `sentinel/collection.py`, fixture,
+historical evidence, version constant or schema/profile definition was changed.
+
+Evidence:
+[hal-d01-2-fix-2027-01-01.md](validation/hal-d01-2-fix-2027-01-01.md),
+[hal-d01-2-pre-fix-new-tests-2027-01-01.txt](validation/hal-d01-2-pre-fix-new-tests-2027-01-01.txt),
+[hal-d01-2-test-evidence-2027-01-01.txt](validation/hal-d01-2-test-evidence-2027-01-01.txt)
+and [hal-d01-2-evidence-2027-01-01.json](validation/hal-d01-2-evidence-2027-01-01.json).
+The final full regression suite was not run in D01.2. The corrected stage
+register retains D01.3 for execution provenance, D01.4 for final full regression
+and cross-version validation, and D01.5 for final preservation review. The
+checkpoint is committed locally and awaits Greg's authenticated non-forced push
+and Hal's independent verification.

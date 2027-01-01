@@ -1,0 +1,389 @@
+D01.2 pre-fix LibreNMS regression tests
+Date: 2027-01-01 (Africa/Johannesburg)
+Starting revision: 1a15e68be2e6cb3ac3e92c025f77017d216de75c
+Branch: hal/d01-timestamp-compatibility-20270101
+Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27
+Command: python3 -m unittest discover -s tests -p test_d01_librenms_hour24_compatibility.py -v
+Exit code: 1
+--- complete output ---
+test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) ... 
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_polled', value='2026-12-13T24:00:00Z') ... FAIL
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_polled', value='2026-12-13T24:00:00.000000Z') ... FAIL
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_polled', value='2026-12-13T24:00:00+02:00') ... FAIL
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_discovered', value='2026-12-13T24:00:00Z') ... FAIL
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_discovered', value='2026-12-13T24:00:00.000000Z') ... FAIL
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_discovered', value='2026-12-13T24:00:00+02:00') ... FAIL
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_ping', value='2026-12-13T24:00:00Z') ... FAIL
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_ping', value='2026-12-13T24:00:00.000000Z') ... FAIL
+  test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_ping', value='2026-12-13T24:00:00+02:00') ... FAIL
+test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) ... 
+  test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='timestamp', value='2026-12-13 24:00:00') ... FAIL
+  test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='timestamp', value='2026-12-13 24:00:00.000000') ... FAIL
+  test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='last_seen', value='2026-12-13 24:00:00') ... FAIL
+  test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='last_seen', value='2026-12-13 24:00:00.000000') ... FAIL
+  test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='first_seen', value='2026-12-13 24:00:00') ... FAIL
+  test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='first_seen', value='2026-12-13 24:00:00.000000') ... FAIL
+test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) ... 
+  test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='started_at', value='2026-12-13T24:00:00Z') ... FAIL
+  test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='started_at', value='2026-12-13T24:00:00.000000Z') ... FAIL
+  test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='started_at', value='2026-12-13T24:00:00+02:00') ... FAIL
+  test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='finished_at', value='2026-12-13T24:00:00Z') ... FAIL
+  test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='finished_at', value='2026-12-13T24:00:00.000000Z') ... FAIL
+  test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='finished_at', value='2026-12-13T24:00:00+02:00') ... FAIL
+test_valid_device_and_fault_times_preserve_raw_utc_profiles_and_identity (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_valid_device_and_fault_times_preserve_raw_utc_profiles_and_identity) ... ok
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_polled', value='2026-12-13T24:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-28240f39b8166ed[2094 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-28240f39b8166edc8f25936cc885c809ca2b4fc88e53d1f16f61cdadbe4792bd', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 584, 'path': 'devices.json', 'sha256': 'e0459c5373e44f69a15bfa0a90a8f24dcf04bcfdcb9a88df39e95668182f3da1', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': '38a9104998f9252d4df5d0de167c559c728957373d4ab9a842b4cbfa7b1382eb', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-12T08:00:00Z', 'last_ping': '2026-12-13T07:59:58.000000Z', 'last_poll_attempted': None, 'last_polled': '2026-12-13T24:00:00Z', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T24:00:00Z', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-12T08:00:00Z', 'utc': '2026-12-12T08:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T07:59:58.000000Z', 'utc': '2026-12-13T07:59:58.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'unknown', 'age_microseconds': None, 'reason': 'future_poll', 'threshold_seconds': 300}}
+
+Diff is 3068 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_polled', value='2026-12-13T24:00:00.000000Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-465a15cb7a0ed57[2108 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-465a15cb7a0ed57c856b883b3ac4ae997bc03ae2aca0a0d42acf6c6a8c1868b0', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 591, 'path': 'devices.json', 'sha256': '99fc3394d18e4af9cfd991d29b56c592b39b3b63fd92db3d01a6de9a0617d0ad', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': '2a562b936b99aeef6e664db110e018aaa9b919b0bdec09f8cc98e63a96a71e1f', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-12T08:00:00Z', 'last_ping': '2026-12-13T07:59:58.000000Z', 'last_poll_attempted': None, 'last_polled': '2026-12-13T24:00:00.000000Z', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T24:00:00.000000Z', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-12T08:00:00Z', 'utc': '2026-12-12T08:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T07:59:58.000000Z', 'utc': '2026-12-13T07:59:58.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'unknown', 'age_microseconds': None, 'reason': 'future_poll', 'threshold_seconds': 300}}
+
+Diff is 3082 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_polled', value='2026-12-13T24:00:00+02:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-ce7648e59a34b95[2104 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-ce7648e59a34b95cad0e246d14e2db65d5a612cdee6299f55b27983663a268c2', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 589, 'path': 'devices.json', 'sha256': '05e9f3c1c2452dec13273bdb87de7f3ebf1b49842fbd728e2f1fc1fdf2dc7b09', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': 'c1bf1b85da7688b76845c63aa693404f4ec2d62c658adb91b91140e43284305d', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-12T08:00:00Z', 'last_ping': '2026-12-13T07:59:58.000000Z', 'last_poll_attempted': None, 'last_polled': '2026-12-13T24:00:00+02:00', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T24:00:00+02:00', 'utc': '2026-12-13T22:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-12T08:00:00Z', 'utc': '2026-12-12T08:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T07:59:58.000000Z', 'utc': '2026-12-13T07:59:58.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'unknown', 'age_microseconds': None, 'reason': 'future_poll', 'threshold_seconds': 300}}
+
+Diff is 3078 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_discovered', value='2026-12-13T24:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-4838fcc869c80e2[2109 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-4838fcc869c80e25599b99ac4930c24272afc3fa64d45acd267a510733593c9a', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 591, 'path': 'devices.json', 'sha256': '00e1320370a6423478daf0c01c07599aa2df745c5c26c3affe25ffd4a25ace5c', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': '955ac493e63f61c07bd3cfef5dc5f254581acba2385faf1ed7d6603407f1af29', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-13T24:00:00Z', 'last_ping': '2026-12-13T07:59:58.000000Z', 'last_poll_attempted': None, 'last_polled': '2026-12-13T07:00:00.000000Z', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T07:00:00.000000Z', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-13T24:00:00Z', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T07:59:58.000000Z', 'utc': '2026-12-13T07:59:58.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'stale', 'age_microseconds': 3601000000, 'reason': 'old_poll', 'threshold_seconds': 300}}
+
+Diff is 3083 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_discovered', value='2026-12-13T24:00:00.000000Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-f82940c0a9136d9[2123 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-f82940c0a9136d93d30754e0523b9c00c75b210450a799c2dff24bff2dade663', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 598, 'path': 'devices.json', 'sha256': '70de0ffef555a30ccb7fb01ed0705a08ffd3db6734bcb9debca2352831651b23', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': 'f17653a2e993db9ae35aa413455537ad2e14c2c644f464d0be361af612abc099', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-13T24:00:00.000000Z', 'last_ping': '2026-12-13T07:59:58.000000Z', 'last_poll_attempted': None, 'last_polled': '2026-12-13T07:00:00.000000Z', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T07:00:00.000000Z', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-13T24:00:00.000000Z', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T07:59:58.000000Z', 'utc': '2026-12-13T07:59:58.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'stale', 'age_microseconds': 3601000000, 'reason': 'old_poll', 'threshold_seconds': 300}}
+
+Diff is 3097 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_discovered', value='2026-12-13T24:00:00+02:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-0c995f3893640e6[2119 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-0c995f3893640e625c8fbc1be334711f662c7020effc361e92ff82923f2e97d9', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 596, 'path': 'devices.json', 'sha256': '76998d76918858ae0d5f0a07a890aa9b8373f84f35b1b13bf3840c577339ee64', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': '63605435245db6b1ab212c9770a926578e1ec5c1d61445847a96353962f772df', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-13T24:00:00+02:00', 'last_ping': '2026-12-13T07:59:58.000000Z', 'last_poll_attempted': None, 'last_polled': '2026-12-13T07:00:00.000000Z', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T07:00:00.000000Z', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-13T24:00:00+02:00', 'utc': '2026-12-13T22:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T07:59:58.000000Z', 'utc': '2026-12-13T07:59:58.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'stale', 'age_microseconds': 3601000000, 'reason': 'old_poll', 'threshold_seconds': 300}}
+
+Diff is 3093 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_ping', value='2026-12-13T24:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-cac40ff60acaf15[2095 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-cac40ff60acaf1564f3e051954caf3b817cdd537fcd330296d4ae5ffcfc47e51', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 584, 'path': 'devices.json', 'sha256': 'effcf3614e2e6ef63e5b9e80c0c4df4234f51657ea72df1a5a0b0879a2cbdc4a', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': '0171434cc8f9932c5d185fb83bbf71b8c74400870b6c60a7245db8024002d90e', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-12T08:00:00Z', 'last_ping': '2026-12-13T24:00:00Z', 'last_poll_attempted': None, 'last_polled': '2026-12-13T07:00:00.000000Z', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T07:00:00.000000Z', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-12T08:00:00Z', 'utc': '2026-12-12T08:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T24:00:00Z', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'stale', 'age_microseconds': 3601000000, 'reason': 'old_poll', 'threshold_seconds': 300}}
+
+Diff is 3069 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_ping', value='2026-12-13T24:00:00.000000Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-aface243f6b7689[2109 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-aface243f6b7689bbe47eec7753a7d44abfc6d28f859652600abe3bf01a5c82f', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 591, 'path': 'devices.json', 'sha256': '66e817209be7ceccca08b03a459a77a6bc5b253036597a1324c13191f16a0313', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': 'a01f4c0026b47482d67bb77a646b7c9aba2313f80b7b24c73f12c4aab71d2099', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-12T08:00:00Z', 'last_ping': '2026-12-13T24:00:00.000000Z', 'last_poll_attempted': None, 'last_polled': '2026-12-13T07:00:00.000000Z', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T07:00:00.000000Z', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-12T08:00:00Z', 'utc': '2026-12-12T08:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T24:00:00.000000Z', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'stale', 'age_microseconds': 3601000000, 'reason': 'old_poll', 'threshold_seconds': 300}}
+
+Diff is 3083 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_device_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_device_timestamp_hour24_rejected_with_established_receipt) (field='last_ping', value='2026-12-13T24:00:00+02:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 38, in test_device_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-ee2c778a1d9a8ec[2105 chars]00}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-ee2c778a1d9a8eceddf47652f95a69601fba3a48338467ee245e02bec188f08d', 'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'kind': 'device', 'attempt_id': 'devices-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 589, 'path': 'devices.json', 'sha256': 'e012dc48160369f792c2bb31442236d0aaa02ee3df95b83f10d3b31ccdb2ac58', 'json_pointer': '/devices/0'}, 'canonical_item_sha256': '87ca9bc5f64665dec63564141b6e4491734867299f6c61ccf0f8d547d650e7d2', 'fields': {'device_id': 1, 'disabled': 0, 'hostname': 'synthetic-router.example.test', 'ignore': 0, 'last_discovered': '2026-12-12T08:00:00Z', 'last_ping': '2026-12-13T24:00:00+02:00', 'last_poll_attempted': None, 'last_polled': '2026-12-13T07:00:00.000000Z', 'status': 1}, 'values': {'device_id': '1', 'hostname': 'synthetic-router.example.test', 'status': 1, 'ignore': 0, 'disabled': 0}, 'times': {'last_polled': {'raw': '2026-12-13T07:00:00.000000Z', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_discovered': {'raw': '2026-12-12T08:00:00Z', 'utc': '2026-12-12T08:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_ping': {'raw': '2026-12-13T24:00:00+02:00', 'utc': '2026-12-13T22:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}, 'last_poll_attempted': {'raw': None, 'utc': None, 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}}, 'poll_freshness': {'state': 'stale', 'age_microseconds': 3601000000, 'reason': 'old_poll', 'threshold_seconds': 300}}
+
+Diff is 3079 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='timestamp', value='2026-12-13 24:00:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 50, in test_fault_naive_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-9d8a687924c8095[2296 chars]n'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-9d8a687924c8095a1585298e3e479c0df0c3125aae582768bd459d5b283941dc', 'entity_id': 'lnentity-075573f9c3c9ab066a179446055447de8b38271993e129b6e5c4efbfc7f376b6', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'fault', 'native_id': '101'}, 'kind': 'fault', 'attempt_id': 'faults-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 545, 'path': 'faults.json', 'sha256': 'c853109c3af54dbd2704ca3a6c61195d19ac37bdcfe4806632330cf917c0a7cc', 'json_pointer': '/alerts/0'}, 'canonical_item_sha256': '4e3c91b6ef7ae7fef3d2874d0a4eda3cda1004ed3b97f8d37733424b7530570f', 'fields': {'alerted': '1', 'device_id': '1', 'entity_id': '101', 'entity_key': 'synthetic-port-101', 'entity_type': 'port', 'id': 101, 'last_seen': '2026-12-13 07:59:30', 'open': '1', 'rule_id': '7', 'state': '1', 'timestamp': '2026-12-13 24:00:00', 'first_seen': '2026-12-13 07:00:00'}, 'values': {'id': '101', 'device_id': '1', 'rule_id': '7', 'entity_id': '101', 'state': 1, 'open': 1, 'alerted': 1, 'entity_type': 'port', 'entity_key': 'synthetic-port-101'}, 'times': {'timestamp': {'raw': '2026-12-13 24:00:00', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'last_seen': {'raw': '2026-12-13 07:59:30', 'utc': '2026-12-13T07:59:30.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'first_seen': {'raw': '2026-12-13 07:00:00', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}}, 'device_reference': {'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'resolution': 'unknown', 'cross_endpoint_snapshot': False}, 'claim': {'state': 'active', 'upstream_clear': False, 'physical_recovery': 'unknown'}}
+
+Diff is 3408 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='timestamp', value='2026-12-13 24:00:00.000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 50, in test_fault_naive_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-5f191b8944a7146[2310 chars]n'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-5f191b8944a714651393ba993d6753895912735171a2bf6a66f45c2286388e61', 'entity_id': 'lnentity-075573f9c3c9ab066a179446055447de8b38271993e129b6e5c4efbfc7f376b6', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'fault', 'native_id': '101'}, 'kind': 'fault', 'attempt_id': 'faults-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 552, 'path': 'faults.json', 'sha256': '831e6d1797f9e30f7fc20c144681edd92c813ff4b7f9316071000c4a2763a01b', 'json_pointer': '/alerts/0'}, 'canonical_item_sha256': 'e66ce2caae1b409b7908c9121df62b7ffc7737f6d4267bf4e16a5d06a231cac0', 'fields': {'alerted': '1', 'device_id': '1', 'entity_id': '101', 'entity_key': 'synthetic-port-101', 'entity_type': 'port', 'id': 101, 'last_seen': '2026-12-13 07:59:30', 'open': '1', 'rule_id': '7', 'state': '1', 'timestamp': '2026-12-13 24:00:00.000000', 'first_seen': '2026-12-13 07:00:00'}, 'values': {'id': '101', 'device_id': '1', 'rule_id': '7', 'entity_id': '101', 'state': 1, 'open': 1, 'alerted': 1, 'entity_type': 'port', 'entity_key': 'synthetic-port-101'}, 'times': {'timestamp': {'raw': '2026-12-13 24:00:00.000000', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'last_seen': {'raw': '2026-12-13 07:59:30', 'utc': '2026-12-13T07:59:30.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'first_seen': {'raw': '2026-12-13 07:00:00', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}}, 'device_reference': {'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'resolution': 'unknown', 'cross_endpoint_snapshot': False}, 'claim': {'state': 'active', 'upstream_clear': False, 'physical_recovery': 'unknown'}}
+
+Diff is 3422 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='last_seen', value='2026-12-13 24:00:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 50, in test_fault_naive_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-1d0703f4b2c5f94[2310 chars]n'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-1d0703f4b2c5f94127c90d70f29bd53f9e878d0da23d2f7ac82bdfafe110a5d5', 'entity_id': 'lnentity-075573f9c3c9ab066a179446055447de8b38271993e129b6e5c4efbfc7f376b6', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'fault', 'native_id': '101'}, 'kind': 'fault', 'attempt_id': 'faults-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 552, 'path': 'faults.json', 'sha256': 'bd06b7165f2f996c277b577bb9b8a0ee15e808f9387664423c0671048e6ab805', 'json_pointer': '/alerts/0'}, 'canonical_item_sha256': '7c31b6e89441a4d882a0ef134ada082762dc6cd3e11b1de65b4ec910fe51d72c', 'fields': {'alerted': '1', 'device_id': '1', 'entity_id': '101', 'entity_key': 'synthetic-port-101', 'entity_type': 'port', 'id': 101, 'last_seen': '2026-12-13 24:00:00', 'open': '1', 'rule_id': '7', 'state': '1', 'timestamp': '2026-12-13 07:59:00.123456', 'first_seen': '2026-12-13 07:00:00'}, 'values': {'id': '101', 'device_id': '1', 'rule_id': '7', 'entity_id': '101', 'state': 1, 'open': 1, 'alerted': 1, 'entity_type': 'port', 'entity_key': 'synthetic-port-101'}, 'times': {'timestamp': {'raw': '2026-12-13 07:59:00.123456', 'utc': '2026-12-13T07:59:00.123456Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'last_seen': {'raw': '2026-12-13 24:00:00', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'first_seen': {'raw': '2026-12-13 07:00:00', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}}, 'device_reference': {'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'resolution': 'unknown', 'cross_endpoint_snapshot': False}, 'claim': {'state': 'active', 'upstream_clear': False, 'physical_recovery': 'unknown'}}
+
+Diff is 3422 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='last_seen', value='2026-12-13 24:00:00.000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 50, in test_fault_naive_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-6377fb9ecedce5d[2324 chars]n'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-6377fb9ecedce5d728d7b1338f44cce89b9be101a9575236fa94e51654692fdf', 'entity_id': 'lnentity-075573f9c3c9ab066a179446055447de8b38271993e129b6e5c4efbfc7f376b6', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'fault', 'native_id': '101'}, 'kind': 'fault', 'attempt_id': 'faults-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 559, 'path': 'faults.json', 'sha256': 'a5f32bbbf3c6eb25b5ff9b9d7f2e84bc8f01abdeef638b79ff077ec7e0e50a93', 'json_pointer': '/alerts/0'}, 'canonical_item_sha256': '93845f0a2b1de2c0fdbfa4c9518fc5ac67d4b2ed5b42a5cbe2dc47ccf6f69919', 'fields': {'alerted': '1', 'device_id': '1', 'entity_id': '101', 'entity_key': 'synthetic-port-101', 'entity_type': 'port', 'id': 101, 'last_seen': '2026-12-13 24:00:00.000000', 'open': '1', 'rule_id': '7', 'state': '1', 'timestamp': '2026-12-13 07:59:00.123456', 'first_seen': '2026-12-13 07:00:00'}, 'values': {'id': '101', 'device_id': '1', 'rule_id': '7', 'entity_id': '101', 'state': 1, 'open': 1, 'alerted': 1, 'entity_type': 'port', 'entity_key': 'synthetic-port-101'}, 'times': {'timestamp': {'raw': '2026-12-13 07:59:00.123456', 'utc': '2026-12-13T07:59:00.123456Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'last_seen': {'raw': '2026-12-13 24:00:00.000000', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'first_seen': {'raw': '2026-12-13 07:00:00', 'utc': '2026-12-13T07:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}}, 'device_reference': {'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'resolution': 'unknown', 'cross_endpoint_snapshot': False}, 'claim': {'state': 'active', 'upstream_clear': False, 'physical_recovery': 'unknown'}}
+
+Diff is 3436 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='first_seen', value='2026-12-13 24:00:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 50, in test_fault_naive_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-9a1437a242da586[2310 chars]n'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-9a1437a242da586d82f8ec8b4783503f0a19972d4fa02436db1f1906b7feee60', 'entity_id': 'lnentity-075573f9c3c9ab066a179446055447de8b38271993e129b6e5c4efbfc7f376b6', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'fault', 'native_id': '101'}, 'kind': 'fault', 'attempt_id': 'faults-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 552, 'path': 'faults.json', 'sha256': '7a7b9f16e688f8d8121365958a13eae7312e499a386cf4038f808a7a7af41e29', 'json_pointer': '/alerts/0'}, 'canonical_item_sha256': '74c97f1b8919f6fcdc98dc070fa4e646bf2399c4dd40202e5dfa1a09491700f8', 'fields': {'alerted': '1', 'device_id': '1', 'entity_id': '101', 'entity_key': 'synthetic-port-101', 'entity_type': 'port', 'id': 101, 'last_seen': '2026-12-13 07:59:30', 'open': '1', 'rule_id': '7', 'state': '1', 'timestamp': '2026-12-13 07:59:00.123456', 'first_seen': '2026-12-13 24:00:00'}, 'values': {'id': '101', 'device_id': '1', 'rule_id': '7', 'entity_id': '101', 'state': 1, 'open': 1, 'alerted': 1, 'entity_type': 'port', 'entity_key': 'synthetic-port-101'}, 'times': {'timestamp': {'raw': '2026-12-13 07:59:00.123456', 'utc': '2026-12-13T07:59:00.123456Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'last_seen': {'raw': '2026-12-13 07:59:30', 'utc': '2026-12-13T07:59:30.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'first_seen': {'raw': '2026-12-13 24:00:00', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}}, 'device_reference': {'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'resolution': 'unknown', 'cross_endpoint_snapshot': False}, 'claim': {'state': 'active', 'upstream_clear': False, 'physical_recovery': 'unknown'}}
+
+Diff is 3422 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_fault_naive_timestamp_hour24_rejected_with_established_receipt (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_fault_naive_timestamp_hour24_rejected_with_established_receipt) (field='first_seen', value='2026-12-13 24:00:00.000000')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 50, in test_fault_naive_timestamp_hour24_rejected_with_established_receipt
+    self.assert_rejected_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 15, in assert_rejected_timestamp
+    self.assertEqual(result["observations"], [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'observation_id': 'lnobs-1fb11b913710506[2324 chars]n'}}] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+{'observation_id': 'lnobs-1fb11b913710506242e7ff1de6f3bccef6590f40fdd3222c559fb2cbff689fc8', 'entity_id': 'lnentity-075573f9c3c9ab066a179446055447de8b38271993e129b6e5c4efbfc7f376b6', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'fault', 'native_id': '101'}, 'kind': 'fault', 'attempt_id': 'faults-1', 'attempt_sequence': 1, 'configuration_version': 1, 'configuration_sha256': '0b20f6e786fdd4744d57ebb8aacb1e20eaa1f8dbd82165d4796b8be8faf5eee0', 'lifecycle_revision': 1, 'visibility_profile': 'fixture-visible', 'capture': {'started_at': '2026-12-13T08:00:00Z', 'finished_at': '2026-12-13T08:00:01Z', 'started_at_utc': '2026-12-13T08:00:00.000000Z', 'finished_at_utc': '2026-12-13T08:00:01.000000Z'}, 'raw_reference': {'bytes': 559, 'path': 'faults.json', 'sha256': '12b2215a3d57bf28678e863029e8a40ec3c2756baa4c932ac04ab3da785a7026', 'json_pointer': '/alerts/0'}, 'canonical_item_sha256': '70ab6ea2d73250c74e26726f5120f551046f6770fc84b569970328796c3779af', 'fields': {'alerted': '1', 'device_id': '1', 'entity_id': '101', 'entity_key': 'synthetic-port-101', 'entity_type': 'port', 'id': 101, 'last_seen': '2026-12-13 07:59:30', 'open': '1', 'rule_id': '7', 'state': '1', 'timestamp': '2026-12-13 07:59:00.123456', 'first_seen': '2026-12-13 24:00:00.000000'}, 'values': {'id': '101', 'device_id': '1', 'rule_id': '7', 'entity_id': '101', 'state': 1, 'open': 1, 'alerted': 1, 'entity_type': 'port', 'entity_key': 'synthetic-port-101'}, 'times': {'timestamp': {'raw': '2026-12-13 07:59:00.123456', 'utc': '2026-12-13T07:59:00.123456Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'last_seen': {'raw': '2026-12-13 07:59:30', 'utc': '2026-12-13T07:59:30.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}, 'first_seen': {'raw': '2026-12-13 24:00:00.000000', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}}, 'device_reference': {'entity_id': 'lnentity-dd09468f8e4b9e74e8f97602a2cd68a4e072b6a7661197b35c4ba91eb12e18d4', 'entity': {'scope': 'example-lab', 'source_instance': 'librenms-lab', 'generation': 'fixture-generation-1', 'kind': 'device', 'native_id': '1'}, 'resolution': 'unknown', 'cross_endpoint_snapshot': False}, 'claim': {'state': 'active', 'upstream_clear': False, 'physical_recovery': 'unknown'}}
+
+Diff is 3436 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='started_at', value='2026-12-13T24:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 62, in test_manifest_attempt_capture_hour24_is_fatal
+    self.assert_fatal_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 25, in assert_fatal_timestamp
+    self.assertEqual(caught.exception.code, "timestamp_unsupported")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'capture_interval_invalid' != 'timestamp_unsupported'
+- capture_interval_invalid
++ timestamp_unsupported
+
+
+======================================================================
+FAIL: test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='started_at', value='2026-12-13T24:00:00.000000Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 62, in test_manifest_attempt_capture_hour24_is_fatal
+    self.assert_fatal_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 25, in assert_fatal_timestamp
+    self.assertEqual(caught.exception.code, "timestamp_unsupported")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'capture_interval_invalid' != 'timestamp_unsupported'
+- capture_interval_invalid
++ timestamp_unsupported
+
+
+======================================================================
+FAIL: test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='started_at', value='2026-12-13T24:00:00+02:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 62, in test_manifest_attempt_capture_hour24_is_fatal
+    self.assert_fatal_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 25, in assert_fatal_timestamp
+    self.assertEqual(caught.exception.code, "timestamp_unsupported")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'capture_interval_invalid' != 'timestamp_unsupported'
+- capture_interval_invalid
++ timestamp_unsupported
+
+
+======================================================================
+FAIL: test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='finished_at', value='2026-12-13T24:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 62, in test_manifest_attempt_capture_hour24_is_fatal
+    self.assert_fatal_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 23, in assert_fatal_timestamp
+    with self.assertRaises(RecordingError) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: RecordingError not raised
+
+======================================================================
+FAIL: test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='finished_at', value='2026-12-13T24:00:00.000000Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 62, in test_manifest_attempt_capture_hour24_is_fatal
+    self.assert_fatal_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 23, in assert_fatal_timestamp
+    with self.assertRaises(RecordingError) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: RecordingError not raised
+
+======================================================================
+FAIL: test_manifest_attempt_capture_hour24_is_fatal (test_d01_librenms_hour24_compatibility.D01LibreNMSHour24CompatibilityTests.test_manifest_attempt_capture_hour24_is_fatal) (field='finished_at', value='2026-12-13T24:00:00+02:00')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 62, in test_manifest_attempt_capture_hour24_is_fatal
+    self.assert_fatal_timestamp(document, bodies)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_librenms_hour24_compatibility.py", line 23, in assert_fatal_timestamp
+    with self.assertRaises(RecordingError) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+AssertionError: RecordingError not raised
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.056s
+
+FAILED (failures=21)
