@@ -7,9 +7,10 @@
 `2806da22ddf9069630dffc409e03a239d06f2471` with correction required; its
 historical passing evidence is retained unchanged. I02.a.1 is independently
 verified PASS at remote commit `f567647b830e6908c256ca9ea5e937da106f172a`.
-I02.b.1 is complete locally and awaits Greg's authenticated non-forced push and
-Hal's independent review; I02.b.2 and I02.c are not authorised. DS-SENT-001
-remains closed.
+I02.b.1 is independently verified PASS at remote commit
+`2358013a8a6dbbb5f515662755bfa43c4ae3bb77`. I02.b.2 is complete locally and
+awaits Greg's authenticated non-forced push and Hal's independent review; I02.c
+and later stages are not authorised. DS-SENT-001 remains closed.
 The previous 728-test baseline passed on 3.12.16, 3.13.5 and 3.14.4. No release,
 merge, product-readiness or O01–O12 result is implied. Metadata remains 0.0.10
 until a separately authorised integration milestone. D01 is independently closed
@@ -42,11 +43,11 @@ the isolated external model session is required before it reads private source.
 | Stage | Scope | Status |
 | --- | --- | --- |
 | I01 | Explicit separate 27-file static inventory and bound constants, five focused tests | Complete — independently verified PASS at `7e0b1c2...` |
-| I02 | Hal review and freeze detailed snapshot/record structures and safe failure codes within contract; staged bounded regular-file/source read | Partially authorised: I02.a/I02.a.1/I02.b.1; I02.b.2/I02.c not authorised |
+| I02 | Hal review and freeze detailed snapshot/record structures and safe failure codes within contract; staged bounded regular-file/source read | Partially authorised: I02.a/I02.a.1/I02.b.1/I02.b.2; I02.c not authorised |
 | I02.a | Bounded single-source-file descriptor-relative read helper and eight focused tests | Remote-verified at `2806da2` with correction required; historical passing evidence retained |
 | I02.a.1 | Correct post-read metadata verification and add three regression methods | Complete — independently verified PASS at `f567647...` |
-| I02.b.1 | Safe internal package-root validation/opening helper and focused tests | Complete locally — awaiting Greg's push and Hal's independent review |
-| I02.b.2 | Aggregate source limits | Pending Hal review; not authorised |
+| I02.b.1 | Safe internal package-root validation/opening helper and focused tests | Complete — independently verified PASS at `2358013...` |
+| I02.b.2 | Bounded aggregate source reading over the frozen 27-file inventory | Complete locally — awaiting Greg's push and Hal's independent review |
 | I03 | Exact-type bounded registry capture, safe origin and alias validation (split into small substages) | Not authorised |
 | I04 | Before/after snapshot construction and private identity comparison, unavailable/change detection | Not authorised |
 | I05 | Hal review of exact observation/result schema, canonical binding and bounded structural validation, with synthetic fixtures | Not authorised |
@@ -381,6 +382,62 @@ Evidence:
 I02.b.1 is complete locally and awaits Greg's authenticated non-forced push and
 Hal's independent review; I02.b.2 and I02.c are not authorised.
 
+
+## I02.b.1 independent verification and I02.b.2 authorisation — 2027-01-02
+
+Hal independently verified remote I02.b.1 commit
+`2358013a8a6dbbb5f515662755bfa43c4ae3bb77`: ten source/evidence SHA-256 hashes
+verified with matching Git blob identities; all five protected branches unchanged;
+all six pre-existing private reader helper definitions AST-identical; frozen
+inventory, constants, existing reader tests and historical evidence preserved;
+Python 3.14.4 checker exit 0 with 8 package-root, 11 reader, 5 inventory and 22
+request tests passed; Hal independently executed the exact package-root and
+reader suites on Python 3.12.16 (8 tests in 0.007s; 11 tests in 0.011s) and
+Python 3.13.5 (8 tests in 0.007s; 11 tests in 0.009s), all four commands exit 0;
+Hal's independent lexical boundary, actual 64-component directory, invalid
+Unicode, late symlink substitution and no-content-read probes passed; and Hal
+executed 200 repeated package-root operations covering unsupported final
+verification, permission failure, disappearance and successful ownership
+transfer, with all 800 opened descriptors accounted for and closed. I02.b.1 is
+complete within its authorised scope.
+
+Hal authorised **I02.b.2 only** — bounded aggregate source reading. It adds the
+private `_read_source_inventory(package_fd)` helper, iterating only the frozen
+`SOURCE_FILES` inventory in order, enforcing `MAX_SOURCE_FILES` before reads,
+passing actual remaining budget to each unchanged `_read_source_file` call,
+accounting measured/partial bytes, stopping on the first unsuccessful read,
+marking incomplete inventories unavailable, and borrowing the package-directory
+descriptor without closing it. The aggregate result is a private dict with keys
+`status`, `code`, `entries` (tuple of exact reader result dicts) and
+`aggregate_bytes_read`; the final public snapshot schema remains reserved for
+I02.c. `_read_source_file` and `_open_package_root` are unchanged.
+
+## I02.b.2 execution record — 2027-01-02
+
+I02.b.2 ran at parent `2358013a8a6dbbb5f515662755bfa43c4ae3bb77` on
+`/usr/bin/python3` (Python 3.14.4, SQLite 3.46.1, Linux Mint 27). Results:
+checker exit 0 (wall 0.158786s); new aggregate suite 8 tests in 0.074s, OK (exit
+0; wall 0.345283s); existing package-root suite 8 tests in 0.015s, OK (exit 0;
+wall 0.279572s); existing 11-method reader suite 11 tests in 0.025s, OK (exit 0;
+wall 0.300714s); I01 inventory suite 5 tests in 0.003s, OK (exit 0; wall
+0.188455s); existing request suite 22 tests in 0.020s, OK (exit 0; wall
+0.199312s). All six commands had zero failures/errors/skips and no
+ResourceWarning lines.
+
+No failed experiments occurred in I02.b.2; all eight new methods passed on first
+execution. Only `sentinel/source_observation.py` was modified and
+`tests/test_source_observation_aggregate.py` was added outside documentation.
+Full regression, installed-package checks, I02.c, registry inspection, actual
+running-module origin admission, wrapper/result APIs, O01–O12 and the
+monkey-patch limitation test remain unexecuted; only Python 3.14.4 was available.
+
+Evidence:
+[I02.b.2 validation report](validation/deepseek-i02b2-validation-2027-01-02.md),
+[checker](validation/deepseek-i02b2-checker-2027-01-02.txt) and
+[manifest](validation/deepseek-i02b2-evidence-2027-01-02.json).
+I02.b.2 is complete locally and awaits Greg's authenticated non-forced push and
+Hal's independent review; I02.c and later stages are not authorised.
+
 ## Exact current launch prompt
 
-> DeepSeek, DS-SENT-002 I02.b.1 is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02.b.2, I02.c or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt, the I02.a/I02.a.1 evidence and the I02.b.1 validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the frozen I01 inventory, the corrected reader and all reader tests, the package-root helper and tests, and all existing contracts, tests and fixtures; no aggregate reading, registry inspection, wrapper, public result API, O01–O12 or monkey-patch limitation implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.
+> DeepSeek, DS-SENT-002 I02.b.2 is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02.c or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt, the I02.a/I02.a.1/I02.b.1 evidence and the I02.b.2 validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the frozen I01 inventory, the corrected reader and all reader tests, the package-root helper and tests, the aggregate reader and tests, and all existing contracts, tests and fixtures; no registry inspection, actual running-module origin admission, wrapper, public result API, O01–O12 or monkey-patch limitation implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.

@@ -6,6 +6,9 @@ descriptor-relative read for an already-open trusted package directory. The
 private ``_open_package_root`` helper validates and opens an internal candidate
 absolute package-root path ending in ``sentinel`` for later use; actual
 running-module origin admission and registry integration remain reserved for I03.
+The private ``_read_source_inventory`` helper reads the frozen ``SOURCE_FILES``
+inventory in order using ``_read_source_file`` and returns a private aggregate
+result; the final public snapshot schema remains reserved for I02.c.
 These helpers do not inspect the module registry, import Sentinel modules, wrap
 the assessor, resolve symlinks or expose a public observation/result API. The
 profile is separate from the 23/25-module producer-build declaration layouts.
@@ -491,3 +494,63 @@ def _open_package_root(candidate):
             _close_quietly(child_fd)
         if current_fd is not None:
             _close_quietly(current_fd)
+
+
+def _read_source_inventory(package_fd):
+    """Read the frozen SOURCE_FILES inventory in deterministic order.
+
+    Uses the existing trusted, already-open package-directory descriptor and the
+    unchanged ``_read_source_file`` helper.  It never accepts caller-selected
+    paths, never discovers additional files and never closes ``package_fd``.
+    ``MAX_SOURCE_FILES`` is enforced before any read; each read receives the
+    actual remaining budget from ``MAX_TOTAL_SOURCE_BYTES``.  The helper stops at
+    the first unsuccessful entry, preserves earlier entries and the failing
+    entry, and accounts for actual measured bytes read (including partial bytes
+    consumed by unsuccessful reads).
+
+    Returns a private dict with exactly these keys:
+
+    - ``status``: ``"available"`` or ``"unavailable"``;
+    - ``code``: ``None`` on complete success, otherwise the safe failure code;
+    - ``entries``: tuple of measured entry dicts in ``SOURCE_FILES`` order, each
+      using the exact ``_read_source_file`` result structure;
+    - ``aggregate_bytes_read``: integer sum of measured bytes read across
+      entries.
+
+    An inventory-count overflow returns ``unavailable`` with code
+    ``source_read_limit``, an empty entries tuple and ``aggregate_bytes_read``
+    0.  The final public snapshot schema remains reserved for I02.c.
+    """
+    if len(SOURCE_FILES) > MAX_SOURCE_FILES:
+        return {
+            "status": "unavailable",
+            "code": "source_read_limit",
+            "entries": (),
+            "aggregate_bytes_read": 0,
+        }
+    remaining = MAX_TOTAL_SOURCE_BYTES
+    aggregate_bytes_read = 0
+    entries = []
+    for path in SOURCE_FILES:
+        result = _read_source_file(package_fd, path, remaining)
+        entries.append(result)
+        measured = result.get("bytes_read")
+        if type(measured) is int and measured > 0:
+            aggregate_bytes_read += measured
+        if result.get("status") != "available":
+            code = result.get("code")
+            if code is None:
+                code = "source_read_io_error"
+            return {
+                "status": "unavailable",
+                "code": code,
+                "entries": tuple(entries),
+                "aggregate_bytes_read": aggregate_bytes_read,
+            }
+        remaining = MAX_TOTAL_SOURCE_BYTES - aggregate_bytes_read
+    return {
+        "status": "available",
+        "code": None,
+        "entries": tuple(entries),
+        "aggregate_bytes_read": aggregate_bytes_read,
+    }
