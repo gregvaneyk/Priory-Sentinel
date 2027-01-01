@@ -1,0 +1,41 @@
+{
+  "task": "DS-SENT-001",
+  "stage": "S11",
+  "date": "2027-01-01",
+  "branch": "deepseek/observation-validation",
+  "tested_revision": "07ba3545b1992058cd36f574853418d21fb17dbb",
+  "command": "python3 -m unittest discover -s tests -v",
+  "exit_code": 1,
+  "tests_run": 714,
+  "elapsed_seconds_reported_by_unittest": 104.743,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0,
+  "result": "FAILED (failures=1)",
+  "failure": {
+    "test": "test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions",
+    "subtest": "timestamp='2026-01-01T24:00:00Z'",
+    "location": "tests/test_replay_security.py:81",
+    "observation": "ValueError not raised",
+    "classification": "known inherited Python 3.14 timestamp compatibility issue (D01); not introduced by request-admission work"
+  },
+  "unexpected_failures": [],
+  "warnings": {
+    "resource_warning_lines": 172,
+    "unclosed_database_warnings": 86,
+    "classification": "inherited test-helper SQLite connection hygiene (D02); same counts as S05/S07.D03.c"
+  },
+  "new_request_tests": "All 22 focused request-admission methods passed in the full run, including all 11 added D03 tests.",
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "evidence": {
+    "sanitized_full_output": "docs/validation/deepseek-s11-final-full-suite-2027-01-01.txt",
+    "sanitized_full_output_sha256": "deec6802bbe3904f806dcfd2948e7334b8428abd99b7e60f7cb6a8271a728966",
+    "raw_output_sha256_local_only": "9d93ca91737fbf839691791cf6f6b20dc260b38d9528da52eeb6e80847187824",
+    "sanitization": "Replaced the local checkout absolute path with <repo> and memory addresses with <addr>; test results, failure traceback and summary are otherwise verbatim."
+  },
+  "notes": "Complete unmodified final full regression suite; no application code, test or fixture was changed and no fix was attempted in S11. S11 remains FAIL RECORDED because the known D01 failure persists; no unexpected failures were found."
+}

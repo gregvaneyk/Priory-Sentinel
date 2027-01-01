@@ -873,3 +873,41 @@ SHA-256 `621057e51781b1335a9f59854a5313700de919263b0bb42864b92c046595a58a`.
 No application code, test or fixture changed and no S11+ work was started. S10
 is done — PASS; next is S11 (final full regression suite) after Greg's
 authenticated non-forced push and Hal's independent remote verification.
+
+## 2027-01-01 — S10 verification and S11 final full regression suite
+
+Hal independently verified S10 PASS at remote commit
+`07ba3545b1992058cd36f574853418d21fb17dbb` (all 22 focused tests passed), and
+Greg's authenticated push moved the authoritative
+`deepseek/observation-validation` branch to that commit.
+
+S11 ran the complete unmodified final regression suite at that head:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+It exited **1** with **714 tests in 104.743 seconds** and **FAILED
+(failures=1)**, no errors or skips reported. The expected count of 714 was met.
+The only failure is the known inherited Python 3.14 timestamp case
+`test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
+subtest `timestamp='2026-01-01T24:00:00Z'` at
+`tests/test_replay_security.py:81` (`ValueError not raised`). No unexpected
+failures were found. All 22 focused request-admission methods, including the 11
+added D03 tests, passed. The run produced 86 `ResourceWarning: unclosed
+database` messages (172 `ResourceWarning` lines), matching S05 and S07.D03.c.
+Complete stdout was 0 lines and complete stderr was 987 lines. Environment:
+Python 3.14.4, SQLite 3.46.1, Linux Mint 27.
+
+Full sanitized output:
+[deepseek-s11-final-full-suite-2027-01-01.txt](validation/deepseek-s11-final-full-suite-2027-01-01.txt)
+(987 lines, SHA-256
+`deec6802bbe3904f806dcfd2948e7334b8428abd99b7e60f7cb6a8271a728966`);
+metadata:
+[deepseek-s11-final-full-suite-2027-01-01.json](validation/deepseek-s11-final-full-suite-2027-01-01.json);
+raw local output SHA-256
+`9d93ca91737fbf839691791cf6f6b20dc260b38d9528da52eeb6e80847187824`. No
+application code, test or fixture changed and no fix was attempted. S11 is done
+— FAIL RECORDED (the known D01 failure remains and blocks a successful full-suite
+handoff); next is S12 (O01-O12 coverage review) after Greg's authenticated
+non-forced push and Hal's independent remote verification.

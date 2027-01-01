@@ -360,3 +360,15 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   remote-verified at this same head. No application code, test or fixture was
   modified; S10 awaits Greg's push and Hal's independent verification before
   S11.
+
+- [S11 final full regression suite](validation/deepseek-s11-final-full-suite-2027-01-01.txt)
+  and [metadata](validation/deepseek-s11-final-full-suite-2027-01-01.json): the
+  complete unmodified suite at `07ba3545b1992058cd36f574853418d21fb17dbb` ran
+  **714 tests in 104.743 seconds**, exited 1, and recorded **one failure** — the
+  known inherited Python 3.14 timestamp case
+  `test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions`
+  (`timestamp='2026-01-01T24:00:00Z'`). All 22 focused request tests passed; no
+  unexpected failures were found. The run produced 86 unclosed-database
+  `ResourceWarning` messages (172 `ResourceWarning` lines), matching S05 and
+  S07.D03.c. This is execution evidence, not a validation pass; D01 remains an
+  integration blocker and D02 remains deferred test maintenance.
