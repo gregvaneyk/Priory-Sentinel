@@ -1,0 +1,44 @@
+=== final S13 review ===
+HEAD:
+9088d2b726d08852c8128388627af2b393468338
+base:
+3f4b56c91df9f5ef674df0e4fb36382ecc584be0
+=== sentinel/fixtures tree hashes base/HEAD ===
+384ff4c88d95b587ae28f7eecd7b36071f468533
+384ff4c88d95b587ae28f7eecd7b36071f468533
+7697c419f45fd59ac9c55c7e71ee2fa6924a9e31
+7697c419f45fd59ac9c55c7e71ee2fa6924a9e31
+=== changed paths base..HEAD ===
+A	docs/DEEPSEEK-ASSIGNMENT.md
+A	docs/DEEPSEEK-CHECKPOINTS.md
+M	docs/NEXT-STEPS.md
+M	docs/PROGRESS.md
+M	docs/TEST-RESULTS.md
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.json
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.txt
+A	docs/validation/deepseek-s06-focused-resourcewarning-as-error-2026-12-31.txt
+A	docs/validation/deepseek-s06-inheritance-2026-12-31.txt
+A	docs/validation/deepseek-s06-request-probes-2026-12-31.txt
+A	docs/validation/deepseek-s06-resourcewarning-repro-2026-12-31.txt
+A	docs/validation/deepseek-s06-review-2026-12-31.md
+A	docs/validation/deepseek-s06-timestamp-failure-2026-12-31.txt
+A	docs/validation/deepseek-s06-timestamp-probe-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03a-focused-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03b-focused-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.json
+A	docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.txt
+A	docs/validation/deepseek-s08-preservation-audit-2027-01-01.md
+A	docs/validation/deepseek-s08-preservation-audit-2027-01-01.txt
+A	docs/validation/deepseek-s09-check-project-2027-01-01.json
+A	docs/validation/deepseek-s09-check-project-2027-01-01.txt
+A	docs/validation/deepseek-s10-final-focused-2027-01-01.json
+A	docs/validation/deepseek-s10-final-focused-2027-01-01.txt
+A	docs/validation/deepseek-s11-final-full-suite-2027-01-01.json
+A	docs/validation/deepseek-s11-final-full-suite-2027-01-01.txt
+A	docs/validation/deepseek-s12-o01-o12-coverage-2027-01-01.md
+M	tests/test_execution_observation_request.py
+=== code/test/fixture changes since S08 audited revision 5aa1bfa..HEAD ===
+=== test file numstat vs base ===
+160	0	tests/test_execution_observation_request.py
+=== contract docs diff vs base ===
+=== modified validation records vs base (expected empty) ===

@@ -382,3 +382,15 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   `source_observation.py`; no 0.0.11 module profile or O01-O12 fixtures/tests
   exist. No tests were executed and no application code, test or fixture was
   changed in S12. D01/D02 remain outstanding inherited issues.
+
+- [S13 final handoff](validation/deepseek-s13-final-handoff-2027-01-01.md),
+  [final branch/preservation review](validation/deepseek-s13-final-review-2027-01-01.txt)
+  and [frozen evidence manifest](validation/deepseek-s13-evidence-manifest-2027-01-01.json):
+  S12 was independently verified at `9088d2b726d08852c8128388627af2b393468338`;
+  S13 froze 23 evidence files and confirmed runtime/fixture trees and contract
+  documents are unchanged from the exact partial base, with only the approved
+  additive request-test file changed. S11 remains FAIL RECORDED (714 tests,
+  713 passed, one known D01 failure, zero unexpected failures). D01 is a
+  Hal-owned integration blocker; D02 is deferred test maintenance; O01-O12 and
+  the monkey-patch limitation test remain unimplemented/unexecuted. No
+  application code, test or fixture was changed in S13.

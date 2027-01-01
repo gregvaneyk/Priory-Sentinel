@@ -1,0 +1,145 @@
+{
+  "task": "DS-SENT-001",
+  "stage": "S13",
+  "date": "2027-01-01",
+  "branch": "deepseek/observation-validation",
+  "verified_s12_remote_head": "9088d2b726d08852c8128388627af2b393468338",
+  "partial_base": "3f4b56c91df9f5ef674df0e4fb36382ecc584be0",
+  "main": "c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58",
+  "dev_branch": "3f4b56c91df9f5ef674df0e4fb36382ecc584be0",
+  "preservation": {
+    "sentinel_tree_sha": "384ff4c88d95b587ae28f7eecd7b36071f468533",
+    "fixtures_tree_sha": "7697c419f45fd59ac9c55c7e71ee2fa6924a9e31",
+    "test_file": "tests/test_execution_observation_request.py",
+    "test_file_insertions_vs_base": 160,
+    "test_file_deletions_vs_base": 0,
+    "original_test_methods_preserved": 11,
+    "current_test_methods": 22,
+    "runtime_fixture_test_changes_since_s08_audit": "none",
+    "contract_docs_changed_vs_base": "none"
+  },
+  "outcomes": {
+    "S11": "FAIL RECORDED: 714 tests executed, 713 passed, one known D01 failure, zero unexpected failures",
+    "D01": "Hal-owned integration blocker; not fixed on this branch",
+    "D02": "deferred test maintenance; not fixed on this branch",
+    "O01_O12": "all twelve cases unimplemented and unexecuted",
+    "monkey_patch_limitation_test": "unexecuted"
+  },
+  "evidence_files": [
+    {
+      "path": "docs/validation/deepseek-s05-full-suite-2026-12-31.json",
+      "bytes": 1399,
+      "sha256": "67e777252d7432777b137fa18a19b7a7fca9a5aaa9d747bba94038bfa11f6902"
+    },
+    {
+      "path": "docs/validation/deepseek-s05-full-suite-2026-12-31.txt",
+      "bytes": 140325,
+      "sha256": "8f5b66afebab34da7490e96ad8fd9508911d5009448f470866a2022c2ce08d7a"
+    },
+    {
+      "path": "docs/validation/deepseek-s06-focused-resourcewarning-as-error-2026-12-31.txt",
+      "bytes": 1601,
+      "sha256": "9e0913f595dff0b41910b8ba62ab65052586a816639aa95a8e6a66ea99ff22d9"
+    },
+    {
+      "path": "docs/validation/deepseek-s06-inheritance-2026-12-31.txt",
+      "bytes": 1200,
+      "sha256": "eb9b7d4846a28dae08666d2fdd7eeaf9a481f2e3a40d274b71345ebc3dd51e4f"
+    },
+    {
+      "path": "docs/validation/deepseek-s06-request-probes-2026-12-31.txt",
+      "bytes": 3868,
+      "sha256": "c7f47004b3219f515d2796e91f885d87014a981d00b93ca88e6f0b6a6da8b3fd"
+    },
+    {
+      "path": "docs/validation/deepseek-s06-resourcewarning-repro-2026-12-31.txt",
+      "bytes": 349,
+      "sha256": "283ae3c65f7be548974a57ebe7ab8f8c283b38fcec5a2993c019905f31bac81e"
+    },
+    {
+      "path": "docs/validation/deepseek-s06-review-2026-12-31.md",
+      "bytes": 11170,
+      "sha256": "0121b02482bd7d4733e8fddc27f3708811a26fe6c98504adecb58f4ee18ee99d"
+    },
+    {
+      "path": "docs/validation/deepseek-s06-timestamp-failure-2026-12-31.txt",
+      "bytes": 1025,
+      "sha256": "6fe13ec0f580db7f339570a031dc0a178e4b20a4db83174c38d615ea073b0674"
+    },
+    {
+      "path": "docs/validation/deepseek-s06-timestamp-probe-2026-12-31.txt",
+      "bytes": 403,
+      "sha256": "40d7d6a0244c1e660f7bdc11b2e2cb4a4e0692952ad6f68aa4c118dc6d914ca1"
+    },
+    {
+      "path": "docs/validation/deepseek-s07-d03a-focused-2026-12-31.txt",
+      "bytes": 2357,
+      "sha256": "72f3664ea07ed33b95de1cffe1ebaa034a2db9357250b4dcfce633a0b7de6652"
+    },
+    {
+      "path": "docs/validation/deepseek-s07-d03b-focused-2026-12-31.txt",
+      "bytes": 3079,
+      "sha256": "c4d537f9a1b5374f3a310fd56cbd0cb96d5accac62b6eadc4b7a57d2f4a6357c"
+    },
+    {
+      "path": "docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.json",
+      "bytes": 2174,
+      "sha256": "26677a2a4c0597a7bd021f0c5515d1aca19e350b7a695f88c7bdf77ff84bb220"
+    },
+    {
+      "path": "docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.txt",
+      "bytes": 144382,
+      "sha256": "51e11d6452f9121af487bc19b91d9755f72d7d2b0efa3bd62b21429bc6990035"
+    },
+    {
+      "path": "docs/validation/deepseek-s08-preservation-audit-2027-01-01.md",
+      "bytes": 2818,
+      "sha256": "1396e7bcee56f302f7f646f0ea05b45e8480283f2f597dfb5052b33571f23a8a"
+    },
+    {
+      "path": "docs/validation/deepseek-s08-preservation-audit-2027-01-01.txt",
+      "bytes": 3343,
+      "sha256": "63cc5f461afe8178562790f2f7ba40dd8e97ec7c785fac2db15a696840b43dac"
+    },
+    {
+      "path": "docs/validation/deepseek-s09-check-project-2027-01-01.json",
+      "bytes": 1092,
+      "sha256": "1307700f100a9e7eeef75802a11f8f88433d9c78427f39a36be5800b4c3c104d"
+    },
+    {
+      "path": "docs/validation/deepseek-s09-check-project-2027-01-01.txt",
+      "bytes": 1197,
+      "sha256": "149de17572de9763f96f502d67d6474c07bc7640a45934a74019868c1a7637e5"
+    },
+    {
+      "path": "docs/validation/deepseek-s10-final-focused-2027-01-01.json",
+      "bytes": 1209,
+      "sha256": "be0edd3178e19a13c9015e54075bad2dec3f1d0903f53d3af0631b6e545c64f1"
+    },
+    {
+      "path": "docs/validation/deepseek-s10-final-focused-2027-01-01.txt",
+      "bytes": 3600,
+      "sha256": "be3106aa3a833e437fc627df1c0e1f8354854c6617dc6005609f1d1c10ef0f7e"
+    },
+    {
+      "path": "docs/validation/deepseek-s11-final-full-suite-2027-01-01.json",
+      "bytes": 2012,
+      "sha256": "777b3d2845d181df00d28fb99876dbdf48ddbf29394367c033a5201eca96fc18"
+    },
+    {
+      "path": "docs/validation/deepseek-s11-final-full-suite-2027-01-01.txt",
+      "bytes": 144382,
+      "sha256": "deec6802bbe3904f806dcfd2948e7334b8428abd99b7e60f7cb6a8271a728966"
+    },
+    {
+      "path": "docs/validation/deepseek-s12-o01-o12-coverage-2027-01-01.md",
+      "bytes": 8736,
+      "sha256": "f3c6aa01c55a255055d80db97c1df454c2a105cca89a2e8a770d5fb245663857"
+    },
+    {
+      "path": "docs/validation/deepseek-s13-final-review-2027-01-01.txt",
+      "bytes": 2151,
+      "sha256": "7ee69059ff4a2d6f4ac98668abba3dd6a120d6a41b3c6897596e679f8aee437d"
+    }
+  ]
+}

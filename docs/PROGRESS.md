@@ -937,3 +937,36 @@ No application code, test or fixture was changed and no tests were executed in
 S12. S12 is done — REVIEW/NO CHANGE; next is S13 (freeze evidence, final branch
 review and independent-review handoff) after Greg's authenticated non-forced
 push and Hal's independent remote verification.
+
+## 2027-01-01 — S12 verification and S13 final handoff
+
+Hal independently verified S12 REVIEW/NO CHANGE at remote commit
+`9088d2b726d08852c8128388627af2b393468338`. Greg's authenticated push moved the
+authoritative `deepseek/observation-validation` branch to that commit.
+
+S13 froze the retained evidence in
+[deepseek-s13-evidence-manifest-2027-01-01.json](validation/deepseek-s13-evidence-manifest-2027-01-01.json)
+(23 files with sizes and SHA-256 hashes; manifest SHA-256
+`c8bf41362a2fca098a6a71bfedb2e242b00d63904fe6df74bbdeb9d415a1d55a`) and performed
+the final branch/preservation review against exact partial base
+`3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. The `sentinel` tree
+(`384ff4c88d95b587ae28f7eecd7b36071f468533`) and `fixtures` tree
+(`7697c419f45fd59ac9c55c7e71ee2fa6924a9e31`) are identical at base and final
+pre-S13 head; README/AGENTS/contract documents have no diff; the only changed
+runtime/fixture/test path is `tests/test_execution_observation_request.py` with
+160 insertions and 0 deletions, all 11 original test methods preserved and 11
+added; no sentinel/fixture/test changes exist since the S08-audited revision;
+existing validation records are unchanged additions. The final review is
+[deepseek-s13-final-review-2027-01-01.txt](validation/deepseek-s13-final-review-2027-01-01.txt)
+and the independent-review handoff is
+[deepseek-s13-final-handoff-2027-01-01.md](validation/deepseek-s13-final-handoff-2027-01-01.md).
+
+S11 remains FAIL RECORDED (714 tests executed, 713 passed, one known D01
+failure, zero unexpected failures). D01 remains a Hal-owned integration blocker;
+D02 remains deferred test maintenance; D04 requires no change. All O01-O12 and
+the monkey-patch limitation test remain unimplemented and unexecuted. The
+future explicit 27-file observation profile is separate from the unchanged
+23/25-module provenance profiles. No application code, test or fixture changed
+in S13. The assignment is complete within its authorised validation scope,
+subject to Hal's final independent verification; no claim is made that the full
+regression suite passes or that version 0.0.11 is ready for integration.

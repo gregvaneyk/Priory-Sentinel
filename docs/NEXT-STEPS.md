@@ -158,7 +158,7 @@ This branch is a separate assignment from the partial execution-observation chec
 
 ## Resumable staged DeepSeek assignment (2026-12-30)
 
-Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 is remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 is remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 is remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a is remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b is remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c is remote-verified by Hal at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` (FAIL RECORDED); S07 is closed within approved D03 scope; S08 is remote-verified at recovered commit `0b7db8093fecb2f96f6fb03306fb7ea3148343ab` (REVIEW/NO CHANGE; preservation PASS); S09 is remote-verified by Hal at `b1c46149609f7821d8db7f426c2cd108f887b582` (PASS); S10 is remote-verified by Hal at `07ba3545b1992058cd36f574853418d21fb17dbb` (PASS); S11 is remote-verified by Hal at `1d162c9e7226777be643a5cc03c6c0a471043d30` (FAIL RECORDED; 714 tests, 713 passed, one known D01 failure, zero unexpected failures); S12 is complete locally (REVIEW/NO CHANGE); S13 is next after Greg's authenticated non-forced push and Hal's independent remote verification of S12. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
+Follow [DEEPSEEK-ASSIGNMENT.md](DEEPSEEK-ASSIGNMENT.md) and [DEEPSEEK-CHECKPOINTS.md](DEEPSEEK-CHECKPOINTS.md). S00 is remote-verified by Hal at `81a4209dee86bf808bae676a5b2fbfd55969c0fc`; S01 is remote-verified by Hal at `c4a40a1c8d34fa8cc5e415f61c4dd7fec65fa2b7`; S02 is remote-verified by Hal at `fa0aacaf22461925a54855dcb837bc1f25ada2bf`; S03 is remote-verified by Hal at `39107018fc9fd4f81fa8a0653b4fcfdc82db3a2e`; S04 is remote-verified by Hal at `c3b4cd8a31e95af0d698bfeec3b5131cf9bc0575`; S05 is remote-verified by Hal at `730e5e6d956c5f5f60ab808b46e6997e54fb5d04`; S06 is remote-verified by Hal at `eee5f42eaab3d81642fb48e380b3920ece5d357b`; S07.D03.a is remote-verified by Hal at `8d0afd3d8b3928a958de1429ce80b68aa4222244`; S07.D03.b is remote-verified by Hal at `bfb5e67b520838c089d40f372be19dbd48a1ea67`; S07.D03.c is remote-verified by Hal at `5aa1bfae50cf81dc4b4ef363d0221dbcdd6dc452` (FAIL RECORDED); S07 is closed within approved D03 scope; S08 is remote-verified at recovered commit `0b7db8093fecb2f96f6fb03306fb7ea3148343ab` (REVIEW/NO CHANGE; preservation PASS); S09 is remote-verified by Hal at `b1c46149609f7821d8db7f426c2cd108f887b582` (PASS); S10 is remote-verified by Hal at `07ba3545b1992058cd36f574853418d21fb17dbb` (PASS); S11 is remote-verified by Hal at `1d162c9e7226777be643a5cc03c6c0a471043d30` (FAIL RECORDED; 714 tests, 713 passed, one known D01 failure, zero unexpected failures); S12 is remote-verified by Hal at `9088d2b726d08852c8128388627af2b393468338` (REVIEW/NO CHANGE); S13 is complete locally (REVIEW/NO CHANGE); assignment validation scope complete, awaiting Greg's authenticated non-forced push and Hal's final independent verification. Greg requested **one small stage/substep per session** because the external model connection may time out after retries. At every resume reconcile actual local/remote state and recover any partial checkpoint; do not restart completed work. Self-check the observed result, update the register and progress/validation notes, commit, push and verify the assignment branch, then stop and report the next step. A transport interruption or local-only commit is not proof of a completed remote checkpoint. Do not move the two preserved branches, change provider settings, or proceed into the broader recorder scope. No code/test/fixture changes or new test results are claimed at this coordination step. Greg authorises isolated provider access and initiates the next task.
 
 ## DeepSeek S00 checkpoint — 2026-12-31
 
@@ -453,11 +453,42 @@ limitation requirement is also unexecuted. The full matrix and acceptance gaps
 are in
 [validation/deepseek-s12-o01-o12-coverage-2027-01-01.md](validation/deepseek-s12-o01-o12-coverage-2027-01-01.md).
 No application code, test or fixture changed and no tests were executed in S12.
-S12 is done — REVIEW/NO CHANGE; next is S13 after Greg's authenticated
-non-forced push and Hal's independent verification.
+S12 is remote-verified by Hal at `9088d2b726d08852c8128388627af2b393468338`;
+S13 was subsequently executed and is complete locally.
+
+
+## DeepSeek S13 final handoff — 2027-01-01
+
+S13 froze 23 retained evidence files in
+[validation/deepseek-s13-evidence-manifest-2027-01-01.json](validation/deepseek-s13-evidence-manifest-2027-01-01.json)
+(manifest SHA-256
+`c8bf41362a2fca098a6a71bfedb2e242b00d63904fe6df74bbdeb9d415a1d55a`) and performed
+the final branch/preservation review against exact partial base
+`3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. The `sentinel` tree
+(`384ff4c88d95b587ae28f7eecd7b36071f468533`) and `fixtures` tree
+(`7697c419f45fd59ac9c55c7e71ee2fa6924a9e31`) are identical at base and final
+pre-S13 head; README/AGENTS/contract documents have no diff; only
+`tests/test_execution_observation_request.py` changed (160 insertions, 0
+deletions; 11 original methods preserved, 11 added); no sentinel/fixture/test
+changes exist since the S08-audited revision; existing validation records are
+unchanged additions. The final review is
+[validation/deepseek-s13-final-review-2027-01-01.txt](validation/deepseek-s13-final-review-2027-01-01.txt)
+and the independent-review handoff is
+[validation/deepseek-s13-final-handoff-2027-01-01.md](validation/deepseek-s13-final-handoff-2027-01-01.md).
+
+S11 remains FAIL RECORDED (714 tests executed, 713 passed, one known D01
+failure, zero unexpected failures). D01 is a Hal-owned integration blocker;
+D02 is deferred test maintenance; D04 requires no change. All O01-O12 and the
+monkey-patch limitation test remain unimplemented and unexecuted. The future
+explicit 27-file observation profile is separate from the unchanged 23/25-module
+provenance profiles. No application code, test or fixture changed in S13. The
+assignment is complete within its authorised validation scope, subject to Hal's
+final independent verification; no claim is made that the full regression suite
+passes or that version 0.0.11 is ready for integration. No further DeepSeek
+stage is authorised.
 
 ## Next Pro-mode prompt — current handoff
 
 Copy this exact prompt into the DeepSeek development session (repeat on reconnect):
 
-> DeepSeek, resume DS-SENT-001 only on branch deepseek/observation-validation of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md, docs/DEEPSEEK-CHECKPOINTS.md and docs/NEXT-STEPS.md at the latest Hal-verified authoritative remote head. S12 is complete locally (REVIEW/NO CHANGE) and awaits Greg's authenticated non-forced push and Hal's independent verification; do not proceed until that remote verification is recorded. Verify the checkout is clean and on the authoritative branch with local HEAD equal to the actual remote head before running anything; stop for Greg if stale, diverged or dirty. Execute ONLY S13: freeze evidence, perform the final branch review, update the next prompt and write the independent-review handoff; do not implement O01-O12 or modify application code/tests/fixtures. Update DEEPSEEK-CHECKPOINTS.md, PROGRESS.md, TEST-RESULTS.md, NEXT-STEPS.md and assignment status; commit only the intended S13 documentation/evidence locally. Report the exact local SHA and result, then stop for Greg's authenticated non-forced push and Hal's independent verification. No later stage, application/test/fixture edit, D01/D02 fix, merge, rebase, reset, force-push, change to preserved branches, recovery-branch edit, provider/production change or O01–O12 completion claim.
+> DeepSeek, DS-SENT-001 is complete within its authorised validation scope at the S13 checkpoint. Do not start another stage or modify application code/tests/fixtures. Greg must perform the authenticated non-forced push of `deepseek/observation-validation` and Hal must independently verify the S13 remote checkpoint. If resumed, read AGENTS.md, docs/DEEPSEEK-ASSIGNMENT.md, docs/DEEPSEEK-CHECKPOINTS.md and docs/NEXT-STEPS.md at the latest Hal-verified remote head; stop if the checkout is stale, diverged or dirty. Retain S11 as FAIL RECORDED (714 tests executed, 713 passed, one known D01 failure, zero unexpected failures); retain D01 as a Hal-owned integration blocker and D02 as deferred test maintenance; retain all O01-O12 cases and the monkey-patch limitation test as unimplemented and unexecuted; retain the future explicit 27-file observation profile as separate from the unchanged 23/25-module provenance profiles. No application/test/fixture edit, D01/D02 fix, merge, rebase, reset, force-push, preserved-branch or recovery-branch change, provider/production change, O01–O12 implementation/completion claim, or claim that the full regression suite passes or version 0.0.11 is ready for integration.
