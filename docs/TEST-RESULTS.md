@@ -410,3 +410,17 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   identity collision with the next-day spelling. No application code, test or
   fixture was modified and no fix was implemented; the proposed narrow
   correction and regression matrix are recorded for review.
+
+- [D01.1 core replay hour-24 correction](validation/hal-d01-1-fix-2027-01-01.md),
+  [test evidence](validation/hal-d01-1-test-evidence-2027-01-01.txt) and
+  [evidence manifest](validation/hal-d01-1-evidence-2027-01-01.json): starting at
+  Hal-verified `991f20c9d513e92eaeed16b9b921da413b6fc215` on Python 3.14.4, the
+  new additive standalone regression file ran 7 tests with 14 pre-fix failures
+  (exit 1); after the explicit hour-24 guard in
+  `sentinel/replay.py::parse_timestamp`, the same file passed 7 tests in 0.014s
+  (exit 0). The replay-security suite passed 29 tests in 0.033s and the
+  timestamp-compatibility suite passed 23 tests in 0.392s (both exit 0).
+  Valid midnight, hour 23, offsets, precision, canonical identities,
+  seventh-tick preservation and unsupported-event skip behavior were preserved.
+  No forbidden parser modules, fixtures, historical evidence, versions or
+  schemas were changed; the final full regression suite was not run in D01.1.

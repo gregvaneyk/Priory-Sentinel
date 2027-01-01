@@ -1027,3 +1027,41 @@ this environment (no Git credentials; push exit 128), so the remote Hal branch
 remained at `cbf7998...` pending Greg's authenticated non-forced push. Next:
 review/approve the proposed correction, then implement only that narrow
 correction and regression matrix with focused and full execution evidence.
+
+## 2027-01-01 — D01 reproduction verification and D01.1 core hour-24 correction
+
+Hal independently verified the D01 reproduction checkpoint at remote commit
+`991f20c9d513e92eaeed16b9b921da413b6fc215`, including its evidence hashes,
+branch ancestry and preservation findings; Greg's authenticated push moved the
+remote Hal branch to that commit. D01.1 started from a clean checkout at that
+exact revision and branch, with local and remote HEAD matching.
+
+D01.1 added the additive standalone regression file
+`tests/test_d01_hour24_compatibility.py` (7 methods) covering core replay
+hour-24 rejection with the existing calendar diagnostic, event identity
+preservation, legacy Wazuh seven-digit timestamps, collection eight/nine-digit
+padded timestamps and collection receipt timestamps. Pre-fix execution of that
+file produced **7 tests, 14 failures** (exit 1); the valid-control and
+unsupported-event tests passed. The only runtime change was the explicit
+pre-`fromisoformat` hour-24 guard in `sentinel/replay.py::parse_timestamp`,
+preserving the existing calendar-error diagnostic.
+
+Post-fix results on Python 3.14.4: the new standalone tests passed **7 tests in
+0.014s** (exit 0), the replay-security suite passed **29 tests in 0.033s**
+(exit 0), and the timestamp-compatibility suite passed **23 tests in 0.392s**
+(exit 0). Valid midnight, hour 23, supported offsets, fractional precision,
+epoch handling, canonical identities, seventh-tick preservation and
+unsupported-event skip behavior were confirmed unchanged. No changes were made
+to `sentinel/adapters.py`, `sentinel/collection.py`, `sentinel/librenms.py`,
+`sentinel/execution_provenance.py`, fixtures, historical evidence, version
+constants or schema/profile definitions.
+
+Evidence:
+[hal-d01-1-fix-2027-01-01.md](validation/hal-d01-1-fix-2027-01-01.md),
+[hal-d01-1-test-evidence-2027-01-01.txt](validation/hal-d01-1-test-evidence-2027-01-01.txt)
+and [hal-d01-1-evidence-2027-01-01.json](validation/hal-d01-1-evidence-2027-01-01.json).
+The final full regression suite was not run in D01.1; S11's historical FAIL
+RECORDED evidence remains unchanged. D01.2 remains for the separate hour
+restrictions in `sentinel/librenms.py` and `sentinel/execution_provenance.py`.
+The checkpoint is committed locally and awaits Greg's authenticated non-forced
+push and Hal's independent verification.

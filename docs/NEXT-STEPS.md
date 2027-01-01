@@ -535,8 +535,38 @@ Next: after remote verification, review/approve the proposed correction and
 implement only that narrow correction and regression matrix with focused/full
 execution evidence.
 
+
+## D01.1 core replay hour-24 correction — 2027-01-01
+
+Hal independently verified the D01 reproduction checkpoint at remote
+`991f20c9d513e92eaeed16b9b921da413b6fc215`. D01.1 started from that clean
+authoritative Hal head and added `tests/test_d01_hour24_compatibility.py` (7
+additive methods) plus the explicit pre-`fromisoformat` hour-24 guard in
+`sentinel/replay.py::parse_timestamp`, preserving the existing calendar-error
+diagnostic.
+
+Pre-fix the new standalone tests produced **7 tests, 14 failures** (exit 1).
+Post-fix on Python 3.14.4: new tests **7 tests in 0.014s** (exit 0),
+replay-security suite **29 tests in 0.033s** (exit 0), timestamp-compatibility
+suite **23 tests in 0.392s** (exit 0). Valid midnight, hour 23, supported
+offsets, fractional precision, canonical identities, seventh-tick preservation
+and unsupported-event skip behavior were confirmed unchanged. No
+`sentinel/adapters.py`, `sentinel/collection.py`, `sentinel/librenms.py`,
+`sentinel/execution_provenance.py`, fixture, historical evidence, version or
+schema/profile file was changed. The final full regression suite was not run in
+D01.1; S11's historical FAIL RECORDED evidence remains unchanged.
+
+Evidence:
+[hal-d01-1-fix-2027-01-01.md](validation/hal-d01-1-fix-2027-01-01.md),
+[hal-d01-1-test-evidence-2027-01-01.txt](validation/hal-d01-1-test-evidence-2027-01-01.txt)
+and [hal-d01-1-evidence-2027-01-01.json](validation/hal-d01-1-evidence-2027-01-01.json).
+The checkpoint is local-only pending Greg's authenticated non-forced push and
+Hal's verification. Next: D01.2 for the remaining `sentinel/librenms.py` and
+`sentinel/execution_provenance.py` hour restrictions and focused tests; D01.3
+is the later final full-regression stage.
+
 ## Next Pro-mode prompt — current handoff
 
 Copy into Hal's next development session, not the completed DeepSeek assignment:
 
-> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. The D01 reproduction checkpoint is complete locally and awaits Greg's authenticated non-forced push and independent verification; do not proceed until that remote verification is recorded. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, docs/validation/hal-s13-remote-verification-2027-01-01.md and docs/validation/hal-d01-reproduction-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only the next bounded D01 step: implement the narrow correction defined in the D01 reproduction report — an explicit hour-24 guard in `sentinel/replay.py::parse_timestamp` preserving the existing calendar diagnostic, hour restrictions in `sentinel/librenms.py` `ISO`/`NAIVE`, and a `UTC_TIME` hour restriction in `sentinel/execution_provenance.py` — and add the regression-matrix tests. Preserve the existing rejected timestamp spelling and all accepted offsets, precision, normalization, epoch/overflow rules, legacy/Wazuh timestamp behavior, evidence schemas and identifiers; do not change collection/adapters normalization regexes or any profile/version/schema. Run the focused timestamp/replay/LibreNMS/provenance suites and the full suite at exact revisions on Python 3.14.4 and on Python 3.12/3.13 where an actual interpreter is available; record actual interpreter versions, exact commands, exit codes and limitations. Do not broaden scope, fix D02, implement O01–O12, merge or force-push. Use synthetic offline data; if Python 3.14 is unavailable, request the specific isolated LenovoMint reproduction rather than claiming a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, verify the remote checkpoint and provide the next exact continuation prompt. No production changes, paid services, hosted CI or release.
+> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. D01.1 is complete locally and awaits Greg's authenticated non-forced push and independent verification; do not proceed until that remote verification is recorded. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, docs/validation/hal-s13-remote-verification-2027-01-01.md, docs/validation/hal-d01-reproduction-2027-01-01.md and docs/validation/hal-d01-1-fix-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only D01.2: implement the remaining narrow hour restrictions in `sentinel/librenms.py` `ISO`/`NAIVE` and `sentinel/execution_provenance.py` `UTC_TIME`, and add focused regression tests for LibreNMS device/fault and provenance UTC hour-24 rejection plus valid controls. Do not change collection/adapters normalization regexes or any profile/version/schema; preserve accepted offsets/precision/epoch rules, identities, legacy/Wazuh behavior and schemas. Run the focused LibreNMS/provenance suites and any added regression tests at exact revisions on Python 3.14.4 and on Python 3.12/3.13 where an actual interpreter is available; record actual interpreter versions, exact commands, exit codes and limitations. Do not run the final full regression stage (D01.3), fix D02, implement O01–O12, merge or force-push. Use synthetic offline data; if Python 3.14 is unavailable, request the specific isolated LenovoMint reproduction rather than claiming a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, verify the remote checkpoint and provide the next exact continuation prompt. No production changes, paid services, hosted CI or release.

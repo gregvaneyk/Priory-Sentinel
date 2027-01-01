@@ -70,6 +70,10 @@ def parse_timestamp(value: object) -> datetime:
     """
     if not isinstance(value, str) or _TIMESTAMP.fullmatch(value) is None or value.endswith("-00:00"):
         raise ValueError("invalid timestamp: expected supported RFC3339 with known offset")
+    # Python 3.14 accepts ISO-8601 hour 24 when lower fields are zero; the
+    # established replay profile rejects that spelling with the calendar error.
+    if value[11:13] == "24":
+        raise ValueError("invalid timestamp: invalid or out-of-range calendar value")
     try:
         result = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
     except (ValueError, OverflowError) as exc:

@@ -1,0 +1,86 @@
+{
+  "task": "Hal D01.1 core replay hour-24 correction",
+  "date": "2027-01-01",
+  "branch": "hal/d01-timestamp-compatibility-20270101",
+  "starting_revision": "991f20c9d513e92eaeed16b9b921da413b6fc215",
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s tests -p test_d01_hour24_compatibility.py -v",
+      "phase": "pre-fix",
+      "exit_code": 1,
+      "result": "7 tests, 14 failures; valid-control and unsupported-event tests passed"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_d01_hour24_compatibility.py -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "7 tests in 0.014s, OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_replay_security.py' -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "29 tests in 0.033s, OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_timestamp_compatibility.py' -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "23 tests in 0.392s, OK"
+    }
+  ],
+  "changed_files": [
+    "sentinel/replay.py",
+    "tests/test_d01_hour24_compatibility.py"
+  ],
+  "not_changed": [
+    "sentinel/adapters.py",
+    "sentinel/collection.py",
+    "sentinel/librenms.py",
+    "sentinel/execution_provenance.py",
+    "fixtures",
+    "historical evidence",
+    "version constants",
+    "schema/profile definitions"
+  ],
+  "preservation": {
+    "valid_midnight_hour23_offsets_precision_epoch": "preserved and tested",
+    "canonical_event_identity": "valid next-day identity preserved; midnight rejected",
+    "legacy_wazuh_seven_digit": "valid accepted; midnight rejected; precision reduction preserved",
+    "collection_eight_nine_digit": "valid accepted with seventh tick; midnight rejected",
+    "collection_receipt": "valid offsets preserved; midnight rejected",
+    "unsupported_event_skip": "preserved and tested"
+  },
+  "limitations": [
+    "Only Python 3.14.4 was available; no fresh Python 3.12/3.13 run.",
+    "Final full regression suite was not run in D01.1.",
+    "D01.2 remains for sentinel/librenms.py and sentinel/execution_provenance.py hour restrictions and tests."
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/validation/hal-d01-1-fix-2027-01-01.md",
+      "bytes": 5555,
+      "sha256": "58538049706439d3534d9fbab4de9d600801e7ac24cd1231c6559a07daa94a03"
+    },
+    {
+      "path": "docs/validation/hal-d01-1-test-evidence-2027-01-01.txt",
+      "bytes": 26594,
+      "sha256": "c419ae86f47652028b5ec0d311bf794d1b64ecf24cb9345078d68eb5c9d8af77"
+    },
+    {
+      "path": "sentinel/replay.py",
+      "bytes": 13395,
+      "sha256": "75eeeb7b8957b9c00ebff7cbcb33fb277e431d8e65998de1d17ae027a8167d63"
+    },
+    {
+      "path": "tests/test_d01_hour24_compatibility.py",
+      "bytes": 7096,
+      "sha256": "01aae4935ce6f51a977945ec8a6b4b7d4e65d9c8b59db73c69314e526b862868"
+    }
+  ]
+}
