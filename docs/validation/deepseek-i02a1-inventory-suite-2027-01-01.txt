@@ -1,0 +1,30 @@
+DS-SENT-002 I02.a.1 validation transcript
+Date: 2027-01-01 (Africa/Johannesburg)
+Tested parent commit: 2806da22ddf9069630dffc409e03a239d06f2471
+Branch: dev/execution-observation-implementation-20270101
+Runtime executable: /usr/bin/python3
+Python: 3.14.4
+SQLite: 3.46.1
+OS: Linux Mint 27
+Platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.43
+Changed source file SHA-256: 7591a60daa478e56ce6cf004df84cdb4bf159f96a77feb543d4d6755726e1f73
+Changed test file SHA-256: 2ae39621aac0a37f8c6b2961ed07ccb87a88aaca69590dfbab31c0106c85d658
+
+Command: python3 -m unittest discover -s tests -p test_source_observation_inventory.py -v
+Exit code: 0
+Elapsed wall seconds: 0.207261
+Unittest result: Ran 5 tests in 0.004s; OK
+Failures: 0; Errors: 0; Skips: 0
+ResourceWarning lines: 0; Unclosed database warnings: 0
+
+=== complete output ===
+test_actual_flat_shipped_python_inventory_matches_tuple (test_source_observation_inventory.SourceObservationInventoryTests.test_actual_flat_shipped_python_inventory_matches_tuple) ... ok
+test_declared_build_fixture_admitted_and_observation_profile_rejected (test_source_observation_inventory.SourceObservationInventoryTests.test_declared_build_fixture_admitted_and_observation_profile_rejected) ... ok
+test_exact_literal_sorted_27_path_tuple (test_source_observation_inventory.SourceObservationInventoryTests.test_exact_literal_sorted_27_path_tuple) ... ok
+test_fixed_numeric_bounds_and_types (test_source_observation_inventory.SourceObservationInventoryTests.test_fixed_numeric_bounds_and_types) ... ok
+test_source_profile_matches_request_and_is_independent_of_provenance_profiles (test_source_observation_inventory.SourceObservationInventoryTests.test_source_profile_matches_request_and_is_independent_of_provenance_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

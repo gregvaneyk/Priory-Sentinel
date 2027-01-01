@@ -1365,3 +1365,69 @@ Evidence:
 [manifest](validation/deepseek-i02a-evidence-2027-01-01.json).
 I02.a is complete locally and awaits Greg's authenticated non-forced push and
 Hal's independent review; I02.b and I02.c are not authorised.
+
+## 2027-01-01 — I02.a remote-verified with correction; I02.a.1 post-read metadata verification
+
+Hal independently verified remote I02.a commit
+`2806da22ddf9069630dffc409e03a239d06f2471`: all eight evidence/source hashes
+matched, all five protected branches were unchanged, and the 35 focused Python
+3.14.4 tests passed as recorded. Hal additionally ran the exact eight-method
+reader suite on Python 3.12.16 and 3.13.5; both passed, exit 0, in 0.012s and
+0.013s respectively. I02.a is recorded as **remote-verified with correction
+required**; its passing historical test evidence is retained unchanged.
+
+Hal's independent synthetic reproduction at `2806da2` created a 131,072-byte
+synthetic source file, allowed the first actual 65,536-byte read, then truncated
+it to 65,536 bytes; the next read returned EOF. The actual result was
+unavailable, `source_read_incomplete`, `filesystem_bytes=131072`,
+`bytes_read=65536`, `reference=null`; only one descriptor-relative `stat`
+occurred and the final metadata comparison was bypassed. The strict reproduction
+assertion exited 1 because `source_read_changed` was expected. Additional
+injected post-read probes found that `PermissionError` was classified as
+`source_read_changed` and `NotImplementedError` escaped the reader.
+
+Hal authorised I02.a.1 only — correct post-read metadata verification. It ran at
+parent `2806da22ddf9069630dffc409e03a239d06f2471` on `/usr/bin/python3` (Python
+3.14.4, SQLite 3.46.1, Linux Mint 27). Only `sentinel/source_observation.py` was
+modified and three regression methods were added to
+`tests/test_source_observation_read.py`; all eight existing methods, the frozen
+I01 inventory, constants, interfaces and fixed error codes were preserved.
+
+The new methods were first run against the I02.a code and retained as failing
+evidence: exit 1, 11 tests in 0.033s, 4 failures and 2 errors. The failures
+covered truncation followed by EOF, modification followed by an injected read
+error, ordinary final `fstat` I/O failure and empty-file final metadata
+inspection failure; the errors were unsupported final `fstat` and entry `stat`
+verification escaping as `NotImplementedError`. Unchanged-metadata controls and
+independently established change/disappearance cases passed.
+
+After correction, final descriptor and directory-entry metadata verification
+runs after every admitted read attempt, including early EOF, partial reads, I/O
+failure and empty files. Confirmed change/replacement/disappearance reports
+`source_read_changed`; unchanged incomplete reads retain
+`source_read_incomplete`; unchanged I/O failures retain `source_read_io_error`;
+unsupported final verification reports `source_read_unsupported`; ordinary final
+inspection I/O failure reports `source_read_io_error` unless a change was
+independently established. Measured byte counts, null references on every
+unsuccessful result and descriptor cleanup are preserved; no reread, retry,
+exception-message leak or over-bound read was added.
+
+Post-correction results: checker exit 0 (10 stdout lines, empty stderr; wall
+0.149883s); complete 11-method reader suite 11 tests in 0.026s, OK (exit 0; wall
+0.295613s); I01 inventory suite 5 tests in 0.004s, OK (exit 0; wall 0.207261s);
+existing request suite 22 tests in 0.025s, OK (exit 0; wall 0.236917s). All four
+commands had zero failures/errors/skips and no ResourceWarning lines. Full
+regression, installed-package checks, I02.b/I02.c, registry inspection,
+wrapper/result APIs, O01-O12 and the monkey-patch limitation test remain
+unexecuted in I02.a.1; only Python 3.14.4 was available. D02 remains deferred;
+no existing contract, other runtime module, fixture, legacy test, version
+metadata or protected branch was changed; no merge, force-push, hosted CI,
+release or production action was performed.
+
+Evidence:
+[deepseek-i02a1-validation-2027-01-01.md](validation/deepseek-i02a1-validation-2027-01-01.md),
+[pre-correction failing evidence](validation/deepseek-i02a1-pre-fix-read-suite-2027-01-01.txt),
+[transcripts](validation/deepseek-i02a1-checker-2027-01-01.txt) and
+[manifest](validation/deepseek-i02a1-evidence-2027-01-01.json).
+I02.a.1 is complete locally and awaits Greg's authenticated non-forced push and
+Hal's independent review; I02.b and I02.c are not authorised.

@@ -322,6 +322,228 @@ class SourceObservationReadTests(unittest.TestCase):
         self.assertIsNone(unsupported["reference"])
         os.fstat(self.package_fd)
 
+    def test_truncation_followed_by_eof_is_classified_as_changed(self):
+        self.write("adapters.py", b"A" * (2 * 65_536))
+        target = self.package_dir / "adapters.py"
+        real_read = os.read
+        calls = {"count": 0}
+
+        def read_and_truncate(fd, n):
+            data = real_read(fd, n)
+            if calls["count"] == 0:
+                calls["count"] += 1
+                os.truncate(target, 65_536)
+            return data
+
+        with patch.object(os, "read", side_effect=read_and_truncate), \
+             patch.object(os, "stat", wraps=os.stat) as stat_mock:
+            result = self.read(VALID_PATH)
+        self.assertEqual(result["status"], "unavailable")
+        self.assertEqual(result["code"], "source_read_changed")
+        self.assertEqual(result["filesystem_bytes"], 131_072)
+        self.assertEqual(result["bytes_read"], 65_536)
+        self.assertIsNone(result["reference"])
+        self.assertGreaterEqual(stat_mock.call_count, 2)
+
+    def test_modification_then_read_error_and_unchanged_metadata_controls(self):
+        content = b"abcdefghij"
+        self.write("adapters.py", content)
+        target = self.package_dir / "adapters.py"
+
+        with self.subTest("unchanged metadata with read error"):
+            with patch.object(
+                os, "read",
+                side_effect=[b"abc", OSError("secret-marker read failure")],
+            ):
+                result = self.read(VALID_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_io_error")
+            self.assertEqual(result["filesystem_bytes"], 10)
+            self.assertEqual(result["bytes_read"], 3)
+            self.assertIsNone(result["reference"])
+
+        with self.subTest("unchanged metadata with early EOF"):
+            with patch.object(os, "read", side_effect=[b"abc", b""]):
+                result = self.read(VALID_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_incomplete")
+            self.assertEqual(result["filesystem_bytes"], 10)
+            self.assertEqual(result["bytes_read"], 3)
+            self.assertIsNone(result["reference"])
+
+        with self.subTest("modification followed by read error"):
+            calls = {"count": 0}
+
+            def read_error_after_modification(fd, n):
+                if calls["count"] == 0:
+                    calls["count"] += 1
+                    return b"abc"
+                with open(target, "ab") as stream:
+                    stream.write(b"B")
+                raise OSError("secret-marker read failure after modification")
+
+            with patch.object(
+                os, "read", side_effect=read_error_after_modification
+            ):
+                result = self.read(VALID_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_changed")
+            self.assertEqual(result["filesystem_bytes"], 10)
+            self.assertEqual(result["bytes_read"], 3)
+            self.assertIsNone(result["reference"])
+            self.assertNotIn("secret-marker", repr(result))
+
+    def test_final_metadata_inspection_failure_unsupported_and_disappearance(self):
+        content = b"abcdefghij"
+        self.write("adapters.py", content)
+        target = self.package_dir / "adapters.py"
+        real_fstat = os.fstat
+        real_stat = os.stat
+        real_read = os.read
+
+        def final_fstat_raises(error):
+            calls = {"count": 0}
+
+            def side_effect(fd):
+                calls["count"] += 1
+                if calls["count"] < 3:
+                    return real_fstat(fd)
+                raise error
+
+            return side_effect
+
+        with self.subTest("ordinary final fstat I/O failure"):
+            self.write("adapters.py", content)
+            with patch.object(
+                os, "fstat",
+                side_effect=final_fstat_raises(
+                    PermissionError("secret-marker final fstat")
+                ),
+            ), patch.object(os, "close", wraps=os.close) as close_mock:
+                result = self.read(VALID_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_io_error")
+            self.assertEqual(result["filesystem_bytes"], 10)
+            self.assertEqual(result["bytes_read"], 10)
+            self.assertIsNone(result["reference"])
+            self.assertNotIn("secret-marker", repr(result))
+            self.assertNotIn(str(self.package_dir), repr(result))
+            closed = [call.args[0] for call in close_mock.call_args_list if call.args]
+            self.assertEqual(len(closed), 1)
+            self.assertNotIn(self.package_fd, closed)
+            os.fstat(self.package_fd)
+
+        with self.subTest("final fstat failure with entry change established"):
+            self.write("adapters.py", content)
+
+            def read_and_modify(fd, n):
+                data = real_read(fd, n)
+                if data:
+                    with open(target, "ab") as stream:
+                        stream.write(b"B")
+                return data
+
+            with patch.object(
+                os, "fstat",
+                side_effect=final_fstat_raises(
+                    PermissionError("secret-marker final fstat")
+                ),
+            ), patch.object(os, "read", side_effect=read_and_modify):
+                result = self.read(VALID_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_changed")
+            self.assertEqual(result["filesystem_bytes"], 10)
+            self.assertEqual(result["bytes_read"], 10)
+            self.assertIsNone(result["reference"])
+
+        with self.subTest("unsupported final fstat verification"):
+            self.write("adapters.py", content)
+            with patch.object(
+                os, "fstat",
+                side_effect=final_fstat_raises(
+                    NotImplementedError("secret-marker unsupported fstat")
+                ),
+            ), patch.object(os, "close", wraps=os.close) as close_mock:
+                result = self.read(VALID_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_unsupported")
+            self.assertEqual(result["filesystem_bytes"], 10)
+            self.assertEqual(result["bytes_read"], 10)
+            self.assertIsNone(result["reference"])
+            self.assertNotIn("secret-marker", repr(result))
+            closed = [call.args[0] for call in close_mock.call_args_list if call.args]
+            self.assertEqual(len(closed), 1)
+            self.assertNotIn(self.package_fd, closed)
+            os.fstat(self.package_fd)
+
+        with self.subTest("unsupported final entry stat verification"):
+            self.write("adapters.py", content)
+            stat_calls = {"count": 0}
+
+            def final_stat_unsupported(*args, **kwargs):
+                stat_calls["count"] += 1
+                if stat_calls["count"] == 1:
+                    return real_stat(*args, **kwargs)
+                raise NotImplementedError("secret-marker unsupported stat")
+
+            with patch.object(
+                os, "stat", side_effect=final_stat_unsupported
+            ), patch.object(os, "close", wraps=os.close) as close_mock:
+                result = self.read(VALID_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_unsupported")
+            self.assertEqual(result["filesystem_bytes"], 10)
+            self.assertEqual(result["bytes_read"], 10)
+            self.assertIsNone(result["reference"])
+            self.assertNotIn("secret-marker", repr(result))
+            closed = [call.args[0] for call in close_mock.call_args_list if call.args]
+            self.assertEqual(len(closed), 1)
+            self.assertNotIn(self.package_fd, closed)
+            os.fstat(self.package_fd)
+
+        with self.subTest("directory entry disappearance"):
+            self.write("adapters.py", content)
+
+            def read_then_unlink(fd, n):
+                data = real_read(fd, n)
+                if data:
+                    os.unlink(target)
+                return data
+
+            with patch.object(
+                os, "read", side_effect=read_then_unlink
+            ), patch.object(os, "close", wraps=os.close) as close_mock:
+                result = self.read(VALID_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_changed")
+            self.assertEqual(result["filesystem_bytes"], 10)
+            self.assertEqual(result["bytes_read"], 10)
+            self.assertIsNone(result["reference"])
+            closed = [call.args[0] for call in close_mock.call_args_list if call.args]
+            self.assertEqual(len(closed), 1)
+            self.assertNotIn(self.package_fd, closed)
+            os.fstat(self.package_fd)
+
+        with self.subTest("empty file final metadata inspection failure"):
+            self.write("__init__.py", b"")
+            with patch.object(
+                os, "fstat",
+                side_effect=final_fstat_raises(
+                    PermissionError("secret-marker empty final fstat")
+                ),
+            ), patch.object(os, "close", wraps=os.close) as close_mock:
+                result = self.read(EMPTY_PATH)
+            self.assertEqual(result["status"], "unavailable")
+            self.assertEqual(result["code"], "source_read_io_error")
+            self.assertEqual(result["filesystem_bytes"], 0)
+            self.assertEqual(result["bytes_read"], 0)
+            self.assertIsNone(result["reference"])
+            self.assertNotIn("secret-marker", repr(result))
+            closed = [call.args[0] for call in close_mock.call_args_list if call.args]
+            self.assertEqual(len(closed), 1)
+            self.assertNotIn(self.package_fd, closed)
+            os.fstat(self.package_fd)
+
 
 if __name__ == "__main__":
     unittest.main()

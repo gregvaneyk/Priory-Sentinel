@@ -1,0 +1,47 @@
+DS-SENT-002 I02.a.1 validation transcript
+Date: 2027-01-01 (Africa/Johannesburg)
+Tested parent commit: 2806da22ddf9069630dffc409e03a239d06f2471
+Branch: dev/execution-observation-implementation-20270101
+Runtime executable: /usr/bin/python3
+Python: 3.14.4
+SQLite: 3.46.1
+OS: Linux Mint 27
+Platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.43
+Changed source file SHA-256: 7591a60daa478e56ce6cf004df84cdb4bf159f96a77feb543d4d6755726e1f73
+Changed test file SHA-256: 2ae39621aac0a37f8c6b2961ed07ccb87a88aaca69590dfbab31c0106c85d658
+
+Command: python3 -m unittest discover -s tests -p test_execution_observation_request.py -v
+Exit code: 0
+Elapsed wall seconds: 0.236917
+Unittest result: Ran 22 tests in 0.025s; OK
+Failures: 0; Errors: 0; Skips: 0
+ResourceWarning lines: 0; Unclosed database warnings: 0
+
+=== complete output ===
+test_boolean_schema_version_refused (test_execution_observation_request.RequestAdmissionTests.test_boolean_schema_version_refused) ... ok
+test_build_boolean_and_float_aliases_refused (test_execution_observation_request.RequestAdmissionTests.test_build_boolean_and_float_aliases_refused) ... ok
+test_duplicate_json_keys_refused (test_execution_observation_request.RequestAdmissionTests.test_duplicate_json_keys_refused) ... ok
+test_duplicate_nested_keys_refused (test_execution_observation_request.RequestAdmissionTests.test_duplicate_nested_keys_refused) ... ok
+test_excessive_nesting_refused (test_execution_observation_request.RequestAdmissionTests.test_excessive_nesting_refused) ... ok
+test_execution_id_strict_token (test_execution_observation_request.RequestAdmissionTests.test_execution_id_strict_token) ... ok
+test_extra_and_missing_keys_refused (test_execution_observation_request.RequestAdmissionTests.test_extra_and_missing_keys_refused) ... ok
+test_fixture_and_no_inferred_build (test_execution_observation_request.RequestAdmissionTests.test_fixture_and_no_inferred_build) ... ok
+test_float_schema_version_refused (test_execution_observation_request.RequestAdmissionTests.test_float_schema_version_refused) ... ok
+test_invalid_build_structures_refused (test_execution_observation_request.RequestAdmissionTests.test_invalid_build_structures_refused) ... ok
+test_invalid_utf8_refused (test_execution_observation_request.RequestAdmissionTests.test_invalid_utf8_refused) ... ok
+test_leading_and_trailing_whitespace_accepted (test_execution_observation_request.RequestAdmissionTests.test_leading_and_trailing_whitespace_accepted) ... ok
+test_malformed_json_refused (test_execution_observation_request.RequestAdmissionTests.test_malformed_json_refused) ... ok
+test_no_caller_selected_module_or_callable (test_execution_observation_request.RequestAdmissionTests.test_no_caller_selected_module_or_callable) ... ok
+test_non_bytes_input_refused (test_execution_observation_request.RequestAdmissionTests.test_non_bytes_input_refused) ... ok
+test_non_finite_values_refused (test_execution_observation_request.RequestAdmissionTests.test_non_finite_values_refused) ... ok
+test_non_synthetic_and_real_data_refused (test_execution_observation_request.RequestAdmissionTests.test_non_synthetic_and_real_data_refused) ... ok
+test_parse_does_not_mutate_input (test_execution_observation_request.RequestAdmissionTests.test_parse_does_not_mutate_input) ... ok
+test_raw_and_canonical_limits (test_execution_observation_request.RequestAdmissionTests.test_raw_and_canonical_limits) ... ok
+test_unknown_build_only_exact_shape (test_execution_observation_request.RequestAdmissionTests.test_unknown_build_only_exact_shape) ... ok
+test_utf8_bom_refused (test_execution_observation_request.RequestAdmissionTests.test_utf8_bom_refused) ... ok
+test_valid_declared_producer_builds_accepted (test_execution_observation_request.RequestAdmissionTests.test_valid_declared_producer_builds_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.025s
+
+OK

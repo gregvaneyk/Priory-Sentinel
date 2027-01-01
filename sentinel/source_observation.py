@@ -91,7 +91,7 @@ def _descriptor_relative_reads_supported():
     )
 
 
-def _read_source_contents(fd, package_fd, leaf, before, path, filesystem_bytes):
+def _read_source_contents(fd, before):
     hasher = hashlib.sha256()
     bytes_read = 0
     size = before.st_size
@@ -100,47 +100,46 @@ def _read_source_contents(fd, package_fd, leaf, before, path, filesystem_bytes):
             request = min(_READ_CHUNK_BYTES, size - bytes_read)
             data = os.read(fd, request)
             if not data:
-                return _read_result(
-                    path, "unavailable", "source_read_incomplete",
-                    filesystem_bytes=filesystem_bytes,
-                    bytes_read=bytes_read,
-                )
+                return bytes_read, "source_read_incomplete", None
             if len(data) > request:
-                return _read_result(
-                    path, "unavailable", "source_read_io_error",
-                    filesystem_bytes=filesystem_bytes,
-                    bytes_read=bytes_read,
-                )
+                return bytes_read, "source_read_io_error", None
             hasher.update(data)
             bytes_read += len(data)
+    except NotImplementedError:
+        return bytes_read, "source_read_unsupported", None
     except OSError:
-        return _read_result(
-            path, "unavailable", "source_read_io_error",
-            filesystem_bytes=filesystem_bytes,
-            bytes_read=bytes_read,
-        )
+        return bytes_read, "source_read_io_error", None
+    return bytes_read, None, hasher.hexdigest()
+
+
+def _verify_post_read_metadata(fd, package_fd, leaf, before):
+    changed = False
+    unsupported = False
+    inspection_error = False
     try:
         opened_after = os.fstat(fd)
-        entry_after = os.stat(leaf, dir_fd=package_fd, follow_symlinks=False)
+    except NotImplementedError:
+        unsupported = True
     except OSError:
-        return _read_result(
-            path, "unavailable", "source_read_changed",
-            filesystem_bytes=filesystem_bytes,
-            bytes_read=bytes_read,
-        )
-    if (not _same_source_metadata(before, opened_after)
-            or not _same_source_metadata(before, entry_after)):
-        return _read_result(
-            path, "unavailable", "source_read_changed",
-            filesystem_bytes=filesystem_bytes,
-            bytes_read=bytes_read,
-        )
-    return _read_result(
-        path, "available", None,
-        filesystem_bytes=filesystem_bytes,
-        bytes_read=bytes_read,
-        reference={"bytes": bytes_read, "sha256": hasher.hexdigest()},
-    )
+        inspection_error = True
+    else:
+        if not _same_source_metadata(before, opened_after):
+            changed = True
+    try:
+        entry_after = os.stat(leaf, dir_fd=package_fd, follow_symlinks=False)
+    except NotImplementedError:
+        unsupported = True
+    except OSError as exc:
+        if exc.errno in (errno.ENOENT, errno.ENOTDIR):
+            changed = True
+        elif exc.errno in (errno.EOPNOTSUPP, getattr(errno, "ENOTSUP", errno.EOPNOTSUPP)):
+            unsupported = True
+        else:
+            inspection_error = True
+    else:
+        if not _same_source_metadata(before, entry_after):
+            changed = True
+    return changed, unsupported, inspection_error
 
 
 def _read_source_file(package_fd, path, remaining_bytes):
@@ -244,9 +243,41 @@ def _read_source_file(package_fd, path, remaining_bytes):
                     filesystem_bytes=filesystem_bytes,
                 )
             else:
-                result = _read_source_contents(
-                    fd, package_fd, leaf, before, path, filesystem_bytes
+                bytes_read, read_code, digest = _read_source_contents(fd, before)
+                changed, unsupported, inspection_error = (
+                    _verify_post_read_metadata(fd, package_fd, leaf, before)
                 )
+                if changed:
+                    result = _read_result(
+                        path, "unavailable", "source_read_changed",
+                        filesystem_bytes=filesystem_bytes,
+                        bytes_read=bytes_read,
+                    )
+                elif unsupported:
+                    result = _read_result(
+                        path, "unavailable", "source_read_unsupported",
+                        filesystem_bytes=filesystem_bytes,
+                        bytes_read=bytes_read,
+                    )
+                elif inspection_error:
+                    result = _read_result(
+                        path, "unavailable", "source_read_io_error",
+                        filesystem_bytes=filesystem_bytes,
+                        bytes_read=bytes_read,
+                    )
+                elif read_code is not None:
+                    result = _read_result(
+                        path, "unavailable", read_code,
+                        filesystem_bytes=filesystem_bytes,
+                        bytes_read=bytes_read,
+                    )
+                else:
+                    result = _read_result(
+                        path, "available", None,
+                        filesystem_bytes=filesystem_bytes,
+                        bytes_read=bytes_read,
+                        reference={"bytes": bytes_read, "sha256": digest},
+                    )
     finally:
         try:
             os.close(fd)

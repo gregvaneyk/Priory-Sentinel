@@ -869,11 +869,69 @@ available. Evidence:
 [inventory suite](validation/deepseek-i02a-inventory-suite-2027-01-01.txt),
 [request suite](validation/deepseek-i02a-request-suite-2027-01-01.txt) and
 [manifest](validation/deepseek-i02a-evidence-2027-01-01.json).
-I02.a is complete locally and awaits Greg's authenticated non-forced push and
+I02.a was subsequently independently verified by Hal at remote commit
+`2806da22ddf9069630dffc409e03a239d06f2471` with correction required; its
+passing historical test evidence is retained unchanged. I02.a.1 was then
+authorised and completed locally; I02.b and I02.c are not authorised.
+
+
+## DS-SENT-002 I02.a.1 post-read metadata verification — 2027-01-01
+
+Hal independently verified remote I02.a commit
+`2806da22ddf9069630dffc409e03a239d06f2471`: all eight evidence/source hashes
+matched, all five protected branches were unchanged, and the 35 focused Python
+3.14.4 tests passed as recorded. Hal additionally ran the exact eight-method
+reader suite on Python 3.12.16 and 3.13.5; both passed, exit 0, in 0.012s and
+0.013s respectively. I02.a is recorded as remote-verified with correction
+required; its passing historical evidence is unchanged.
+
+Hal's independent synthetic reproduction at `2806da2` created a 131,072-byte
+synthetic source file, allowed the first actual 65,536-byte read, then truncated
+it to 65,536 bytes; the next read returned EOF. The actual result was
+unavailable, `source_read_incomplete`, `filesystem_bytes=131072`,
+`bytes_read=65536`, `reference=null`; only one descriptor-relative `stat`
+occurred and the final metadata comparison was bypassed. The strict reproduction
+assertion exited 1 because `source_read_changed` was expected. Additional
+injected post-read probes found that `PermissionError` was classified as
+`source_read_changed` and `NotImplementedError` escaped the reader.
+
+Hal authorised I02.a.1 only — correct post-read metadata verification. It ran at
+parent `2806da22ddf9069630dffc409e03a239d06f2471` on `/usr/bin/python3` (Python
+3.14.4, SQLite 3.46.1, Linux Mint 27). Only `sentinel/source_observation.py` was
+modified and three regression methods were added to
+`tests/test_source_observation_read.py`; all eight existing methods, the frozen
+I01 inventory, constants, interfaces and fixed error codes were preserved.
+
+The new methods were first run against the I02.a code and retained as failing
+evidence: exit 1, 11 tests in 0.033s, 4 failures and 2 errors. After correction,
+final descriptor and directory-entry metadata verification runs after every
+admitted read attempt, including early EOF, partial reads, I/O failure and empty
+files. Confirmed change/replacement/disappearance reports `source_read_changed`;
+unchanged incomplete reads retain `source_read_incomplete`; unchanged I/O
+failures retain `source_read_io_error`; unsupported final verification reports
+`source_read_unsupported`; ordinary final inspection I/O failure reports
+`source_read_io_error` unless a change was independently established.
+
+Post-correction results: checker exit 0 (10 stdout lines, empty stderr; wall
+0.149883s); complete 11-method reader suite 11 tests in 0.026s, OK (exit 0; wall
+0.295613s); I01 inventory suite 5 tests in 0.004s, OK (exit 0; wall 0.207261s);
+request suite 22 tests in 0.025s, OK (exit 0; wall 0.236917s). All had zero
+failures/errors/skips and no ResourceWarning lines. Full regression,
+installed-package checks, I02.b/I02.c, registry inspection, wrapper/result APIs,
+O01-O12 and the monkey-patch limitation test remain unexecuted in I02.a.1; only
+Python 3.14.4 was available. Evidence:
+[I02.a.1 validation report](validation/deepseek-i02a1-validation-2027-01-01.md),
+[pre-correction failing evidence](validation/deepseek-i02a1-pre-fix-read-suite-2027-01-01.txt),
+[checker](validation/deepseek-i02a1-checker-2027-01-01.txt),
+[11-method reader suite](validation/deepseek-i02a1-read-suite-2027-01-01.txt),
+[inventory suite](validation/deepseek-i02a1-inventory-suite-2027-01-01.txt),
+[request suite](validation/deepseek-i02a1-request-suite-2027-01-01.txt) and
+[manifest](validation/deepseek-i02a1-evidence-2027-01-01.json).
+I02.a.1 is complete locally and awaits Greg's authenticated non-forced push and
 Hal's independent review; I02.b and I02.c are not authorised.
 
 ## Next Pro-mode prompt — current handoff
 
 Copy into DeepSeek in the correctly synchronised new branch only:
 
-> DeepSeek, DS-SENT-002 I02.a is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02.b, I02.c or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt, the I01 validation report and the I02.a validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the frozen I01 inventory, the I02.a reader and tests, and all existing contracts, tests and fixtures; no registry inspection, wrapper, public result API, O01–O12 or monkey-patch limitation implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.
+> DeepSeek, DS-SENT-002 I02.a.1 is complete locally and awaits Greg's authenticated non-forced push and Hal's independent review. Do not start I02.b, I02.c or any later stage until Hal's next prompt is recorded in docs/NEXT-STEPS.md. If resumed after that authorisation, verify the clean checkout, exact branch and local HEAD equal to actual remote HEAD; stop on any mismatch or unpushed work. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/OBSERVATION-IMPLEMENTATION.md, docs/EXECUTION-OBSERVATION.md, docs/research/SAME-PROCESS-BUILD-OBSERVATION-2026-12-13.md, the D01 closure receipt, the I01 validation report, the I02.a evidence and the I02.a.1 validation report. Execute only the next authorised I02 substep from Hal's prompt; preserve the frozen I01 inventory, the corrected reader and all reader tests, and all existing contracts, tests and fixtures; no registry inspection, wrapper, public result API, O01–O12 or monkey-patch limitation implementation beyond the explicitly authorised substep; commit locally and stop for Greg's authenticated non-forced push and Hal's independent review. No merge, force-push, hosted CI, release, D02 fix or production action.

@@ -1,0 +1,207 @@
+{
+  "task": "DS-SENT-002 I02.a.1 post-read metadata verification correction",
+  "date": "2027-01-01",
+  "branch": "dev/execution-observation-implementation-20270101",
+  "tested_parent_commit": "2806da22ddf9069630dffc409e03a239d06f2471",
+  "i02a_remote_verification": {
+    "remote_commit": "2806da22ddf9069630dffc409e03a239d06f2471",
+    "hal_verified": true,
+    "evidence_and_source_hashes_matched": 8,
+    "protected_branches_unchanged": 5,
+    "focused_python314_tests_passed": 35,
+    "hal_additional_python31216_eight_method_suite": "exit 0, 0.012s",
+    "hal_additional_python3135_eight_method_suite": "exit 0, 0.013s",
+    "status": "remote-verified with correction required; passing historical test evidence retained unchanged"
+  },
+  "hal_findings": {
+    "reproduction": {
+      "file_bytes": 131072,
+      "first_read_bytes": 65536,
+      "then_truncated_to_bytes": 65536,
+      "next_read": "EOF",
+      "actual_result": {
+        "status": "unavailable",
+        "code": "source_read_incomplete",
+        "filesystem_bytes": 131072,
+        "bytes_read": 65536,
+        "reference": null
+      },
+      "only_one_descriptor_relative_stat": true,
+      "final_metadata_comparison_bypassed": true,
+      "strict_assertion_expected": "source_read_changed",
+      "strict_assertion_exit": 1
+    },
+    "injected_post_read_probes": {
+      "PermissionError": "was classified as source_read_changed",
+      "NotImplementedError": "escaped the reader"
+    }
+  },
+  "correction": {
+    "post_read_verification_after_every_admitted_read_attempt": true,
+    "covers": [
+      "early EOF",
+      "partial reads",
+      "I/O failure",
+      "empty files"
+    ],
+    "classification": {
+      "confirmed_change_replacement_or_disappearance": "source_read_changed",
+      "incomplete_with_unchanged_metadata": "source_read_incomplete",
+      "io_failure_with_unchanged_metadata": "source_read_io_error",
+      "unsupported_final_verification": "source_read_unsupported",
+      "ordinary_final_metadata_inspection_io_failure": "source_read_io_error unless change independently established"
+    },
+    "preserves_bytes_read": true,
+    "null_reference_on_every_unsuccessful_result": true,
+    "descriptor_cleanup_preserved": true,
+    "no_reread_or_retry": true,
+    "no_exception_messages_exposed": true
+  },
+  "runtime": {
+    "executable": "/usr/bin/python3",
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27",
+    "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43"
+  },
+  "commands": [
+    {
+      "phase": "pre-correction",
+      "command": "python3 -m unittest discover -s tests -p test_source_observation_read.py -v",
+      "exit_code": 1,
+      "tests_run": 11,
+      "unittest_seconds": 0.033,
+      "failures": 4,
+      "errors": 2,
+      "skips": 0,
+      "result": "FAILED (failures=4, errors=2)",
+      "wall_seconds": "not separately measured"
+    },
+    {
+      "phase": "post-correction",
+      "command": "python3 scripts/check_project.py",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.149883,
+      "stdout_lines": 10,
+      "stderr_lines": 0,
+      "result": "Development checks passed."
+    },
+    {
+      "phase": "post-correction",
+      "command": "python3 -m unittest discover -s tests -p test_source_observation_read.py -v",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.295613,
+      "tests_run": 11,
+      "unittest_seconds": 0.026,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "result": "OK"
+    },
+    {
+      "phase": "post-correction",
+      "command": "python3 -m unittest discover -s tests -p test_source_observation_inventory.py -v",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.207261,
+      "tests_run": 5,
+      "unittest_seconds": 0.004,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "result": "OK"
+    },
+    {
+      "phase": "post-correction",
+      "command": "python3 -m unittest discover -s tests -p test_execution_observation_request.py -v",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.236917,
+      "tests_run": 22,
+      "unittest_seconds": 0.025,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "result": "OK"
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "sentinel/source_observation.py",
+      "bytes": 10866,
+      "sha256": "7591a60daa478e56ce6cf004df84cdb4bf159f96a77feb543d4d6755726e1f73",
+      "git_blob_sha1": "106b983d54c300593800766fa3dc4d73c5519d09"
+    },
+    {
+      "path": "tests/test_source_observation_read.py",
+      "bytes": 23817,
+      "sha256": "2ae39621aac0a37f8c6b2961ed07ccb87a88aaca69590dfbab31c0106c85d658",
+      "git_blob_sha1": "f0c9413ce588674cb0cea99647f6464badb8cb1e"
+    }
+  ],
+  "scope": {
+    "authorised_stage": "I02.a.1 only: correct post-read metadata verification",
+    "existing_eight_reader_methods_preserved": true,
+    "new_regression_methods": 3,
+    "reader_methods_total": 11,
+    "frozen_i01_inventory_constants_interfaces_and_error_codes_preserved": true,
+    "existing_contracts_runtime_fixtures_legacy_tests_unchanged": true,
+    "not_implemented": [
+      "I02.b",
+      "I02.c",
+      "registry inspection",
+      "wrapper",
+      "public result APIs",
+      "O01-O12",
+      "monkey-patch limitation case",
+      "D02 fix"
+    ]
+  },
+  "limitations": [
+    "Only Python 3.14.4 was available for this execution; no fresh 3.11/3.12/3.13 run is claimed here.",
+    "Full regression and installed-package checks were not run in I02.a.1.",
+    "The reader remains an internal structure, not the final public observation schema or an executed-code attestation."
+  ],
+  "status": {
+    "I02.a": "remote-verified with correction required; historical passing evidence retained unchanged",
+    "I02.a.1": "complete locally; awaiting Greg authenticated non-forced push and Hal independent review",
+    "I02.b": "not authorised/not started",
+    "I02.c": "not authorised/not started"
+  },
+  "evidence_files": [
+    {
+      "path": "docs/validation/deepseek-i02a1-validation-2027-01-01.md",
+      "bytes": 6783,
+      "sha256": "19dba4dd1e49bc1e381bd9b1d3c927d2132bdf6cad5320b28a94be82c2ca5b42"
+    },
+    {
+      "path": "docs/validation/deepseek-i02a1-pre-fix-read-suite-2027-01-01.txt",
+      "bytes": 10999,
+      "sha256": "cc146b7f53e4f62b4599f0112f604f3900d26ee6f56ef08e2fbe5305dcc3223b"
+    },
+    {
+      "path": "docs/validation/deepseek-i02a1-checker-2027-01-01.txt",
+      "bytes": 1441,
+      "sha256": "8f66248cfb82b8ea4546edaa23172f70cabf5e3daf43ffd06fcfb8513858a3ce"
+    },
+    {
+      "path": "docs/validation/deepseek-i02a1-read-suite-2027-01-01.txt",
+      "bytes": 2970,
+      "sha256": "4e09803b89756cd5c3dec4f6c49960059b10259b3098c5234742b07c42ada228"
+    },
+    {
+      "path": "docs/validation/deepseek-i02a1-inventory-suite-2027-01-01.txt",
+      "bytes": 1853,
+      "sha256": "23f13a9225e7047f17a74fe76579c3b1ac19b781b86e340f0218327d19a74c16"
+    },
+    {
+      "path": "docs/validation/deepseek-i02a1-request-suite-2027-01-01.txt",
+      "bytes": 3901,
+      "sha256": "639b731fe19c8b2640d968fd09cf061ee9070e3c3cee0412deb22d6af2ab6da6"
+    }
+  ]
+}

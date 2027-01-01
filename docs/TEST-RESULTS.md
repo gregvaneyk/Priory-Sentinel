@@ -553,3 +553,34 @@ New `dev/execution-observation-implementation-20270101` child branch starts from
   failures/errors/skips and no ResourceWarning lines. Full regression,
   installed-package, I02.b/I02.c, registry, wrapper/result and end-to-end
   O01-O12 tests were not executed in I02.a.
+
+## 2027-01-01 — DS-SENT-002 I02.a.1 post-read metadata verification
+
+- I02.a was independently verified by Hal at remote commit
+  `2806da22ddf9069630dffc409e03a239d06f2471`: eight evidence/source hashes
+  matched, all five protected branches were unchanged, and the 35 focused Python
+  3.14.4 tests passed as recorded. Hal additionally ran the eight-method reader
+  suite on Python 3.12.16 and 3.13.5; both passed, exit 0, in 0.012s and 0.013s
+  respectively. I02.a is recorded as remote-verified with correction required;
+  its passing historical test evidence is unchanged.
+- Hal's synthetic reproduction (131,072-byte file, first 65,536-byte read,
+  truncate to 65,536 bytes, next read EOF) returned `source_read_incomplete`
+  instead of `source_read_changed`, and only one descriptor-relative `stat`
+  occurred. Injected post-read probes also found `PermissionError` misclassified
+  as `source_read_changed` and `NotImplementedError` escaping the reader.
+- Pre-correction evidence for the three new regression methods:
+  [deepseek-i02a1-pre-fix-read-suite-2027-01-01.txt](validation/deepseek-i02a1-pre-fix-read-suite-2027-01-01.txt)
+  — exit 1, 11 tests in 0.033s, 4 failures and 2 errors; the eight existing
+  methods passed.
+- [I02.a.1 validation report](validation/deepseek-i02a1-validation-2027-01-01.md),
+  [checker](validation/deepseek-i02a1-checker-2027-01-01.txt),
+  [11-method reader suite](validation/deepseek-i02a1-read-suite-2027-01-01.txt),
+  [inventory suite](validation/deepseek-i02a1-inventory-suite-2027-01-01.txt) and
+  [request suite](validation/deepseek-i02a1-request-suite-2027-01-01.txt): at
+  parent `2806da22ddf9069630dffc409e03a239d06f2471` on Python 3.14.4, the
+  checker exited 0 (wall 0.149883s), the complete 11-method reader suite passed
+  11 tests in 0.026s, the I01 inventory suite passed 5 tests in 0.004s, and the
+  request suite passed 22 tests in 0.025s. All exited 0 with zero
+  failures/errors/skips and no ResourceWarning lines. Full regression,
+  installed-package, I02.b/I02.c, registry, wrapper/result and end-to-end
+  O01-O12 tests were not executed in I02.a.1.
