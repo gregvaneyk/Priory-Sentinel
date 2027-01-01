@@ -1,6 +1,10 @@
 # Test results — 0.0.10 optional execution provenance
 
-## Latest executed validation
+## Latest executed validation on the Hal D01 workstream — 1 January 2027
+
+D01.4b independently executed full suites on Python 3.12.16 and 3.13.5; D01.4a verified the 3.14.4 run. All 728 tests passed on each (zero failures/errors/skips). See the D01.4b report and exact transcripts below. Python 3.11 not freshly tested. D01.5 remains pending; no release or integration claim.
+
+## Historical 0.0.10 executed validation — 13 December 2026
 
 Session date: **13 December 2026**, Africa/Johannesburg. Runtime: **Python
 3.12.16, SQLite 3.53.1, Linux x86_64**. All runtime evidence was synthetic and
@@ -472,3 +476,21 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   historical FAIL RECORDED evidence is retained unchanged. D01.4b (actual
   Python 3.12/3.13 cross-version validation) and D01.5 (final preservation
   review) remain pending.
+
+## 2027-01-01 — D01.4a remote verification and D01.4b cross-version validation
+
+Hal independently verified D01.4a PASS at `9528ea325667b2eaf62d913c2b3b55d64f5094f8`, direct child of the tested revision `b829f79fe26e0ce6444556a6b7e3f84d892f8f16`. All ten recorded hashes matched, the exact transcript and warning counts matched, and only the three progress/test/continuation documents and four new evidence files changed. All protected refs remained unchanged.
+
+Hal then independently executed the checker and full regression suite on actual Python 3.12.16 (SQLite 3.55.0) and 3.13.5 (SQLite 3.46.1), with 199 source/test/fixture/configuration/design file bytes independently checked against the exact tested revision above. This was an isolated materialisation, not a Git checkout; the 151 historical validation archives were omitted, as the tests/checker do not reference them. All 199 input files remained identical after all four commands, with no additional files remaining.
+
+| Runtime | Checker (exit / wall s) | Full suite (exit / wall s) | Unittest summary | Unclosed DB warnings |
+| --- | --- | --- | --- | --- |
+| Python 3.12.16 | 0 / 0.083757 | 0 / 36.144447 | 728 in 35.864s, OK | 0 |
+| Python 3.13.5 | 0 / 0.098526 | 0 / 35.118756 | 728 in 34.834s, OK | 75 |
+| Python 3.14.4 (D01.4a) | 0 / 0.159873 | 0 / 85.281380 | 728 in 84.723s, OK | 82 |
+
+All three full suites: 728 tests, zero failures/errors/skips. Both new checkers exited 0. On 3.13, 150 ResourceWarning lines were recorded; on 3.12, zero. D02 remains deferred; this is not a connection-cleanup fix. Python 3.11 was unavailable here and is not freshly validated. D01.4a's 3.14 run is earlier independently audited LenovoMint evidence, not a new Hal execution. S11's historical FAIL RECORDED remains unchanged.
+
+Evidence: [D01.4b validation report](validation/hal-d01-4b-validation-2027-01-01.md), [3.12 checker](validation/hal-d01-4b-python312-checker-2027-01-01.txt), [3.12 full suite](validation/hal-d01-4b-python312-full-suite-2027-01-01.txt), [3.13 checker](validation/hal-d01-4b-python313-checker-2027-01-01.txt), [3.13 full suite](validation/hal-d01-4b-python313-full-suite-2027-01-01.txt), [verified inputs](validation/hal-d01-4b-verified-inputs-2027-01-01.json), [manifest](validation/hal-d01-4b-evidence-2027-01-01.json) (SHA-256 `1a1214eab531aa5ddea62931bbabb6cbb9bd0b8674dd4e3e59ccfdbbf8df314a`).
+
+D01.4b PASS. Greg confirmed the LenovoMint Hal agent stopped with no unpushed changes after `9528ea3` and authorised Hal to save this documentation/evidence checkpoint directly on the Hal-owned branch. No runtime/test/fixture/schema/version changes. Advancing the remote from `9528ea3` is a non-forced expected-head update; Greg must synchronise the separate `Priory-Sentinel-hal` checkout using a guarded fast-forward only. Next: D01.5 final preservation review. Do not start D01.5 on an unsynchronised checkout. D01 remains pending final review; D02 deferred; no O01–O12 or monkey-patch limitation execution, release or integration authorisation.

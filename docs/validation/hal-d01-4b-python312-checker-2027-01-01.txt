@@ -1,0 +1,35 @@
+D01.4b — actual CPython 3.12.16, checker
+Tested Git source revision: b829f79fe26e0ce6444556a6b7e3f84d892f8f16
+Remote evidence parent: 9528ea325667b2eaf62d913c2b3b55d64f5094f8
+Execution: isolated Hal development environment; exact Git blob readback of 199 test inputs.
+Started at: 2027-01-01T22:34:28.472072+02:00
+Executable: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12
+Python: 3.12.16
+SQLite: 3.55.0
+Platform: Linux-6.18.64-x86_64-with-glibc2.41
+Working directory: isolated materialisation of the Git source tree (no .git)
+Environment: PYTHONDONTWRITEBYTECODE=1; synthetic fixtures, standard library
+Command: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 scripts/check_project.py
+Exit code: 0
+Wall seconds: 0.083757
+Tests: not applicable
+Unittest seconds: not applicable
+Unittest summary: not applicable
+ResourceWarning lines: 0
+Unclosed database warnings: 0
+All 199 inputs verified unchanged afterward.
+Complete stdout/stderr; substitutions limited to materialised repository path and transient sqlite connection addresses; no test outcomes omitted.
+
+--- stdout (10 lines; original SHA-256 5a41e77d9cd4145eb84fcf4130df6ce08fe69030f9f031bdbc2d9504b071628e) ---
+Development metadata: version 0.0.10; no external runtime dependencies.
+Candidate manifest: 3 profiles; upstream deployments remain gated.
+Synthetic replay fixture: 5 events parsed.
+normalized-health.jsonl: 2 unique events, 0 duplicates, 0 explicit skips.
+wazuh-windows.jsonl: 4 unique events, 1 duplicates, 2 explicit skips.
+collection/wazuh.jsonl: 4 original observations, 5 parsed occurrences, 0 rejected.
+collection/forwarder.jsonl: 4 original observations, 4 parsed occurrences, 0 rejected.
+collection/health.jsonl: 2 original observations, 2 parsed occurrences, 0 rejected.
+collection/rejected.jsonl: 1 original observations, 1 parsed occurrences, 1 rejected.
+Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.
+
+--- stderr (0 lines; original SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855) ---

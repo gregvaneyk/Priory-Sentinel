@@ -1,0 +1,201 @@
+{
+  "schema": "hal-d01-4b-evidence-v1",
+  "source_revision": "b829f79fe26e0ce6444556a6b7e3f84d892f8f16",
+  "prior_verified_checkpoint": "9528ea325667b2eaf62d913c2b3b55d64f5094f8",
+  "commands": [
+    {
+      "interpreter": {
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "python": "3.12.16",
+        "sqlite": "3.55.0",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "scripts/check_project.py"
+      ],
+      "kind": "checker",
+      "started_at": "2027-01-01T22:34:28.472072+02:00",
+      "elapsed_wall_seconds": 0.083757,
+      "exit_code": 0,
+      "stdout_lines": 10,
+      "stderr_lines": 0,
+      "stdout_sha256": "5a41e77d9cd4145eb84fcf4130df6ce08fe69030f9f031bdbc2d9504b071628e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_count_reported": null,
+      "unittest_seconds": null,
+      "unittest_summary": null,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "inputs_verified_after": 199,
+      "stdout_file": "python312-checker.stdout",
+      "stderr_file": "python312-checker.stderr"
+    },
+    {
+      "interpreter": {
+        "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "python": "3.12.16",
+        "sqlite": "3.55.0",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "kind": "full-suite",
+      "started_at": "2027-01-01T22:34:28.561006+02:00",
+      "elapsed_wall_seconds": 36.144447,
+      "exit_code": 0,
+      "stdout_lines": 0,
+      "stderr_lines": 733,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "a72a759ba9166159923104b8e1bec9d32c655382bd784fbb43a4b0af42f1f069",
+      "test_count_reported": 728,
+      "unittest_seconds": 35.864,
+      "unittest_summary": "OK",
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "inputs_verified_after": 199,
+      "stdout_file": "python312-full-suite.stdout",
+      "stderr_file": "python312-full-suite.stderr"
+    },
+    {
+      "interpreter": {
+        "executable": "/usr/bin/python3.13",
+        "python": "3.13.5",
+        "sqlite": "3.46.1",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "command": [
+        "/usr/bin/python3.13",
+        "scripts/check_project.py"
+      ],
+      "kind": "checker",
+      "started_at": "2027-01-01T22:35:04.737403+02:00",
+      "elapsed_wall_seconds": 0.098526,
+      "exit_code": 0,
+      "stdout_lines": 10,
+      "stderr_lines": 0,
+      "stdout_sha256": "5a41e77d9cd4145eb84fcf4130df6ce08fe69030f9f031bdbc2d9504b071628e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "test_count_reported": null,
+      "unittest_seconds": null,
+      "unittest_summary": null,
+      "resource_warning_lines": 0,
+      "unclosed_database_warnings": 0,
+      "inputs_verified_after": 199,
+      "stdout_file": "python313-checker.stdout",
+      "stderr_file": "python313-checker.stderr"
+    },
+    {
+      "interpreter": {
+        "executable": "/usr/bin/python3.13",
+        "python": "3.13.5",
+        "sqlite": "3.46.1",
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41"
+      },
+      "command": [
+        "/usr/bin/python3.13",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "kind": "full-suite",
+      "started_at": "2027-01-01T22:35:04.840580+02:00",
+      "elapsed_wall_seconds": 35.118756,
+      "exit_code": 0,
+      "stdout_lines": 0,
+      "stderr_lines": 958,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5aab2cca980cb89b9dc99b3997fc3c36ae68c6239efdd1bf8a55d10acc81dc23",
+      "test_count_reported": 728,
+      "unittest_seconds": 34.834,
+      "unittest_summary": "OK",
+      "resource_warning_lines": 150,
+      "unclosed_database_warnings": 75,
+      "inputs_verified_after": 199,
+      "stdout_file": "python313-full-suite.stdout",
+      "stderr_file": "python313-full-suite.stderr"
+    }
+  ],
+  "sanitization": {
+    "python312-checker.stdout": {
+      "repository_path_replacements": 0,
+      "connection_address_replacements": 0
+    },
+    "python312-checker.stderr": {
+      "repository_path_replacements": 0,
+      "connection_address_replacements": 0
+    },
+    "python312-full-suite.stdout": {
+      "repository_path_replacements": 0,
+      "connection_address_replacements": 0
+    },
+    "python312-full-suite.stderr": {
+      "repository_path_replacements": 0,
+      "connection_address_replacements": 0
+    },
+    "python313-checker.stdout": {
+      "repository_path_replacements": 0,
+      "connection_address_replacements": 0
+    },
+    "python313-checker.stderr": {
+      "repository_path_replacements": 0,
+      "connection_address_replacements": 0
+    },
+    "python313-full-suite.stdout": {
+      "repository_path_replacements": 0,
+      "connection_address_replacements": 0
+    },
+    "python313-full-suite.stderr": {
+      "repository_path_replacements": 29,
+      "connection_address_replacements": 75
+    }
+  },
+  "entries": [
+    {
+      "path": "docs/validation/hal-d01-4b-python312-checker-2027-01-01.txt",
+      "size": 2098,
+      "sha256": "9b4b124b8a23581e132ea52ca5b73b178105364f98e4aa17fa836b2da22ab9f9",
+      "git_blob_sha1": "4f554034531013e3b6d119e7d96c52f0ddee2827"
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-python312-full-suite-2027-01-01.txt",
+      "size": 124554,
+      "sha256": "1a9dfe3e9e25badd86f21d6ee139c2d472c826f1b34ea2f8bbb55b396b52ea5f",
+      "git_blob_sha1": "fc2afbec716158b7162f07a3084c1bb2aa789f2e"
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-python313-checker-2027-01-01.txt",
+      "size": 1982,
+      "sha256": "52bac5c041871b18aef3dbb1aac5bb7ef6942ce52ca44b4d38094c07c95c102b",
+      "git_blob_sha1": "50d1e4ab7a7efbf967350ba8b83a3441281f9724"
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-python313-full-suite-2027-01-01.txt",
+      "size": 143601,
+      "sha256": "5a19efa6b0b188f10ca82d29061861295604016861cd467f81dac9b1bae4310b",
+      "git_blob_sha1": "4dbdf6ec0e45a5c8ff7d0bf6f62c61ec9cd01875"
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-validation-2027-01-01.md",
+      "size": 4628,
+      "sha256": "1f93b78474bcb58e23e36f32807502461b93636a8df893dd1756d67cf2225a30",
+      "git_blob_sha1": "5d9c7a9432c69e2aa2b69f1f3ac85584e89085ed"
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-verified-inputs-2027-01-01.json",
+      "size": 33033,
+      "sha256": "4cdb992c8a886c0f83e9a55ea3fcbb7d72aec39243ff64f1fb642202f2a4296a",
+      "git_blob_sha1": "333d3608bfbb6a15e1c654f88e5e5e10e3d0feff"
+    }
+  ]
+}
