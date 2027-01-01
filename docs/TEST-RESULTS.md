@@ -494,3 +494,20 @@ All three full suites: 728 tests, zero failures/errors/skips. Both new checkers 
 Evidence: [D01.4b validation report](validation/hal-d01-4b-validation-2027-01-01.md), [3.12 checker](validation/hal-d01-4b-python312-checker-2027-01-01.txt), [3.12 full suite](validation/hal-d01-4b-python312-full-suite-2027-01-01.txt), [3.13 checker](validation/hal-d01-4b-python313-checker-2027-01-01.txt), [3.13 full suite](validation/hal-d01-4b-python313-full-suite-2027-01-01.txt), [verified inputs](validation/hal-d01-4b-verified-inputs-2027-01-01.json), [manifest](validation/hal-d01-4b-evidence-2027-01-01.json) (SHA-256 `1a1214eab531aa5ddea62931bbabb6cbb9bd0b8674dd4e3e59ccfdbbf8df314a`).
 
 D01.4b PASS. Greg confirmed the LenovoMint Hal agent stopped with no unpushed changes after `9528ea3` and authorised Hal to save this documentation/evidence checkpoint directly on the Hal-owned branch. No runtime/test/fixture/schema/version changes. Advancing the remote from `9528ea3` is a non-forced expected-head update; Greg must synchronise the separate `Priory-Sentinel-hal` checkout using a guarded fast-forward only. Next: D01.5 final preservation review. Do not start D01.5 on an unsynchronised checkout. D01 remains pending final review; D02 deferred; no O01–O12 or monkey-patch limitation execution, release or integration authorisation.
+
+- [D01.5 final preservation review](validation/hal-d01-5-preservation-review-2027-01-01.md),
+  [review transcript](validation/hal-d01-5-preservation-review-2027-01-01.txt) and
+  [evidence manifest](validation/hal-d01-5-evidence-2027-01-01.json): reviewed
+  Hal head `0dfbcaeefb15a4f325e871ce3c1f08b020e91a1e` against S13
+  `1b5340983ada1bd202fe23056ed41bd5067bb23b` and partial base
+  `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. No mismatches were found: only the
+  three narrow runtime guards and three additive D01 test files (7+4+3 methods)
+  changed relative to S13; fixtures, contract documents, versions, schemas and
+  pre-existing tests are preserved. All six D01 manifests (33 entries) matched
+  their sizes/SHA-256 and recorded exit codes; the D01.4b 199-input snapshot
+  matched; S13 evidence manifest and all 23 evidence files matched; protected
+  refs are frozen. Runtime results confirmed 728/728 OK on Python 3.14.4,
+  3.12.16 and 3.13.5; Python 3.11 was not freshly tested. The shared UTC_TIME
+  structural-inspection limitation remains as recorded. D01 is not closed and
+  integration is not approved until independent verification of this D01.5
+  checkpoint; D02 remains deferred and O01-O12 remain unimplemented/unexecuted.

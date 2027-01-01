@@ -687,8 +687,53 @@ Evidence: [D01.4b validation report](validation/hal-d01-4b-validation-2027-01-01
 
 D01.4b PASS. Greg confirmed the LenovoMint Hal agent stopped with no unpushed changes after `9528ea3` and authorised Hal to save this documentation/evidence checkpoint directly on the Hal-owned branch. No runtime/test/fixture/schema/version changes. Advancing the remote from `9528ea3` is a non-forced expected-head update; Greg must synchronise the separate `Priory-Sentinel-hal` checkout using a guarded fast-forward only. Next: D01.5 final preservation review. Do not start D01.5 on an unsynchronised checkout. D01 remains pending final review; D02 deferred; no O01–O12 or monkey-patch limitation execution, release or integration authorisation.
 
+
+## D01.5 final preservation review — 2027-01-01
+
+D01.4b was independently verified at remote
+`0dfbcaeefb15a4f325e871ce3c1f08b020e91a1e`, and Greg's separate
+`Priory-Sentinel-hal` checkout was synchronised to that exact clean commit.
+D01.5 compared the complete Git trees against immutable S13
+`1b5340983ada1bd202fe23056ed41bd5067bb23b` and partial base
+`3f4b56c91df9f5ef674df0e4fb36382ecc584be0`.
+
+No mismatches were found. The only D01 runtime changes are the narrow guards in
+`sentinel/replay.py`, `sentinel/librenms.py` (`ISO`/`NAIVE`) and
+`sentinel/execution_provenance.py` (`recorded_at` descriptor guard). The only
+D01 test changes are the three additive files (7 + 4 + 3 methods). Fixtures,
+contract documents, `pyproject.toml`, module inventories and all pre-existing
+tests are preserved. Protected refs remain frozen: main `c57a875...`, original
+dev `3f4b56c...`, S08 recovery `0b7db80...`, DeepSeek S13 `1b53409...`, Hal head
+`0dfbcae...`.
+
+All six D01 manifests matched their known SHA-256 values; 33 listed entries
+matched sizes/SHA-256 (D01.4b also Git blob SHA-1) and recorded exit codes. The
+D01.4b 199-input snapshot matched `b829f79...` with zero mismatches. The S13
+evidence manifest and all 23 evidence files matched; no DeepSeek evidence
+changed from S13 to the Hal head. Actual runtime results: 728/728 OK on Python
+3.14.4, 3.12.16 and 3.13.5; Python 3.11 was unavailable and is explicitly not
+freshly tested. The shared `UTC_TIME` structural-inspection limitation was
+re-confirmed: descriptor hour 24 is rejected, structural `artifact_inspection`
+still accepts a synthetic hour-24 UTC capture string with
+`assessment_semantics=not_reassessed`, and reassessment rejects it with
+`reassessment_mismatch`.
+
+D01.5 preservation review PASS locally; **D01 is not closed and integration is
+not approved until Hal independently verifies this checkpoint**. DS-SENT-001
+remains closed. D02 remains deferred; O01-O12 and the monkey-patch limitation
+test remain unimplemented/unexecuted. No application code, test, fixture,
+historical evidence, schema/profile definition or version constant was changed
+in D01.5.
+
+Evidence:
+[hal-d01-5-preservation-review-2027-01-01.md](validation/hal-d01-5-preservation-review-2027-01-01.md),
+[hal-d01-5-preservation-review-2027-01-01.txt](validation/hal-d01-5-preservation-review-2027-01-01.txt)
+and [hal-d01-5-evidence-2027-01-01.json](validation/hal-d01-5-evidence-2027-01-01.json).
+The checkpoint is local-only pending Greg's authenticated non-forced push and
+Hal's independent verification.
+
 ## Next Pro-mode prompt — current handoff
 
 Copy into Hal's next development session after the guarded checkpoint synchronisation, not the completed DeepSeek assignment:
 
-> Hal, resume the separate D01 timestamp compatibility task in https://github.com/gregvaneyk/Priory-Sentinel. D01.4a is independently verified at `9528ea325667b2eaf62d913c2b3b55d64f5094f8`. D01.4b actually passed the checker and all 728 regression tests on Python 3.12.16 and 3.13.5 using the verified 199-file snapshot at `b829f79fe26e0ce6444556a6b7e3f84d892f8f16`; D01.4a recorded the same 728/728 PASS on Python 3.14.4. Greg confirmed the LenovoMint Hal agent stopped with no unpushed work and authorised Hal to save the D01.4b documentation/evidence checkpoint directly to `hal/d01-timestamp-compatibility-20270101`. Before D01.5, independently verify that latest saved remote checkpoint and that Greg's separate `Priory-Sentinel-hal` checkout has been fast-forwarded to its exact commit, clean, with local and actual remote HEAD equal. If the checkout or remote differs, stop and reconcile without editing. Then read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, all D01 reports, docs/validation/hal-d01-4b-validation-2027-01-01.md and its manifest, and the S13 frozen evidence at the verified Hal branch head. Execute only D01.5: final independent preservation review. Compare the complete Git trees against immutable DeepSeek S13 `1b5340983ada1bd202fe23056ed41bd5067bb23b` and original partial base `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`. Verify the only D01 runtime changes are the narrow replay, LibreNMS ISO/NAIVE and descriptor recorded_at guards, and the only D01 test changes are the three additive files (7+4+3 methods); preserve all pre-existing tests, fixtures, identities, schemas, version constants, module inventories, historical evidence and contract documents. Check the D01 manifests and raw evidence hashes/recorded exit codes, the three actual runtime results, the deliberate shared UTC_TIME structural-inspection limitation, and explicitly record Python 3.11 as not freshly tested. Verify main, original development, S08 recovery and DeepSeek S13 refs remain frozen. D02 remains deferred; O01–O12 and the monkey-patch limitation test remain unimplemented/unexecuted. No application code changes, new observer work, merges, force-pushes, version changes, hosted CI, production access, paid services or release. Record actual findings and any mismatch, update PROGRESS, TEST-RESULTS and NEXT-STEPS, commit locally in the synchronised Hal checkout, and stop for Greg's authenticated non-forced push and Hal's independent verification. Do not mark D01 closed or integration approved until the preservation review is independently verified. DS-SENT-001 remains closed.
+> Hal, resume the separate D01 timestamp compatibility task in https://github.com/gregvaneyk/Priory-Sentinel. D01.5 is complete locally and awaits Greg's authenticated non-forced push and independent verification; do not proceed until that remote verification is recorded. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, all D01 reports, docs/validation/hal-d01-5-preservation-review-2027-01-01.md and its manifest at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 remains closed. Execute only the final independent verification of the D01.5 preservation review: verify the remote D01.5 checkpoint and evidence manifest, the protected refs, the three narrow runtime guards, the three additive test files, the D01 manifest hashes and 199-input snapshot, the three runtime results, the shared UTC_TIME structural-inspection limitation, and that Python 3.11 remains not freshly tested. Do not modify application code, tests, fixtures, historical evidence, schema/profile definitions or version constants; do not implement O01–O12, fix D02, merge or force-push. Record the independent verification outcome and, if verified, the final D01 closure/integration recommendation without claiming 0.0.11 is ready for integration or release. Save evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS; commit locally; report the exact SHA; stop for Greg's authenticated non-forced push and final Hal verification. No production changes, paid services, hosted CI or release.

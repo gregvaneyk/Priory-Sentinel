@@ -1,0 +1,282 @@
+D01.5 final preservation review evidence
+Date: 2027-01-01 (Africa/Johannesburg)
+Reviewed Hal head: 0dfbcaeefb15a4f325e871ce3c1f08b020e91a1e
+Immutable DeepSeek S13: 1b5340983ada1bd202fe23056ed41bd5067bb23b
+Original partial base: 3f4b56c91df9f5ef674df0e4fb36382ecc584be0
+
+=== preservation review checks ===
+=== D01.5 final preservation review ===
+HEAD: 0dfbcaeefb15a4f325e871ce3c1f08b020e91a1e
+branch: hal/d01-timestamp-compatibility-20270101
+status: ''
+
+=== protected remote refs ===
+refs/heads/main: c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58 OK
+refs/heads/dev/execution-observation-request-20261213: 3f4b56c91df9f5ef674df0e4fb36382ecc584be0 OK
+refs/heads/deepseek/s08-preservation-recovery-20270101: 0b7db8093fecb2f96f6fb03306fb7ea3148343ab OK
+refs/heads/deepseek/observation-validation: 1b5340983ada1bd202fe23056ed41bd5067bb23b OK
+refs/heads/hal/d01-timestamp-compatibility-20270101: 0dfbcaeefb15a4f325e871ce3c1f08b020e91a1e OK
+
+=== tree hashes (partial base / S13 / D01.4b head) ===
+base sentinel 384ff4c88d95b587ae28f7eecd7b36071f468533
+base fixtures 7697c419f45fd59ac9c55c7e71ee2fa6924a9e31
+base tests 72887d998986fdb98bc6bd9cb84f24a6a362ad5f
+S13 sentinel 384ff4c88d95b587ae28f7eecd7b36071f468533
+S13 fixtures 7697c419f45fd59ac9c55c7e71ee2fa6924a9e31
+S13 tests 0a266c637aa3082fef2fddf1c8d0fdae1358ce0b
+D01.4b sentinel 60122ead948ea25fc08a4c2be2042e0823b51cfa
+D01.4b fixtures 7697c419f45fd59ac9c55c7e71ee2fa6924a9e31
+D01.4b tests 094526abb29807da6072fa8fa3c89c8221baa366
+
+=== changed paths ===
+sentinel base..HEAD:
+M	sentinel/execution_provenance.py
+M	sentinel/librenms.py
+M	sentinel/replay.py
+sentinel S13..HEAD:
+M	sentinel/execution_provenance.py
+M	sentinel/librenms.py
+M	sentinel/replay.py
+fixtures base..HEAD:
+''
+fixtures S13..HEAD:
+''
+tests S13..HEAD:
+A	tests/test_d01_execution_provenance_hour24.py
+A	tests/test_d01_hour24_compatibility.py
+A	tests/test_d01_librenms_hour24_compatibility.py
+tests base..HEAD:
+A	tests/test_d01_execution_provenance_hour24.py
+A	tests/test_d01_hour24_compatibility.py
+A	tests/test_d01_librenms_hour24_compatibility.py
+M	tests/test_execution_observation_request.py
+contract documents diff base..HEAD / S13..HEAD:
+base: ''
+S13: ''
+sentinel module list S13..HEAD:
+identical: True
+
+=== D01 runtime diff S13..HEAD ===
+diff --git a/sentinel/execution_provenance.py b/sentinel/execution_provenance.py
+index cf9a02f..b50eb26 100644
+--- a/sentinel/execution_provenance.py
++++ b/sentinel/execution_provenance.py
+@@ -256,6 +256,8 @@ def parse_descriptor(raw: bytes) -> dict:
+              observation["kind"] == "retrospective_assertion", "observation_kind_unsupported")
+     if observation["recorded_at"] is not None:
+         _text(observation["recorded_at"], UTC_TIME, "observation_time_invalid")
++        if observation["recorded_at"][11:13] == "24":
++            raise ProvenanceError("observation_time_invalid")
+         try:
+             date = datetime.fromisoformat(observation["recorded_at"].replace("Z", "+00:00"))
+             _require(date >= datetime(1970, 1, 1, tzinfo=timezone.utc), "observation_time_invalid")
+diff --git a/sentinel/librenms.py b/sentinel/librenms.py
+index a7b7fb8..697c025 100644
+--- a/sentinel/librenms.py
++++ b/sentinel/librenms.py
+@@ -37,8 +37,8 @@ TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
+ BODY_PATH = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\.json\Z")
+ SHA256 = re.compile(r"[0-9a-f]{64}\Z")
+ NATIVE_ID = re.compile(r"[1-9][0-9]{0,18}\Z")
+-ISO = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})\Z")
+-NAIVE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?\Z")
++ISO = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T(?:[01][0-9]|2[0-3]):[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-][0-9]{2}:[0-9]{2})\Z")
++NAIVE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} (?:[01][0-9]|2[0-3]):[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?\Z")
+ EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
+ SECRET_KEYS = frozenset({"community", "authpass", "cryptopass", "password", "passwd", "token", "accesstoken", "authorization", "xauthtoken", "cookie", "setcookie", "apikey", "secret", "privatekey", "clientsecret"})
+ ROOT_KEYS = {"schema", "schema_version", "execution", "provenance", "upstream", "scope", "source_instance", "configurations", "lifecycle", "attempts"}
+diff --git a/sentinel/replay.py b/sentinel/replay.py
+index 7ce5099..c88ccb7 100644
+--- a/sentinel/replay.py
++++ b/sentinel/replay.py
+@@ -70,6 +70,10 @@ def parse_timestamp(value: object) -> datetime:
+     """
+     if not isinstance(value, str) or _TIMESTAMP.fullmatch(value) is None or value.endswith("-00:00"):
+         raise ValueError("invalid timestamp: expected supported RFC3339 with known offset")
++    # Python 3.14 accepts ISO-8601 hour 24 when lower fields are zero; the
++    # established replay profile rejects that spelling with the calendar error.
++    if value[11:13] == "24":
++        raise ValueError("invalid timestamp: invalid or out-of-range calendar value")
+     try:
+         result = datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(timezone.utc)
+     except (ValueError, OverflowError) as exc:
+
+=== additive D01 test method counts ===
+tests/test_d01_hour24_compatibility.py: 7 methods OK
+tests/test_d01_librenms_hour24_compatibility.py: 4 methods OK
+tests/test_d01_execution_provenance_hour24.py: 3 methods OK
+
+=== D01 manifests and listed evidence hashes ===
+docs/validation/hal-d01-evidence-2027-01-01.json: sha256 c8e53a63d062db6e141805227b1f1d26682e1d5a0d6ad501580dea9b2dcb9e95 OK
+  listed files: 3; mismatches: 0
+  recorded exit codes: [1, 1, 0, 0, 0] OK
+docs/validation/hal-d01-1-evidence-2027-01-01.json: sha256 a0466dbf94157e1b1c2fbc391ffe369b10fc761ddf28d4246ba64b113eb9110e OK
+  listed files: 4; mismatches: 0
+  recorded exit codes: [1, 0, 0, 0] OK
+docs/validation/hal-d01-2-evidence-2027-01-01.json: sha256 be39f83cd7202a3f8ac874d32297a7a28b27299398bd876dd1476c36911685a8 OK
+  listed files: 5; mismatches: 0
+  recorded exit codes: [1, 0, 0, 0] OK
+docs/validation/hal-d01-3-evidence-2027-01-01.json: sha256 453a6b12fa60bece6899f9948c4c157e616841fcd33c5c21bb4e7296642e7ae2 OK
+  listed files: 6; mismatches: 0
+  recorded exit codes: [1, 0, 0, 0, 0] OK
+docs/validation/hal-d01-4a-evidence-2027-01-01.json: sha256 5675e281cbe1929ddfc4e7cd4af7f8b8f255185953a0bdc81395b79b864acc4f OK
+  listed files: 9; mismatches: 0
+  recorded exit codes: [0, 0] OK
+docs/validation/hal-d01-4b-evidence-2027-01-01.json: sha256 1a1214eab531aa5ddea62931bbabb6cbb9bd0b8674dd4e3e59ccfdbbf8df314a OK
+  listed files: 6; mismatches: 0
+  recorded exit codes: [0, 0, 0, 0] OK
+
+=== D01.4b verified 199 inputs against exact source revision ===
+source_revision: b829f79fe26e0ce6444556a6b7e3f84d892f8f16 count: 199
+verified input mismatches: 0
+
+=== S13 frozen evidence manifest and hashes ===
+S13 manifest sha256: c8bf41362a2fca098a6a71bfedb2e242b00d63904fe6df74bbdeb9d415a1d55a OK
+S13 evidence files checked: 23 mismatches: 0
+DeepSeek evidence changed S13..HEAD: ''
+
+=== actual runtime evidence summaries ===
+docs/validation/hal-d01-4a-full-suite-2027-01-01.txt Ran 728 tests: True OK: True
+docs/validation/hal-d01-4b-python312-full-suite-2027-01-01.txt Ran 728 tests: True OK: True
+docs/validation/hal-d01-4b-python313-full-suite-2027-01-01.txt Ran 728 tests: True OK: True
+docs/validation/hal-d01-4a-check-project-2027-01-01.txt Development checks passed: True
+docs/validation/hal-d01-4b-python312-checker-2027-01-01.txt Development checks passed: True
+docs/validation/hal-d01-4b-python313-checker-2027-01-01.txt Development checks passed: True
+
+=== interpreter availability ===
+python3.11 not found
+python3.12 not found
+python3.13 not found
+python3.14 /usr/bin/python3.14
+Python 3.11 freshly tested: NO (not available; D01.4b did not test it)
+
+=== complete tree hashes and changed paths ===
+=== full tree hashes ===
+partial base:
+912d99eb72893030b7d9334d21e357042ea9eb6a
+S13:
+2904cfb040a2509160ef3a8f19406db185d88f77
+D01.4b head:
+ab9b7058cde2c8a0300403bab56e0476384eaeca
+
+=== complete changed-path list S13..HEAD ===
+M	docs/DEEPSEEK-ASSIGNMENT.md
+M	docs/DEEPSEEK-CHECKPOINTS.md
+M	docs/NEXT-STEPS.md
+M	docs/PROGRESS.md
+M	docs/TEST-RESULTS.md
+A	docs/validation/hal-d01-1-evidence-2027-01-01.json
+A	docs/validation/hal-d01-1-fix-2027-01-01.md
+A	docs/validation/hal-d01-1-test-evidence-2027-01-01.txt
+A	docs/validation/hal-d01-2-evidence-2027-01-01.json
+A	docs/validation/hal-d01-2-fix-2027-01-01.md
+A	docs/validation/hal-d01-2-pre-fix-new-tests-2027-01-01.txt
+A	docs/validation/hal-d01-2-test-evidence-2027-01-01.txt
+A	docs/validation/hal-d01-3-evidence-2027-01-01.json
+A	docs/validation/hal-d01-3-fix-2027-01-01.md
+A	docs/validation/hal-d01-3-pre-fix-new-tests-2027-01-01.txt
+A	docs/validation/hal-d01-3-shared-utc-probe-2027-01-01.txt
+A	docs/validation/hal-d01-3-test-evidence-2027-01-01.txt
+A	docs/validation/hal-d01-4a-check-project-2027-01-01.txt
+A	docs/validation/hal-d01-4a-evidence-2027-01-01.json
+A	docs/validation/hal-d01-4a-full-suite-2027-01-01.txt
+A	docs/validation/hal-d01-4a-validation-2027-01-01.md
+A	docs/validation/hal-d01-4b-evidence-2027-01-01.json
+A	docs/validation/hal-d01-4b-python312-checker-2027-01-01.txt
+A	docs/validation/hal-d01-4b-python312-full-suite-2027-01-01.txt
+A	docs/validation/hal-d01-4b-python313-checker-2027-01-01.txt
+A	docs/validation/hal-d01-4b-python313-full-suite-2027-01-01.txt
+A	docs/validation/hal-d01-4b-validation-2027-01-01.md
+A	docs/validation/hal-d01-4b-verified-inputs-2027-01-01.json
+A	docs/validation/hal-d01-evidence-2027-01-01.json
+A	docs/validation/hal-d01-parser-probes-2027-01-01.txt
+A	docs/validation/hal-d01-reproduction-2027-01-01.md
+A	docs/validation/hal-d01-test-commands-2027-01-01.txt
+A	docs/validation/hal-s13-remote-verification-2027-01-01.md
+M	sentinel/execution_provenance.py
+M	sentinel/librenms.py
+M	sentinel/replay.py
+A	tests/test_d01_execution_provenance_hour24.py
+A	tests/test_d01_hour24_compatibility.py
+A	tests/test_d01_librenms_hour24_compatibility.py
+
+=== complete changed-path list partial base..HEAD ===
+A	docs/DEEPSEEK-ASSIGNMENT.md
+A	docs/DEEPSEEK-CHECKPOINTS.md
+M	docs/NEXT-STEPS.md
+M	docs/PROGRESS.md
+M	docs/TEST-RESULTS.md
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.json
+A	docs/validation/deepseek-s05-full-suite-2026-12-31.txt
+A	docs/validation/deepseek-s06-focused-resourcewarning-as-error-2026-12-31.txt
+A	docs/validation/deepseek-s06-inheritance-2026-12-31.txt
+A	docs/validation/deepseek-s06-request-probes-2026-12-31.txt
+A	docs/validation/deepseek-s06-resourcewarning-repro-2026-12-31.txt
+A	docs/validation/deepseek-s06-review-2026-12-31.md
+A	docs/validation/deepseek-s06-timestamp-failure-2026-12-31.txt
+A	docs/validation/deepseek-s06-timestamp-probe-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03a-focused-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03b-focused-2026-12-31.txt
+A	docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.json
+A	docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.txt
+A	docs/validation/deepseek-s08-preservation-audit-2027-01-01.md
+A	docs/validation/deepseek-s08-preservation-audit-2027-01-01.txt
+A	docs/validation/deepseek-s09-check-project-2027-01-01.json
+A	docs/validation/deepseek-s09-check-project-2027-01-01.txt
+A	docs/validation/deepseek-s10-final-focused-2027-01-01.json
+A	docs/validation/deepseek-s10-final-focused-2027-01-01.txt
+A	docs/validation/deepseek-s11-final-full-suite-2027-01-01.json
+A	docs/validation/deepseek-s11-final-full-suite-2027-01-01.txt
+A	docs/validation/deepseek-s12-o01-o12-coverage-2027-01-01.md
+A	docs/validation/deepseek-s13-evidence-manifest-2027-01-01.json
+A	docs/validation/deepseek-s13-final-handoff-2027-01-01.md
+A	docs/validation/deepseek-s13-final-review-2027-01-01.txt
+A	docs/validation/hal-d01-1-evidence-2027-01-01.json
+A	docs/validation/hal-d01-1-fix-2027-01-01.md
+A	docs/validation/hal-d01-1-test-evidence-2027-01-01.txt
+A	docs/validation/hal-d01-2-evidence-2027-01-01.json
+A	docs/validation/hal-d01-2-fix-2027-01-01.md
+A	docs/validation/hal-d01-2-pre-fix-new-tests-2027-01-01.txt
+A	docs/validation/hal-d01-2-test-evidence-2027-01-01.txt
+A	docs/validation/hal-d01-3-evidence-2027-01-01.json
+A	docs/validation/hal-d01-3-fix-2027-01-01.md
+A	docs/validation/hal-d01-3-pre-fix-new-tests-2027-01-01.txt
+A	docs/validation/hal-d01-3-shared-utc-probe-2027-01-01.txt
+A	docs/validation/hal-d01-3-test-evidence-2027-01-01.txt
+A	docs/validation/hal-d01-4a-check-project-2027-01-01.txt
+A	docs/validation/hal-d01-4a-evidence-2027-01-01.json
+A	docs/validation/hal-d01-4a-full-suite-2027-01-01.txt
+A	docs/validation/hal-d01-4a-validation-2027-01-01.md
+A	docs/validation/hal-d01-4b-evidence-2027-01-01.json
+A	docs/validation/hal-d01-4b-python312-checker-2027-01-01.txt
+A	docs/validation/hal-d01-4b-python312-full-suite-2027-01-01.txt
+A	docs/validation/hal-d01-4b-python313-checker-2027-01-01.txt
+A	docs/validation/hal-d01-4b-python313-full-suite-2027-01-01.txt
+A	docs/validation/hal-d01-4b-validation-2027-01-01.md
+A	docs/validation/hal-d01-4b-verified-inputs-2027-01-01.json
+A	docs/validation/hal-d01-evidence-2027-01-01.json
+A	docs/validation/hal-d01-parser-probes-2027-01-01.txt
+A	docs/validation/hal-d01-reproduction-2027-01-01.md
+A	docs/validation/hal-d01-test-commands-2027-01-01.txt
+A	docs/validation/hal-s13-remote-verification-2027-01-01.md
+M	sentinel/execution_provenance.py
+M	sentinel/librenms.py
+M	sentinel/replay.py
+A	tests/test_d01_execution_provenance_hour24.py
+A	tests/test_d01_hour24_compatibility.py
+A	tests/test_d01_librenms_hour24_compatibility.py
+M	tests/test_execution_observation_request.py
+
+=== shared UTC_TIME structural limitation probe at reviewed head ===
+Command: PYTHONPATH=. python3 local-data/hal-d01-3-shared-utc-probe-2027-01-01.py
+Exit code: 0
+=== descriptor recorded_at ===
+'2026-01-01T24:00:00.000000Z' -> REJECT observation_time_invalid
+'2026-01-01T23:59:59.999999Z' -> ACCEPT
+'2026-01-01T00:00:00.000000Z' -> ACCEPT
+'1970-01-01T00:00:00.000000Z' -> ACCEPT
+None -> ACCEPT
+
+=== shared UTC_TIME structural assessment inspection ===
+artifact_inspection -> ACCEPT assessment_semantics=not_reassessed
+reassess -> REJECT reassessment_mismatch

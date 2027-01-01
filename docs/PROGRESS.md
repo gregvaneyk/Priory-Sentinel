@@ -1209,3 +1209,62 @@ All three full suites: 728 tests, zero failures/errors/skips. Both new checkers 
 Evidence: [D01.4b validation report](validation/hal-d01-4b-validation-2027-01-01.md), [3.12 checker](validation/hal-d01-4b-python312-checker-2027-01-01.txt), [3.12 full suite](validation/hal-d01-4b-python312-full-suite-2027-01-01.txt), [3.13 checker](validation/hal-d01-4b-python313-checker-2027-01-01.txt), [3.13 full suite](validation/hal-d01-4b-python313-full-suite-2027-01-01.txt), [verified inputs](validation/hal-d01-4b-verified-inputs-2027-01-01.json), [manifest](validation/hal-d01-4b-evidence-2027-01-01.json) (SHA-256 `1a1214eab531aa5ddea62931bbabb6cbb9bd0b8674dd4e3e59ccfdbbf8df314a`).
 
 D01.4b PASS. Greg confirmed the LenovoMint Hal agent stopped with no unpushed changes after `9528ea3` and authorised Hal to save this documentation/evidence checkpoint directly on the Hal-owned branch. No runtime/test/fixture/schema/version changes. Advancing the remote from `9528ea3` is a non-forced expected-head update; Greg must synchronise the separate `Priory-Sentinel-hal` checkout using a guarded fast-forward only. Next: D01.5 final preservation review. Do not start D01.5 on an unsynchronised checkout. D01 remains pending final review; D02 deferred; no O01–O12 or monkey-patch limitation execution, release or integration authorisation.
+
+## 2027-01-01 — D01.4b verification and D01.5 final preservation review
+
+The D01.4b documentation/evidence checkpoint was independently verified at remote
+`0dfbcaeefb15a4f325e871ce3c1f08b020e91a1e` (D01.4b passed the checker and all
+728 regression tests on actual Python 3.12.16 and 3.13.5 using the verified
+199-file snapshot at `b829f79...`; D01.4a recorded 728/728 PASS on Python
+3.14.4). Greg's separate `Priory-Sentinel-hal` checkout was fast-forwarded to
+that exact commit, clean, with local and actual remote HEAD equal.
+
+D01.5 performed the final independent preservation review against immutable
+DeepSeek S13 `1b5340983ada1bd202fe23056ed41bd5067bb23b` and original partial
+base `3f4b56c91df9f5ef674df0e4fb36382ecc584be0`:
+
+- Protected refs verified: main `c57a875...`, original development `3f4b56c...`,
+  S08 recovery `0b7db80...`, DeepSeek S13 `1b53409...`, Hal head `0dfbcae...`.
+- Complete tree comparison showed the only D01 runtime changes are the narrow
+  guards in `sentinel/replay.py`, `sentinel/librenms.py` (`ISO`/`NAIVE`) and
+  `sentinel/execution_provenance.py` (`recorded_at` descriptor guard). The only
+  D01 test changes are the three additive files (7 + 4 + 3 methods). Fixtures,
+  contract documents, `pyproject.toml`, module inventories and all pre-existing
+  tests are preserved; the sentinel module list is identical to S13.
+- All six D01 evidence manifests matched their known SHA-256 values; 33 listed
+  entries matched byte sizes and SHA-256 (D01.4b entries also matched Git blob
+  SHA-1), and recorded command exit codes matched the expected pre-fix/post-fix
+  patterns. The D01.4b 199-input snapshot matched the exact source revision
+  `b829f79...` with zero mismatches.
+- S13 frozen evidence manifest SHA-256 matched
+  `c8bf41362a2fca098a6a71bfedb2e242b00d63904fe6df74bbdeb9d415a1d55a`; all 23
+  evidence files matched and no DeepSeek evidence changed from S13 to the Hal
+  head. S11's historical FAIL RECORDED evidence remains unchanged.
+- Actual runtime results confirmed: Python 3.14.4 (D01.4a) checker exit 0 and
+  728 tests in 84.723s, OK; Python 3.12.16 checker exit 0 and 728 tests in
+  35.864s, OK; Python 3.13.5 checker exit 0 and 728 tests in 34.834s, OK. All
+  three full suites had zero failures, errors and skips. Python 3.11 was
+  unavailable and is explicitly **not freshly tested**.
+- The shared `UTC_TIME` structural-inspection limitation was re-confirmed at the
+  reviewed head: descriptor `recorded_at='2026-01-01T24:00:00.000000Z'` is
+  rejected with `observation_time_invalid`, while structural
+  `validate_provenance(..., reassess=False)` still accepts a synthetic hour-24
+  UTC capture string with `assessment_semantics=not_reassessed`; reassessment
+  rejects it with `reassessment_mismatch`. The shared expression was not
+  changed; this records an existing structural limitation, not semantic
+  validity.
+
+No mismatches were found. D01.5 preservation review PASS locally; D01 is not
+closed and integration is not approved until Hal independently verifies this
+D01.5 checkpoint. DS-SENT-001 remains closed. D02 remains deferred; O01-O12 and
+the monkey-patch limitation test remain unimplemented/unexecuted. No
+application code, test, fixture, historical evidence, schema/profile definition
+or version constant was changed in D01.5; no merge, rebase, reset, force-push,
+hosted CI, production access, paid service or release was performed.
+
+Evidence:
+[hal-d01-5-preservation-review-2027-01-01.md](validation/hal-d01-5-preservation-review-2027-01-01.md),
+[hal-d01-5-preservation-review-2027-01-01.txt](validation/hal-d01-5-preservation-review-2027-01-01.txt)
+and [hal-d01-5-evidence-2027-01-01.json](validation/hal-d01-5-evidence-2027-01-01.json).
+The checkpoint is committed locally and awaits Greg's authenticated non-forced
+push and Hal's independent verification.
