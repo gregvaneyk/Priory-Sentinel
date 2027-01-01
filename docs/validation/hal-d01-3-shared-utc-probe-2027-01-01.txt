@@ -1,0 +1,36 @@
+D01.3 shared UTC_TIME limitation probe (synthetic before/after)
+Date: 2027-01-01 (Africa/Johannesburg)
+Starting revision: 51c5064ef2fefa500c62a10706fbb0f5a1d64928
+Branch: hal/d01-timestamp-compatibility-20270101
+Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27
+Command: PYTHONPATH=. python3 local-data/hal-d01-3-shared-utc-probe-2027-01-01.py
+Exit code: 0
+
+This probe modifies only a synthetic assessment capture UTC string to
+2026-12-13T24:00:00.000000Z. The shared UTC_TIME expression is deliberately
+unchanged; artifact_inspection accepts the structural shape while reassess
+rejects the semantic mismatch. This records an existing structural limitation,
+not semantic validity of the malformed timestamp.
+
+=== before descriptor guard (D01.2 state) ===
+=== descriptor recorded_at ===
+'2026-01-01T24:00:00.000000Z' -> ACCEPT
+'2026-01-01T23:59:59.999999Z' -> ACCEPT
+'2026-01-01T00:00:00.000000Z' -> ACCEPT
+'1970-01-01T00:00:00.000000Z' -> ACCEPT
+None -> ACCEPT
+
+=== shared UTC_TIME structural assessment inspection ===
+artifact_inspection -> ACCEPT assessment_semantics=not_reassessed
+reassess -> REJECT reassessment_mismatch
+=== after descriptor guard (D01.3) ===
+=== descriptor recorded_at ===
+'2026-01-01T24:00:00.000000Z' -> REJECT observation_time_invalid
+'2026-01-01T23:59:59.999999Z' -> ACCEPT
+'2026-01-01T00:00:00.000000Z' -> ACCEPT
+'1970-01-01T00:00:00.000000Z' -> ACCEPT
+None -> ACCEPT
+
+=== shared UTC_TIME structural assessment inspection ===
+artifact_inspection -> ACCEPT assessment_semantics=not_reassessed
+reassess -> REJECT reassessment_mismatch

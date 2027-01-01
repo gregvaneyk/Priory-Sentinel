@@ -598,8 +598,49 @@ regression and cross-version validation, D01.5 final preservation review. The
 checkpoint is local-only pending Greg's authenticated non-forced push and Hal's
 verification.
 
+
+## D01.3 execution-provenance descriptor guard — 2027-01-01
+
+Hal independently verified D01.2 PASS at remote
+`51c5064ef2fefa500c62a10706fbb0f5a1d64928`; D01.3 started from that clean
+authoritative Hal head. The new additive regression file
+`tests/test_d01_execution_provenance_hour24.py` (3 methods) covers descriptor
+`recorded_at` hour-24 rejection with `observation_time_invalid`, valid midnight,
+hour 23, epoch and null controls, and existing invalid precision/offset/epoch
+controls. Pre-fix it ran 3 tests with 1 failure (exit 1).
+
+An explicit hour-24 guard was added inside
+`sentinel/execution_provenance.py::parse_descriptor`, immediately after the
+existing `UTC_TIME` shape check and before `datetime.fromisoformat`. The shared
+`UTC_TIME` expression was deliberately left unchanged. Hal's decision to use a
+descriptor-only guard is recorded in
+[hal-d01-3-fix-2027-01-01.md](validation/hal-d01-3-fix-2027-01-01.md).
+
+Post-fix results on Python 3.14.4: new tests **3 tests in 0.004s** (exit 0),
+existing execution-provenance scenarios **16 tests in 0.518s** (exit 0), and
+existing execution-provenance adversarial **41 tests in 14.792s** (exit 0).
+The synthetic before/after probe records that structural `artifact_inspection`
+still accepts a synthetic hour-24 UTC capture string with
+`assessment_semantics=not_reassessed` (the shared UTC_TIME structural
+limitation), while reassessment rejects the modified assessment with
+`reassessment_mismatch`; no semantic validity is claimed for the malformed
+timestamp.
+
+Evidence:
+[hal-d01-3-fix-2027-01-01.md](validation/hal-d01-3-fix-2027-01-01.md),
+[hal-d01-3-pre-fix-new-tests-2027-01-01.txt](validation/hal-d01-3-pre-fix-new-tests-2027-01-01.txt),
+[hal-d01-3-test-evidence-2027-01-01.txt](validation/hal-d01-3-test-evidence-2027-01-01.txt),
+[hal-d01-3-shared-utc-probe-2027-01-01.txt](validation/hal-d01-3-shared-utc-probe-2027-01-01.txt)
+and [hal-d01-3-evidence-2027-01-01.json](validation/hal-d01-3-evidence-2027-01-01.json).
+No completed replay/LibreNMS corrections, adapters, collection, fixtures,
+historical evidence, version constants or schema/profile definitions were
+changed. The final full regression suite was not run in D01.3. The stage
+register retains D01.4 for final full regression and cross-version validation,
+and D01.5 for final preservation review. The checkpoint is local-only pending
+Greg's authenticated non-forced push and Hal's verification.
+
 ## Next Pro-mode prompt — current handoff
 
 Copy into Hal's next development session, not the completed DeepSeek assignment:
 
-> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. D01.2 is complete locally and awaits Greg's authenticated non-forced push and independent verification; do not proceed until that remote verification is recorded. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, docs/validation/hal-s13-remote-verification-2027-01-01.md, docs/validation/hal-d01-reproduction-2027-01-01.md, docs/validation/hal-d01-1-fix-2027-01-01.md and docs/validation/hal-d01-2-fix-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only D01.3: implement the `UTC_TIME` hour restriction in `sentinel/execution_provenance.py` and add focused regression tests for descriptor `recorded_at` and assessment UTC hour-24 rejection plus valid controls. Preserve descriptor/assessment schemas, error codes, identities, accepted offsets/precision/epoch rules and all existing contracts; do not modify adapters, collection, the LibreNMS correction or the completed replay correction, and do not change profiles/version constants/schema definitions. Run the focused provenance suites and any added regression tests at exact revisions on Python 3.14.4 and on Python 3.12/3.13 where an actual interpreter is available; record actual interpreter versions, exact commands, exit codes, counts and complete output. Do not run the final full regression stage (D01.4), fix D02, implement O01–O12, merge or force-push. Use synthetic offline data; if Python 3.14 is unavailable, request the specific isolated LenovoMint reproduction rather than claiming a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, verify the remote checkpoint and provide the next exact continuation prompt. No production changes, paid services, hosted CI or release.
+> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. D01.3 is complete locally and awaits Greg's authenticated non-forced push and independent verification; do not proceed until that remote verification is recorded. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, docs/validation/hal-s13-remote-verification-2027-01-01.md, docs/validation/hal-d01-reproduction-2027-01-01.md, docs/validation/hal-d01-1-fix-2027-01-01.md, docs/validation/hal-d01-2-fix-2027-01-01.md and docs/validation/hal-d01-3-fix-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only D01.4: final full regression and cross-version validation. Run the complete unmodified regression suite at the exact verified revision on Python 3.14.4 and on Python 3.12/3.13 where an actual interpreter is available; record actual interpreter versions, exact commands, exit codes, test counts, elapsed times, failures and complete output. Retain S11's historical FAIL RECORDED evidence unchanged; do not fix D02, implement O01–O12, merge or force-push, and do not modify application code, tests or fixtures without separate review. If a required Python version is unavailable, record the limitation and request the specific isolated runtime rather than substituting a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, commit locally, report the exact SHA, and stop for Greg's authenticated non-forced push and Hal's independent verification before D01.5. No production changes, paid services, hosted CI or release.

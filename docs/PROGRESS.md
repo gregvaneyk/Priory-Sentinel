@@ -1107,3 +1107,53 @@ register retains D01.3 for execution provenance, D01.4 for final full regression
 and cross-version validation, and D01.5 for final preservation review. The
 checkpoint is committed locally and awaits Greg's authenticated non-forced push
 and Hal's independent verification.
+
+## 2027-01-01 — D01.2 verification and D01.3 execution-provenance descriptor guard
+
+Hal independently verified D01.2 PASS at remote commit
+`51c5064ef2fefa500c62a10706fbb0f5a1d64928`, including its exact code changes,
+evidence hashes, four additive regression methods and 69 passing focused tests.
+Greg's authenticated push moved the remote Hal branch to that commit; D01.3
+started from a clean checkout at that exact revision.
+
+D01.3 added the additive standalone regression file
+`tests/test_d01_execution_provenance_hour24.py` (3 methods) covering descriptor
+`recorded_at` hour-24 rejection with `observation_time_invalid`, valid midnight,
+hour 23, epoch and null controls, and existing invalid precision/offset/epoch
+controls. Pre-fix execution produced **3 tests, 1 failure** (exit 1). The only
+runtime change was the explicit hour-24 guard inside
+`sentinel/execution_provenance.py::parse_descriptor`, immediately after the
+existing `UTC_TIME` shape check and before `datetime.fromisoformat`. The shared
+`UTC_TIME` expression was deliberately not modified.
+
+Hal's decision to use a descriptor-only guard rather than change the shared
+`UTC_TIME` expression is recorded here. The synthetic before/after probe shows
+that `parse_descriptor()` now rejects `2026-01-01T24:00:00.000000Z` with
+`observation_time_invalid`, while structural assessment inspection
+(`validate_provenance(..., reassess=False)`) still accepts a synthetic hour-24
+UTC capture string with `assessment_semantics=not_reassessed`; reassessment
+rejects the same modified assessment with `reassessment_mismatch`. This records
+the shared expression's existing structural limitation and does not claim that
+the malformed timestamp is semantically valid.
+
+Post-fix results on Python 3.14.4: the new tests passed **3 tests in 0.004s**
+(exit 0), the existing execution-provenance scenarios suite passed **16 tests
+in 0.518s** (exit 0), and the existing execution-provenance adversarial suite
+passed **41 tests in 14.792s** (exit 0). The adversarial suite emitted its
+pre-existing SQLite ResourceWarnings but completed OK with no failures.
+Descriptor schemas, canonicalization, exact references, module inventories,
+assurance flags, historical attribution behavior and existing error codes were
+preserved. No completed replay/LibreNMS corrections, adapters, collection,
+fixtures, historical evidence, version constants or schema/profile definitions
+were changed.
+
+Evidence:
+[hal-d01-3-fix-2027-01-01.md](validation/hal-d01-3-fix-2027-01-01.md),
+[hal-d01-3-pre-fix-new-tests-2027-01-01.txt](validation/hal-d01-3-pre-fix-new-tests-2027-01-01.txt),
+[hal-d01-3-test-evidence-2027-01-01.txt](validation/hal-d01-3-test-evidence-2027-01-01.txt),
+[hal-d01-3-shared-utc-probe-2027-01-01.txt](validation/hal-d01-3-shared-utc-probe-2027-01-01.txt)
+and [hal-d01-3-evidence-2027-01-01.json](validation/hal-d01-3-evidence-2027-01-01.json).
+The final full regression suite was not run in D01.3. The stage register retains
+D01.4 for final full regression and cross-version validation, and D01.5 for
+final preservation review. The checkpoint is committed locally and awaits
+Greg's authenticated non-forced push and Hal's independent verification.

@@ -256,6 +256,8 @@ def parse_descriptor(raw: bytes) -> dict:
              observation["kind"] == "retrospective_assertion", "observation_kind_unsupported")
     if observation["recorded_at"] is not None:
         _text(observation["recorded_at"], UTC_TIME, "observation_time_invalid")
+        if observation["recorded_at"][11:13] == "24":
+            raise ProvenanceError("observation_time_invalid")
         try:
             date = datetime.fromisoformat(observation["recorded_at"].replace("Z", "+00:00"))
             _require(date >= datetime(1970, 1, 1, tzinfo=timezone.utc), "observation_time_invalid")

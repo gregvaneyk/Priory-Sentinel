@@ -440,3 +440,22 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   identities remain unchanged. No other runtime module, fixture, historical
   evidence, version or schema/profile was changed. The final full regression
   suite was not run in D01.2.
+
+- [D01.3 execution-provenance descriptor guard](validation/hal-d01-3-fix-2027-01-01.md),
+  [pre-fix tests](validation/hal-d01-3-pre-fix-new-tests-2027-01-01.txt),
+  [post-fix test evidence](validation/hal-d01-3-test-evidence-2027-01-01.txt) and
+  [shared UTC_TIME probe](validation/hal-d01-3-shared-utc-probe-2027-01-01.txt):
+  starting at Hal-verified `51c5064ef2fefa500c62a10706fbb0f5a1d64928` on Python
+  3.14.4, the new standalone descriptor regression file ran 3 tests with 1
+  pre-fix failure (exit 1). After adding the explicit hour-24 guard in
+  `parse_descriptor()` while leaving the shared `UTC_TIME` expression unchanged,
+  the new tests passed 3 tests in 0.004s (exit 0), the existing
+  execution-provenance scenarios suite passed 16 tests in 0.518s (exit 0), and
+  the existing execution-provenance adversarial suite passed 41 tests in 14.792s
+  (exit 0). The synthetic before/after probe records that structural
+  `artifact_inspection` still accepts the shared UTC_TIME hour-24 structural
+  limitation with `assessment_semantics=not_reassessed`, while reassessment
+  rejects the modified assessment with `reassessment_mismatch`; this is not a
+  semantic-validity claim. Descriptor schemas, references, inventories,
+  assurance and error codes are preserved. The final full regression suite was
+  not run in D01.3.

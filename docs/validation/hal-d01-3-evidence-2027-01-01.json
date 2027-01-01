@@ -1,0 +1,114 @@
+{
+  "task": "Hal D01.3 execution-provenance descriptor hour-24 compatibility",
+  "date": "2027-01-01",
+  "branch": "hal/d01-timestamp-compatibility-20270101",
+  "starting_revision": "51c5064ef2fefa500c62a10706fbb0f5a1d64928",
+  "d01_2_verified_by_hal": true,
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s tests -p test_d01_execution_provenance_hour24.py -v",
+      "phase": "pre-fix",
+      "exit_code": 1,
+      "result": "3 tests, 1 failure"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_d01_execution_provenance_hour24.py -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "3 tests in 0.004s, OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_execution_provenance_scenarios.py' -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "16 tests in 0.518s, OK"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_execution_provenance_adversarial.py' -v",
+      "phase": "post-fix",
+      "exit_code": 0,
+      "result": "41 tests in 14.792s, OK"
+    },
+    {
+      "command": "PYTHONPATH=. python3 local-data/hal-d01-3-shared-utc-probe-2027-01-01.py",
+      "phase": "pre/post-fix probe",
+      "exit_code": 0,
+      "result": "descriptor hour24 changes ACCEPT -> REJECT observation_time_invalid; structural artifact_inspection still ACCEPT not_reassessed; reassess REJECT reassessment_mismatch"
+    }
+  ],
+  "changed_files": [
+    "sentinel/execution_provenance.py",
+    "tests/test_d01_execution_provenance_hour24.py"
+  ],
+  "not_changed": [
+    "sentinel/replay.py",
+    "sentinel/librenms.py",
+    "sentinel/adapters.py",
+    "sentinel/collection.py",
+    "fixtures",
+    "historical evidence",
+    "version constants",
+    "schema/profile definitions"
+  ],
+  "shared_utc_time_decision": "Hal decision: use a descriptor-only guard rather than changing the shared UTC_TIME expression; preserve the separate historical structural-assessment inspection contract and record its existing hour-24 structural limitation without claiming semantic validity.",
+  "preservation": {
+    "descriptor_schemas": "unchanged",
+    "canonicalization": "unchanged",
+    "exact_references": "unchanged",
+    "module_inventories": "unchanged",
+    "assurance_flags": "unchanged",
+    "historical_attribution": "unchanged",
+    "error_codes": "observation_time_invalid preserved",
+    "valid_controls": "midnight, hour 23, epoch and null accepted",
+    "invalid_controls": "precision, offset and pre-epoch rejected with observation_time_invalid"
+  },
+  "stage_register": {
+    "D01.1": "complete and Hal-verified at 1a15e68",
+    "D01.2": "complete and Hal-verified at 51c5064",
+    "D01.3": "complete locally in this checkpoint",
+    "D01.4": "final full regression and cross-version validation; pending",
+    "D01.5": "final preservation review; pending"
+  },
+  "limitations": [
+    "Only Python 3.14.4 was available; no fresh Python 3.12/3.13 run.",
+    "Final full regression suite was not run in D01.3.",
+    "Shared UTC_TIME still accepts hour-24 UTC strings in structural assessment inspection; this is recorded as an existing limitation, not semantic validity."
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/validation/hal-d01-3-fix-2027-01-01.md",
+      "bytes": 6489,
+      "sha256": "8b8a1c30445441ffd0feef652821978aeacdd2a1e234cae12369bd295ce07b9a"
+    },
+    {
+      "path": "docs/validation/hal-d01-3-pre-fix-new-tests-2027-01-01.txt",
+      "bytes": 1801,
+      "sha256": "fab5542f396d989d5956735fafce81397ac0004de0b452c996e6b36f7cbb5902"
+    },
+    {
+      "path": "docs/validation/hal-d01-3-test-evidence-2027-01-01.txt",
+      "bytes": 14666,
+      "sha256": "7b745cd4c177101dfeabcac73e87797bfca4db9c5e91f60d25711a6e03b7facd"
+    },
+    {
+      "path": "docs/validation/hal-d01-3-shared-utc-probe-2027-01-01.txt",
+      "bytes": 1568,
+      "sha256": "6553d5423df61c4161243069c8e8af4d2e6fcac47d567e07a1a2de4e0582c600"
+    },
+    {
+      "path": "sentinel/execution_provenance.py",
+      "bytes": 29411,
+      "sha256": "54cdd66fc4d8b6517fb5236d4e31c3c6abf2f22456c49488c06fa47297266aea"
+    },
+    {
+      "path": "tests/test_d01_execution_provenance_hour24.py",
+      "bytes": 2060,
+      "sha256": "89f3177705f70bd23ff20caf4341d17e9bf35185e37a84384db757265349c8ff"
+    }
+  ]
+}

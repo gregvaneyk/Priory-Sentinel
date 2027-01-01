@@ -1,0 +1,28 @@
+D01.3 pre-fix execution-provenance regression tests
+Date: 2027-01-01 (Africa/Johannesburg)
+Starting revision: 51c5064ef2fefa500c62a10706fbb0f5a1d64928
+Branch: hal/d01-timestamp-compatibility-20270101
+Environment: Python 3.14.4, SQLite 3.46.1, Linux Mint 27
+Command: python3 -m unittest discover -s tests -p test_d01_execution_provenance_hour24.py -v
+Exit code: 1
+--- complete output ---
+test_existing_invalid_precision_offset_and_epoch_controls (test_d01_execution_provenance_hour24.D01ExecutionProvenanceHour24Tests.test_existing_invalid_precision_offset_and_epoch_controls) ... ok
+test_hour24_recorded_at_rejected (test_d01_execution_provenance_hour24.D01ExecutionProvenanceHour24Tests.test_hour24_recorded_at_rejected) ... FAIL
+test_valid_midnight_hour23_epoch_and_null_accepted (test_d01_execution_provenance_hour24.D01ExecutionProvenanceHour24Tests.test_valid_midnight_hour23_epoch_and_null_accepted) ... ok
+
+======================================================================
+FAIL: test_hour24_recorded_at_rejected (test_d01_execution_provenance_hour24.D01ExecutionProvenanceHour24Tests.test_hour24_recorded_at_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_d01_execution_provenance_hour24.py", line 33, in test_hour24_recorded_at_rejected
+    self.assert_invalid("2026-01-01T24:00:00.000000Z")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<repo>/tests/test_d01_execution_provenance_hour24.py", line 28, in assert_invalid
+    with self.assertRaises(ProvenanceError) as caught:
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+AssertionError: ProvenanceError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.008s
+
+FAILED (failures=1)
