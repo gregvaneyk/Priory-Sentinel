@@ -1,0 +1,70 @@
+{
+  "task": "Hal D01 timestamp compatibility",
+  "date": "2027-01-01",
+  "branch": "hal/d01-timestamp-compatibility-20270101",
+  "starting_revision": "cbf7998d276fc80af83a2c97bf8399756645dbfd",
+  "deepseek_s13_preserved": "1b5340983ada1bd202fe23056ed41bd5067bb23b",
+  "main_preserved": "c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58",
+  "dev_preserved": "3f4b56c91df9f5ef674df0e4fb36382ecc584be0",
+  "s08_recovery_preserved": "0b7db8093fecb2f96f6fb03306fb7ea3148343ab",
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "commands": [
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_replay_security.py' -k test_timestamp_profile_rejects_silent_coercions -v",
+      "exit_code": 1,
+      "result": "1 test, one failed subtest timestamp=2026-01-01T24:00:00Z"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_replay_security.py' -v",
+      "exit_code": 1,
+      "result": "29 tests, one failure"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_timestamp_compatibility.py' -v",
+      "exit_code": 0,
+      "result": "23 tests passed"
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_librenms_adversarial.py' -k test_timestamp_profiles_are_exact_and_distinct -v",
+      "exit_code": 0,
+      "result": "1 test passed"
+    },
+    {
+      "command": "PYTHONPATH=. python3 local-data/hal-d01-probe-2027-01-01.py",
+      "exit_code": 0,
+      "result": "synthetic parser probes completed"
+    }
+  ],
+  "findings": [
+    "Python 3.14.4 accepts hour-24 zero-fraction midnight spellings in core replay, LibreNMS device/fault profiles, execution-provenance UTC shape and legacy/collection Wazuh paths.",
+    "Accepted 2026-01-01T24:00:00Z canonicalizes to the same event record as 2026-01-02T00:00:00Z for the same event identifier.",
+    "Three narrow parser locations need hour restrictions: sentinel/replay.py parse_timestamp, sentinel/librenms.py ISO/NAIVE, sentinel/execution_provenance.py UTC_TIME.",
+    "No application code, test or fixture was modified; no fix was implemented in this step."
+  ],
+  "limitations": [
+    "Only Python 3.14.4 was available in this session; no fresh Python 3.12/3.13 run was performed.",
+    "No full regression suite was run in this reproduction step.",
+    "Probes are synthetic offline inputs; no production or live data was used."
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/validation/hal-d01-reproduction-2027-01-01.md",
+      "bytes": 16561,
+      "sha256": "9c5fea20ac66f562577e7e853a49cee46c8d8e2a7ab2852de167cc94f249b500"
+    },
+    {
+      "path": "docs/validation/hal-d01-test-commands-2027-01-01.txt",
+      "bytes": 14108,
+      "sha256": "75a12b40817b75275990121a7fda76414c79a2ea6c0dfe0b1114a98e1e306f4d"
+    },
+    {
+      "path": "docs/validation/hal-d01-parser-probes-2027-01-01.txt",
+      "bytes": 4777,
+      "sha256": "803c4db775f776983b57c1cce233a7ff970e87314985eab6d199f570da5cd0b7"
+    }
+  ]
+}

@@ -396,3 +396,17 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   application code, test or fixture was changed in S13.
 
 - [Hal independent S13 verification](validation/hal-s13-remote-verification-2027-01-01.md): remote S13 `1b5340983ada1bd202fe23056ed41bd5067bb23b` verified. 23 evidence files plus manifest matched exact byte sizes, SHA-256 and Git blob SHA-1 (verification subprocess exit 0). Preservation PASS, all 11 original request tests retained plus 11 additive methods; main, original dev and S08 recovery unchanged. S11 execution at `07ba3545b1992058cd36f574853418d21fb17dbb` remains FAIL RECORDED; evidence checkpoint `1d162c9e7226777be643a5cc03c6c0a471043d30`. No fresh project test run, D01 correction or observer validation is claimed. Assignment closed within authorised scope; integration blocked.
+
+- [D01 reproduction, parser audit and correction proposal](validation/hal-d01-reproduction-2027-01-01.md),
+  [test-command evidence](validation/hal-d01-test-commands-2027-01-01.txt) and
+  [parser probes](validation/hal-d01-parser-probes-2027-01-01.txt), with
+  [evidence manifest](validation/hal-d01-evidence-2027-01-01.json): at Hal branch
+  `cbf7998d276fc80af83a2c97bf8399756645dbfd` on Python 3.14.4, the targeted
+  `2026-01-01T24:00:00Z` replay test failed (exit 1); the replay security suite
+  ran 29 tests with that sole failure, the timestamp compatibility suite passed
+  23 tests, and the LibreNMS timestamp profile test passed. Probes showed
+  Python 3.14 hour-24 acceptance in core replay, LibreNMS device/fault,
+  execution-provenance UTC and legacy/collection Wazuh paths, plus a canonical
+  identity collision with the next-day spelling. No application code, test or
+  fixture was modified and no fix was implemented; the proposed narrow
+  correction and regression matrix are recorded for review.

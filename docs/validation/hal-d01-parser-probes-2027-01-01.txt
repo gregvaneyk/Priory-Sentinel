@@ -1,0 +1,63 @@
+D01 synthetic parser probe evidence
+Date: 2027-01-01 (Africa/Johannesburg)
+Task: Hal D01 timestamp compatibility
+Command: PYTHONPATH=. python3 local-data/hal-d01-probe-2027-01-01.py
+Exit code: 0
+
+python_version: 3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]
+platform: Linux-7.0.0-56-generic-x86_64-with-glibc2.43
+sqlite_version: 3.46.1
+cwd: <repo>
+
+=== replay.parse_timestamp ===
+'2026-01-01T24:00:00Z' -> ACCEPT datetime.datetime(2026, 1, 2, 0, 0, tzinfo=datetime.timezone.utc)
+'2026-01-01T24:00:00+00:00' -> ACCEPT datetime.datetime(2026, 1, 2, 0, 0, tzinfo=datetime.timezone.utc)
+'2026-01-01T24:00:00+02:00' -> ACCEPT datetime.datetime(2026, 1, 1, 22, 0, tzinfo=datetime.timezone.utc)
+'2026-01-01T24:00:00.000000Z' -> ACCEPT datetime.datetime(2026, 1, 2, 0, 0, tzinfo=datetime.timezone.utc)
+'2026-01-01T24:00:00.000001Z' -> REJECT ValueError: invalid timestamp: invalid or out-of-range calendar value
+'2026-01-01T24:00:01Z' -> REJECT ValueError: invalid timestamp: invalid or out-of-range calendar value
+'2026-01-01T23:59:59Z' -> ACCEPT datetime.datetime(2026, 1, 1, 23, 59, 59, tzinfo=datetime.timezone.utc)
+'1970-01-01T00:00:00Z' -> ACCEPT datetime.datetime(1970, 1, 1, 0, 0, tzinfo=datetime.timezone.utc)
+'1969-12-31T23:59:59Z' -> REJECT ValueError: invalid timestamp: replay profile requires Unix epoch or later
+'9999-12-31T23:59:59-01:00' -> REJECT ValueError: invalid timestamp: invalid or out-of-range calendar value
+'2026-01-01T08:00:00.1234567Z' -> REJECT ValueError: invalid timestamp: expected supported RFC3339 with known offset
+'2026-01-01T08:00:00+24:00' -> REJECT ValueError: invalid timestamp: expected supported RFC3339 with known offset
+'2026-01-01T08:00:00-00:00' -> REJECT ValueError: invalid timestamp: expected supported RFC3339 with known offset
+'2026-01-01T08:00:60Z' -> REJECT ValueError: invalid timestamp: invalid or out-of-range calendar value
+
+=== replay.parse_event / canonical identity ===
+parse_event 24:00:00Z -> ACCEPT 2026-01-02T00:00:00+00:00
+parse_event next-day 00:00:00Z -> ACCEPT 2026-01-02T00:00:00+00:00
+canonical records equal: True
+canonical timestamp: 2026-01-02T00:00:00+00:00
+
+=== sentinel.librenms timestamp profiles ===
+_iso 24:00:00Z -> ACCEPT datetime.datetime(2026, 12, 14, 0, 0, tzinfo=datetime.timezone.utc)
+_iso 24:00:00.000000Z -> ACCEPT datetime.datetime(2026, 12, 14, 0, 0, tzinfo=datetime.timezone.utc)
+_iso 24:00:00.000001Z -> REJECT RecordingError: timestamp_unsupported
+_iso 24:00:00+02:00 -> ACCEPT datetime.datetime(2026, 12, 13, 22, 0, tzinfo=datetime.timezone.utc)
+_iso 23:59:59Z -> ACCEPT datetime.datetime(2026, 12, 13, 23, 59, 59, tzinfo=datetime.timezone.utc)
+device _source_time 24:00:00Z -> ACCEPT {'raw': '2026-12-13T24:00:00Z', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-device-iso-v1', 'time_basis': 'embedded_offset'}
+fault _source_time 24:00:00 -> ACCEPT {'raw': '2026-12-13 24:00:00', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}
+fault _source_time 24:00:00.000000 -> ACCEPT {'raw': '2026-12-13 24:00:00.000000', 'utc': '2026-12-14T00:00:00.000000Z', 'profile': 'librenms-fault-naive-utc-v1', 'time_basis': 'UTC'}
+fault _source_time 24:00:00.000001 -> REJECT RecordingError: timestamp_unsupported
+
+=== sentinel.execution_provenance.parse_descriptor recorded_at ===
+'2026-01-01T24:00:00.000000Z' -> ACCEPT
+'2026-01-01T24:00:00.000001Z' -> REJECT ProvenanceError: observation_time_invalid
+'2026-01-01T23:59:59.999999Z' -> ACCEPT
+
+=== legacy Wazuh adapter normalize_wazuh (7 fractional digits) ===
+'2026-01-01T24:00:00.0000000Z' -> ACCEPT canonical=2026-01-02T00:00:00+00:00 precision_reduced=True
+'2026-01-01T24:00:00.0000010Z' -> REJECT ValueError: invalid timestamp: invalid or out-of-range calendar value
+'2026-01-01T23:59:59.0000000Z' -> ACCEPT canonical=2026-01-01T23:59:59+00:00 precision_reduced=True
+
+=== collection padded Wazuh source-time path (8/9 fractional digits) ===
+'2026-01-01T24:00:00.000000000Z' -> counts={'records': 1, 'skipped': 0, 'duplicates': 0, 'unique': 1, 'rejected': 0, 'accepted': 1, 'lines': 1, 'blank': 0, 'timestamp_precision_reductions': 1} envelopes=1
+'2026-01-01T24:00:00.000001000Z' -> counts={'records': 1, 'skipped': 0, 'duplicates': 0, 'unique': 0, 'rejected': 1, 'accepted': 0, 'lines': 1, 'blank': 0, 'timestamp_precision_reductions': 0} envelopes=0
+'2026-01-01T23:59:59.000000000Z' -> counts={'records': 1, 'skipped': 0, 'duplicates': 0, 'unique': 1, 'rejected': 0, 'accepted': 1, 'lines': 1, 'blank': 0, 'timestamp_precision_reductions': 1} envelopes=1
+
+=== collection receipt timestamp ===
+'2026-01-01T24:00:00Z' -> ACCEPT '2026-01-02T00:00:00+00:00'
+'2026-01-01T24:00:00+0000' -> ACCEPT '2026-01-02T00:00:00+00:00'
+'2026-01-01T23:59:59Z' -> ACCEPT '2026-01-01T23:59:59+00:00'

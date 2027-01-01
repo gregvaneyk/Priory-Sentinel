@@ -1,0 +1,179 @@
+D01 starting-state and focused test evidence
+Date: 2027-01-01 (Africa/Johannesburg)
+Task: Hal D01 timestamp compatibility
+
+=== starting state ===
+=== D01 starting state ===
+2027-01-01T20:44:58+02:00
+## hal/d01-timestamp-compatibility-20270101...origin/hal/d01-timestamp-compatibility-20270101
+cbf7998d276fc80af83a2c97bf8399756645dbfd
+hal/d01-timestamp-compatibility-20270101
+c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58	HEAD
+1b5340983ada1bd202fe23056ed41bd5067bb23b	refs/heads/deepseek/observation-validation
+0b7db8093fecb2f96f6fb03306fb7ea3148343ab	refs/heads/deepseek/s08-preservation-recovery-20270101
+3f4b56c91df9f5ef674df0e4fb36382ecc584be0	refs/heads/dev/execution-observation-request-20261213
+cbf7998d276fc80af83a2c97bf8399756645dbfd	refs/heads/hal/d01-timestamp-compatibility-20270101
+c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58	refs/heads/main
+Python 3.14.4
+PRETTY_NAME="Linux Mint 27"
+sqlite 3.46.1
+=== available python interpreters ===
+python3.11: not found
+python3.12: not found
+python3.13: not found
+/usr/bin/python3.14
+=== hal branch commit vs S13 ===
+M	docs/DEEPSEEK-ASSIGNMENT.md
+M	docs/DEEPSEEK-CHECKPOINTS.md
+M	docs/NEXT-STEPS.md
+M	docs/PROGRESS.md
+M	docs/TEST-RESULTS.md
+A	docs/validation/hal-s13-remote-verification-2027-01-01.md
+=== timestamp file blobs (partial base / S13 / Hal) ===
+sentinel/replay.py
+7ce50995c362300c858d33d42d34d700d17bb988
+7ce50995c362300c858d33d42d34d700d17bb988
+7ce50995c362300c858d33d42d34d700d17bb988
+sentinel/librenms.py
+a7b7fb86940e77b8ab41dcd3acf1b8a1f99accb4
+a7b7fb86940e77b8ab41dcd3acf1b8a1f99accb4
+a7b7fb86940e77b8ab41dcd3acf1b8a1f99accb4
+sentinel/execution_provenance.py
+cf9a02f67951ae000f64a51e820fcd1296f33e81
+cf9a02f67951ae000f64a51e820fcd1296f33e81
+cf9a02f67951ae000f64a51e820fcd1296f33e81
+sentinel/adapters.py
+b731cca094e00bf8c33538c26c5ed828184fb117
+b731cca094e00bf8c33538c26c5ed828184fb117
+b731cca094e00bf8c33538c26c5ed828184fb117
+sentinel/collection.py
+7ea0fde9e2ba02a11ae3a8fd27753127f14c996d
+7ea0fde9e2ba02a11ae3a8fd27753127f14c996d
+7ea0fde9e2ba02a11ae3a8fd27753127f14c996d
+tests/test_replay_security.py
+5e33871b2e6490d617b6ce4071966b0900d74d20
+5e33871b2e6490d617b6ce4071966b0900d74d20
+5e33871b2e6490d617b6ce4071966b0900d74d20
+tests/test_librenms_adversarial.py
+ac6b07065fc71f83af5b6806a55b579e0c60aa91
+ac6b07065fc71f83af5b6806a55b579e0c60aa91
+ac6b07065fc71f83af5b6806a55b579e0c60aa91
+tests/test_timestamp_compatibility.py
+12ac2b3a07b5029e489f6182955fea277ff59c4c
+12ac2b3a07b5029e489f6182955fea277ff59c4c
+12ac2b3a07b5029e489f6182955fea277ff59c4c
+
+=== command 1: targeted replay timestamp rejection ===
+Command: python3 -m unittest discover -s tests -p 'test_replay_security.py' -k test_timestamp_profile_rejects_silent_coercions -v
+Exit code: 1
+--- output ---
+test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) ... 
+  test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) (timestamp='2026-01-01T24:00:00Z') ... FAIL
+
+======================================================================
+FAIL: test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) (timestamp='2026-01-01T24:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_replay_security.py", line 81, in test_timestamp_profile_rejects_silent_coercions
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (failures=1)
+
+=== command 2: replay security suite ===
+Command: python3 -m unittest discover -s tests -p 'test_replay_security.py' -v
+Exit code: 1
+--- output ---
+test_adapter_can_request_explicit_larger_json_bound (test_replay_security.ReplaySecurityTests.test_adapter_can_request_explicit_larger_json_bound) ... ok
+test_blank_lines_count_toward_file_limit (test_replay_security.ReplaySecurityTests.test_blank_lines_count_toward_file_limit) ... ok
+test_cross_source_provenance_is_preserved_without_guessing (test_replay_security.ReplaySecurityTests.test_cross_source_provenance_is_preserved_without_guessing) ... ok
+test_direct_event_timezone_is_canonicalized (test_replay_security.ReplaySecurityTests.test_direct_event_timezone_is_canonicalized) ... ok
+test_duplicate_json_keys_rejected_at_any_depth (test_replay_security.ReplaySecurityTests.test_duplicate_json_keys_rejected_at_any_depth) ... ok
+test_empty_batch (test_replay_security.ReplaySecurityTests.test_empty_batch) ... ok
+test_finding_identity_changes_if_evidence_content_changes (test_replay_security.ReplaySecurityTests.test_finding_identity_changes_if_evidence_content_changes) ... ok
+test_finding_identity_is_deterministic_and_versioned (test_replay_security.ReplaySecurityTests.test_finding_identity_is_deterministic_and_versioned) ... ok
+test_finite_json_numbers_still_decode_for_adapters (test_replay_security.ReplaySecurityTests.test_finite_json_numbers_still_decode_for_adapters) ... ok
+test_input_error_does_not_echo_payload (test_replay_security.ReplaySecurityTests.test_input_error_does_not_echo_payload) ... ok
+test_intervening_success_resets_failed_sequence (test_replay_security.ReplaySecurityTests.test_intervening_success_resets_failed_sequence) ... ok
+test_iterable_limit_counts_duplicates_and_stops_consumption (test_replay_security.ReplaySecurityTests.test_iterable_limit_counts_duplicates_and_stops_consumption) ... ok
+test_json_decoder_enforces_utf8_and_bound (test_replay_security.ReplaySecurityTests.test_json_decoder_enforces_utf8_and_bound) ... ok
+test_json_deep_nesting_is_bounded_and_errors_are_sanitized (test_replay_security.ReplaySecurityTests.test_json_deep_nesting_is_bounded_and_errors_are_sanitized) ... ok
+test_json_nesting_guard_ignores_delimiters_inside_strings (test_replay_security.ReplaySecurityTests.test_json_nesting_guard_ignores_delimiters_inside_strings) ... ok
+test_legitimate_unicode_is_not_lost (test_replay_security.ReplaySecurityTests.test_legitimate_unicode_is_not_lost) ... ok
+test_missing_file_cli_message_omits_path (test_replay_security.ReplaySecurityTests.test_missing_file_cli_message_omits_path) ... ok
+test_nonfinite_json_numbers_rejected_at_any_depth (test_replay_security.ReplaySecurityTests.test_nonfinite_json_numbers_rejected_at_any_depth) ... ok
+test_public_analyse_does_not_count_duplicates_as_distinct_failures (test_replay_security.ReplaySecurityTests.test_public_analyse_does_not_count_duplicates_as_distinct_failures) ... ok
+test_public_analyse_rejects_conflicting_duplicates (test_replay_security.ReplaySecurityTests.test_public_analyse_rejects_conflicting_duplicates) ... ok
+test_public_analyse_sorts_and_deduplicates (test_replay_security.ReplaySecurityTests.test_public_analyse_sorts_and_deduplicates) ... ok
+test_public_analyse_validates_directly_constructed_event (test_replay_security.ReplaySecurityTests.test_public_analyse_validates_directly_constructed_event) ... ok
+test_simultaneous_failures_wait_for_later_success (test_replay_security.ReplaySecurityTests.test_simultaneous_failures_wait_for_later_success) ... ok
+test_text_fields_reject_ambiguous_and_control_text (test_replay_security.ReplaySecurityTests.test_text_fields_reject_ambiguous_and_control_text) ... ok
+test_timestamp_profile_accepts_epoch_and_microseconds (test_replay_security.ReplaySecurityTests.test_timestamp_profile_accepts_epoch_and_microseconds) ... ok
+test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) ... 
+  test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) (timestamp='2026-01-01T24:00:00Z') ... FAIL
+test_timezone_normalization_preserves_equivalence (test_replay_security.ReplaySecurityTests.test_timezone_normalization_preserves_equivalence) ... ok
+test_window_excludes_microsecond_past_boundary (test_replay_security.ReplaySecurityTests.test_window_excludes_microsecond_past_boundary) ... ok
+test_window_includes_exact_boundary (test_replay_security.ReplaySecurityTests.test_window_includes_exact_boundary) ... ok
+
+======================================================================
+FAIL: test_timestamp_profile_rejects_silent_coercions (test_replay_security.ReplaySecurityTests.test_timestamp_profile_rejects_silent_coercions) (timestamp='2026-01-01T24:00:00Z')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<repo>/tests/test_replay_security.py", line 81, in test_timestamp_profile_rejects_silent_coercions
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.042s
+
+FAILED (failures=1)
+
+=== command 3: timestamp compatibility suite ===
+Command: python3 -m unittest discover -s tests -p 'test_timestamp_compatibility.py' -v
+Exit code: 0
+--- output ---
+test_configuration_return_keeps_original_retry_memory_for_new_spellings (test_timestamp_compatibility.TimestampCompatibilityTests.test_configuration_return_keeps_original_retry_memory_for_new_spellings) ... ok
+test_each_existing_fraction_width_retains_legacy_event_identity (test_timestamp_compatibility.TimestampCompatibilityTests.test_each_existing_fraction_width_retains_legacy_event_identity) ... ok
+test_equivalent_eight_and_nine_digit_spellings_preserve_event_and_projection (test_timestamp_compatibility.TimestampCompatibilityTests.test_equivalent_eight_and_nine_digit_spellings_preserve_event_and_projection) ... ok
+test_equivalent_spellings_are_deliveries_of_one_original (test_timestamp_compatibility.TimestampCompatibilityTests.test_equivalent_spellings_are_deliveries_of_one_original) ... ok
+test_existing_literal_event_and_batch_fingerprints_do_not_change (test_timestamp_compatibility.TimestampCompatibilityTests.test_existing_literal_event_and_batch_fingerprints_do_not_change) ... ok
+test_forwarders_share_padded_original_without_sharing_collector_ids (test_timestamp_compatibility.TimestampCompatibilityTests.test_forwarders_share_padded_original_without_sharing_collector_ids) ... ok
+test_internal_normalization_does_not_mutate_supplied_record (test_timestamp_compatibility.TimestampCompatibilityTests.test_internal_normalization_does_not_mutate_supplied_record) ... ok
+test_legacy_adapter_rejects_padded_source_times (test_timestamp_compatibility.TimestampCompatibilityTests.test_legacy_adapter_rejects_padded_source_times) ... ok
+test_malformed_padded_source_times_are_rejected (test_timestamp_compatibility.TimestampCompatibilityTests.test_malformed_padded_source_times_are_rejected) ... ok
+test_nonascii_fraction_digits_are_rejected (test_timestamp_compatibility.TimestampCompatibilityTests.test_nonascii_fraction_digits_are_rejected) ... ok
+test_nonzero_finer_precision_is_rejected_without_rounding (test_timestamp_compatibility.TimestampCompatibilityTests.test_nonzero_finer_precision_is_rejected_without_rounding) ... ok
+test_normalized_v2_event_timestamp_profile_is_not_broadened (test_timestamp_compatibility.TimestampCompatibilityTests.test_normalized_v2_event_timestamp_profile_is_not_broadened) ... ok
+test_offsets_and_zero_fraction_variants_preserve_instants (test_timestamp_compatibility.TimestampCompatibilityTests.test_offsets_and_zero_fraction_variants_preserve_instants) ... ok
+test_padded_duplicates_do_not_manufacture_an_authentication_sequence (test_timestamp_compatibility.TimestampCompatibilityTests.test_padded_duplicates_do_not_manufacture_an_authentication_sequence) ... ok
+test_padded_retries_do_not_refresh_source_or_hide_failed_attempt (test_timestamp_compatibility.TimestampCompatibilityTests.test_padded_retries_do_not_refresh_source_or_hide_failed_attempt) ... ok
+test_padded_time_does_not_bypass_configured_identity_checks (test_timestamp_compatibility.TimestampCompatibilityTests.test_padded_time_does_not_bypass_configured_identity_checks) ... ok
+test_raw_input_and_line_hashes_keep_original_padded_bytes (test_timestamp_compatibility.TimestampCompatibilityTests.test_raw_input_and_line_hashes_keep_original_padded_bytes) ... ok
+test_seventh_tick_conflict_keeps_old_evidence_and_records_failure (test_timestamp_compatibility.TimestampCompatibilityTests.test_seventh_tick_conflict_keeps_old_evidence_and_records_failure) ... ok
+test_seventh_tick_disagreement_still_conflicts_within_one_file (test_timestamp_compatibility.TimestampCompatibilityTests.test_seventh_tick_disagreement_still_conflicts_within_one_file) ... ok
+test_smallest_and_largest_ticks_are_preserved_without_rounding (test_timestamp_compatibility.TimestampCompatibilityTests.test_smallest_and_largest_ticks_are_preserved_without_rounding) ... ok
+test_ten_or_more_fraction_digits_are_not_trimmed_even_when_zero (test_timestamp_compatibility.TimestampCompatibilityTests.test_ten_or_more_fraction_digits_are_not_trimmed_even_when_zero) ... ok
+test_unsupported_records_keep_skip_before_time_validation_behavior (test_timestamp_compatibility.TimestampCompatibilityTests.test_unsupported_records_keep_skip_before_time_validation_behavior) ... ok
+test_upstream_receipt_timestamp_profile_is_not_broadened (test_timestamp_compatibility.TimestampCompatibilityTests.test_upstream_receipt_timestamp_profile_is_not_broadened) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.409s
+
+OK
+
+=== command 4: LibreNMS timestamp profile test ===
+Command: python3 -m unittest discover -s tests -p 'test_librenms_adversarial.py' -k test_timestamp_profiles_are_exact_and_distinct -v
+Exit code: 0
+--- output ---
+test_timestamp_profiles_are_exact_and_distinct (test_librenms_adversarial.LibreNMSAdversarialTests.test_timestamp_profiles_are_exact_and_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.011s
+
+OK
+

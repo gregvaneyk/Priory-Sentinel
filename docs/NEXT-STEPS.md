@@ -495,8 +495,48 @@ stage is authorised.
 
 S13 remote-verified by Hal at `1b5340983ada1bd202fe23056ed41bd5067bb23b` (REVIEW/NO CHANGE; preservation and evidence integrity PASS); DS-SENT-001 closed within authorised validation scope. See [Hal's independent receipt](validation/hal-s13-remote-verification-2027-01-01.md). All 23 frozen evidence files and the manifest were read byte-for-byte and independently verified: 24 matches, zero mismatches, verification exit 0. Main, original development and S08 recovery unchanged; only approved additive request tests differ from the original partial base outside documentation. S11 remains FAIL RECORDED; no new project tests or runtime changes in this review. Separate Hal-owned branch for inherited D01; D02 deferred, observer and all O01–O12 remain unimplemented/unexecuted. 0.0.11 not ready for integration. Do not start another DeepSeek stage.
 
+
+## D01 reproduction and correction proposal — 2027-01-01
+
+D01 reproduced the inherited Python 3.14 midnight-hour acceptance at exact
+starting revision `cbf7998d276fc80af83a2c97bf8399756645dbfd` on
+`hal/d01-timestamp-compatibility-20270101`. Environment: Python 3.14.4, SQLite
+3.46.1, Linux Mint 27; only `/usr/bin/python3.14` was available. Preserved refs:
+main `c57a875...`, original dev `3f4b56c...`, S08 recovery `0b7db80...`, and
+DeepSeek S13 `1b53409...`.
+
+The targeted replay test failed with exit 1 (one failed subtest
+`2026-01-01T24:00:00Z`); the replay security suite ran 29 tests with that sole
+failure; the timestamp compatibility suite passed 23 tests; the LibreNMS
+timestamp profile test passed. Synthetic probes showed hour-24 acceptance in
+core replay, LibreNMS device/fault profiles, execution-provenance UTC shape and
+legacy/collection Wazuh paths, and showed that the accepted midnight spelling
+canonicalizes to the same event record as the next-day spelling. Existing
+zero-fraction midnight cases are not covered by the current malformed-padded
+test (which uses a nonzero fraction).
+
+Proposed smallest correction: an explicit pre-`fromisoformat` hour-24 guard in
+`sentinel/replay.py::parse_timestamp` preserving the existing calendar
+diagnostic; hour restrictions in `sentinel/librenms.py` `ISO`/`NAIVE`; and a
+`UTC_TIME` hour restriction in `sentinel/execution_provenance.py`. Collection/
+adapters normalization regexes, profile names, version constants, identities,
+schemas, accepted offsets/precision/epoch rules and legacy/Wazuh behavior remain
+unchanged. No application code, test or fixture was modified in this step; no
+fix was implemented and no full suite was run.
+
+Evidence:
+[hal-d01-reproduction-2027-01-01.md](validation/hal-d01-reproduction-2027-01-01.md),
+[hal-d01-test-commands-2027-01-01.txt](validation/hal-d01-test-commands-2027-01-01.txt)
+[hal-d01-parser-probes-2027-01-01.txt](validation/hal-d01-parser-probes-2027-01-01.txt)
+and [hal-d01-evidence-2027-01-01.json](validation/hal-d01-evidence-2027-01-01.json).
+This D01 reproduction checkpoint is local-only pending Greg's authenticated
+non-forced push; the remote Hal branch remains at `cbf7998...` until that push.
+Next: after remote verification, review/approve the proposed correction and
+implement only that narrow correction and regression matrix with focused/full
+execution evidence.
+
 ## Next Pro-mode prompt — current handoff
 
 Copy into Hal's next development session, not the completed DeepSeek assignment:
 
-> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md and docs/validation/hal-s13-remote-verification-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only the next bounded D01 step: reproduce the inherited Python 3.14 midnight-hour acceptance at the exact starting revision, audit relevant timestamp parsers and existing error/identity contracts, and define the smallest compatibility correction and regression matrix. Preserve the existing rejected timestamp spelling and all accepted offsets, precision, normalization, epoch/overflow rules, legacy/Wazuh timestamp behavior, evidence schemas and identifiers. Do not broaden scope, fix D02, implement O01–O12, merge or force-push. Use synthetic offline data; record actual interpreter versions, exact commands, exit codes and limitations; if Python 3.14 is unavailable, request the specific isolated LenovoMint reproduction rather than claiming a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, verify the remote checkpoint and provide the next exact continuation prompt. No production changes, paid services, hosted CI or release.
+> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. The D01 reproduction checkpoint is complete locally and awaits Greg's authenticated non-forced push and independent verification; do not proceed until that remote verification is recorded. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, docs/validation/hal-s13-remote-verification-2027-01-01.md and docs/validation/hal-d01-reproduction-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only the next bounded D01 step: implement the narrow correction defined in the D01 reproduction report — an explicit hour-24 guard in `sentinel/replay.py::parse_timestamp` preserving the existing calendar diagnostic, hour restrictions in `sentinel/librenms.py` `ISO`/`NAIVE`, and a `UTC_TIME` hour restriction in `sentinel/execution_provenance.py` — and add the regression-matrix tests. Preserve the existing rejected timestamp spelling and all accepted offsets, precision, normalization, epoch/overflow rules, legacy/Wazuh timestamp behavior, evidence schemas and identifiers; do not change collection/adapters normalization regexes or any profile/version/schema. Run the focused timestamp/replay/LibreNMS/provenance suites and the full suite at exact revisions on Python 3.14.4 and on Python 3.12/3.13 where an actual interpreter is available; record actual interpreter versions, exact commands, exit codes and limitations. Do not broaden scope, fix D02, implement O01–O12, merge or force-push. Use synthetic offline data; if Python 3.14 is unavailable, request the specific isolated LenovoMint reproduction rather than claiming a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, verify the remote checkpoint and provide the next exact continuation prompt. No production changes, paid services, hosted CI or release.

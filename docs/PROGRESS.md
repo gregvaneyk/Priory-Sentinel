@@ -974,3 +974,56 @@ regression suite passes or that version 0.0.11 is ready for integration.
 ## 2027-01-01 — Hal independent S13 closure and D01 handoff
 
 S13 remote-verified by Hal at `1b5340983ada1bd202fe23056ed41bd5067bb23b` (REVIEW/NO CHANGE; preservation and evidence integrity PASS); DS-SENT-001 closed within authorised validation scope. See [Hal's independent receipt](validation/hal-s13-remote-verification-2027-01-01.md). Independently verified final GitHub tree, preserved branches, 160 additive test lines (11 original and 11 new), and all 23 retained evidence files plus manifest (24/24 hashes and sizes matched, verification exit 0). S11 remains FAIL RECORDED; tested revision `07ba3545...`, evidence checkpoint `1d162c9...`. The handoff's different tested-revision wording is corrected in the independent receipt, not by editing frozen evidence. No runtime tests or source changes occurred during this review. DeepSeek assignment branch is frozen at S13. Next workstream: Hal-owned D01 only, on `hal/d01-timestamp-compatibility-20270101` rooted at S13; first reproduce and review exact timestamp contract. D02 deferred, recorder and O01–O12 unimplemented/unexecuted. No integration or release approval.
+
+## 2027-01-01 — D01 reproduction, parser audit and correction proposal
+
+Resumed the separate Hal-owned D01 workstream on
+`hal/d01-timestamp-compatibility-20270101` at clean
+`cbf7998d276fc80af83a2c97bf8399756645dbfd`, matching the remote Hal head. The
+Hal head differs from S13 only in coordination documentation and the Hal S13
+receipt; the timestamp source/test blobs are identical to the exact partial
+base and S13. Preserved refs: main `c57a875...`, original dev `3f4b56c...`,
+S08 recovery `0b7db80...`, DeepSeek S13 `1b53409...`. This session's runtime is
+Python 3.14.4, SQLite 3.46.1, Linux Mint 27; only `/usr/bin/python3.14` was
+available (no 3.11/3.12/3.13). The actual Python 3.14 reproduction was therefore
+performed here; no older-interpreter result was substituted.
+
+The inherited failure was reproduced at the exact starting revision with
+`python3 -m unittest discover -s tests -p 'test_replay_security.py' -k
+test_timestamp_profile_rejects_silent_coercions -v` (exit 1; one failed subtest
+`timestamp='2026-01-01T24:00:00Z'`). The replay security suite ran 29 tests with
+that sole failure (exit 1); the timestamp compatibility suite passed 23 tests
+(exit 0); the LibreNMS timestamp profile test passed (exit 0). The probe
+evidence shows Python 3.14 accepts hour-24 zero-fraction spellings in core
+replay, LibreNMS device/fault profiles, execution-provenance UTC shape and
+legacy/collection Wazuh paths. For the same event identifier, accepted
+`2026-01-01T24:00:00Z` canonicalizes to the same record as
+`2026-01-02T00:00:00Z`, so rejecting it is required to preserve the identity
+contract.
+
+The audit found three parser locations needing narrow hour restrictions:
+`sentinel/replay.py::parse_timestamp` (core, covers collection receipt, health,
+journal/lifecycle/envelope/capture/bridge and legacy Wazuh consumers),
+`sentinel/librenms.py` `ISO`/`NAIVE` (device and fault profiles), and
+`sentinel/execution_provenance.py::UTC_TIME` (descriptor `recorded_at` and
+assessment UTC shape checks). The proposed smallest correction is an explicit
+pre-`fromisoformat` hour-24 guard in core preserving the existing calendar
+diagnostic, plus hour-range restrictions in the LibreNMS and provenance regexes.
+Collection/adapters normalization regexes and all profile names, version
+constants, identities, schemas, accepted offsets/precision/epoch rules and
+legacy/Wazuh behavior remain unchanged. The regression matrix covers core
+rejections and accepted controls, event identity, LibreNMS device/fault,
+provenance, legacy Wazuh, collection padded source times/receipts and
+cross-cutting fingerprint/contract preservation.
+
+Full report and evidence:
+[hal-d01-reproduction-2027-01-01.md](validation/hal-d01-reproduction-2027-01-01.md),
+[hal-d01-test-commands-2027-01-01.txt](validation/hal-d01-test-commands-2027-01-01.txt)
+[hal-d01-parser-probes-2027-01-01.txt](validation/hal-d01-parser-probes-2027-01-01.txt)
+and [hal-d01-evidence-2027-01-01.json](validation/hal-d01-evidence-2027-01-01.json).
+No application code, test or fixture was modified; no fix was implemented and no
+full suite was run in this step. The local checkpoint could not be pushed from
+this environment (no Git credentials; push exit 128), so the remote Hal branch
+remained at `cbf7998...` pending Greg's authenticated non-forced push. Next:
+review/approve the proposed correction, then implement only that narrow
+correction and regression matrix with focused and full execution evidence.
