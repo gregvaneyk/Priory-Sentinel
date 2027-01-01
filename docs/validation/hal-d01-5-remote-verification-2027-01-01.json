@@ -1,0 +1,575 @@
+{
+  "task": "Hal D01.5 final independent remote verification",
+  "date": "2027-01-01",
+  "reviewed_commit": "47362ac9e84346659e34c89e0eeeb1970ae1eb01",
+  "parent": "0dfbcaeefb15a4f325e871ce3c1f08b020e91a1e",
+  "tree": "83a782af2fdee49e226d2b64dab6b82b9880b12a",
+  "protected_refs": {
+    "main": "c57a87565c96bc06fe0bf7e8c76c36bbd69c2a58",
+    "dev/execution-observation-request-20261213": "3f4b56c91df9f5ef674df0e4fb36382ecc584be0",
+    "deepseek/observation-validation": "1b5340983ada1bd202fe23056ed41bd5067bb23b",
+    "deepseek/s08-preservation-recovery-20270101": "0b7db8093fecb2f96f6fb03306fb7ea3148343ab",
+    "hal/d01-timestamp-compatibility-20270101": "47362ac9e84346659e34c89e0eeeb1970ae1eb01"
+  },
+  "checked_unique_files": 60,
+  "listed_checks": 66,
+  "all_sha256_size_and_tree_checks_passed": true,
+  "verified_files": [
+    {
+      "path": "docs/validation/hal-d01-evidence-2027-01-01.json",
+      "size": 3009,
+      "sha256": "c8e53a63d062db6e141805227b1f1d26682e1d5a0d6ad501580dea9b2dcb9e95",
+      "git_blob": "1d85f8ef82da80ab6b3f3e2a539ca02b353c8918",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-reproduction-2027-01-01.md",
+      "size": 16561,
+      "sha256": "9c5fea20ac66f562577e7e853a49cee46c8d8e2a7ab2852de167cc94f249b500",
+      "git_blob": "4831c8d6b0341aa3ae643be918fd38d6c34fece3",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-test-commands-2027-01-01.txt",
+      "size": 14108,
+      "sha256": "75a12b40817b75275990121a7fda76414c79a2ea6c0dfe0b1114a98e1e306f4d",
+      "git_blob": "b5dee8b4892a35cea8fbc3af9c2a16d6e7b3abfa",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-parser-probes-2027-01-01.txt",
+      "size": 4777,
+      "sha256": "803c4db775f776983b57c1cce233a7ff970e87314985eab6d199f570da5cd0b7",
+      "git_blob": "2c665b5cda90c8fbcc1c6b68a0e5f9bbfae1dd37",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-1-evidence-2027-01-01.json",
+      "size": 3000,
+      "sha256": "a0466dbf94157e1b1c2fbc391ffe369b10fc761ddf28d4246ba64b113eb9110e",
+      "git_blob": "efaaa0422511c256f1330b8ac77613b29e23a21e",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-1-fix-2027-01-01.md",
+      "size": 5555,
+      "sha256": "58538049706439d3534d9fbab4de9d600801e7ac24cd1231c6559a07daa94a03",
+      "git_blob": "b1edc7dac06e3c4ba5bce9289553ad5b4fc98a03",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-1-test-evidence-2027-01-01.txt",
+      "size": 26594,
+      "sha256": "c419ae86f47652028b5ec0d311bf794d1b64ecf24cb9345078d68eb5c9d8af77",
+      "git_blob": "eb6acc8c4991d0b5d84cba68148e1e4a498f25cd",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "sentinel/replay.py",
+      "size": 13395,
+      "sha256": "75eeeb7b8957b9c00ebff7cbcb33fb277e431d8e65998de1d17ae027a8167d63",
+      "git_blob": "c88ccb796a291178b1749f1692b618b9f1d9bf4b",
+      "ok": true,
+      "listed": 2
+    },
+    {
+      "path": "tests/test_d01_hour24_compatibility.py",
+      "size": 7096,
+      "sha256": "01aae4935ce6f51a977945ec8a6b4b7d4e65d9c8b59db73c69314e526b862868",
+      "git_blob": "9db1e1bca1585e06ade945a918d3af08436aff71",
+      "ok": true,
+      "listed": 2
+    },
+    {
+      "path": "docs/validation/hal-d01-2-evidence-2027-01-01.json",
+      "size": 3502,
+      "sha256": "be39f83cd7202a3f8ac874d32297a7a28b27299398bd876dd1476c36911685a8",
+      "git_blob": "faebb5118abf70e920d8f6d4b9678c96725bf0d5",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-2-fix-2027-01-01.md",
+      "size": 5799,
+      "sha256": "390dd0361dda21e02e1b6c4c3af39f99c201f3244326be2d6b5eedc2cd7e4403",
+      "git_blob": "59440d8cba9d45f00f25b9ff480a653946448b3f",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-2-pre-fix-new-tests-2027-01-01.txt",
+      "size": 62826,
+      "sha256": "1d07c1b6fea5e845756202e828ea488b464a19c8699dcf19de9b20104cf94ae0",
+      "git_blob": "9a6ad02cb61ca348397db3717e485782180da789",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-2-test-evidence-2027-01-01.txt",
+      "size": 14228,
+      "sha256": "508bf6501607d7bbc2fae6d4395c41691d694ae4ea557f58e28582c164e91714",
+      "git_blob": "8f6feafb5c05681dab0fa8ad7ca5b78510f716c0",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "sentinel/librenms.py",
+      "size": 26606,
+      "sha256": "8b8ecd77ef375f7ed2a55cf0e99de395d4facabd02d1a67e63da97b4a96e46b7",
+      "git_blob": "697c025e205af34a1beb3b2d525091c564c95be0",
+      "ok": true,
+      "listed": 2
+    },
+    {
+      "path": "tests/test_d01_librenms_hour24_compatibility.py",
+      "size": 5987,
+      "sha256": "fd1d307f322a2a36631f0fc8d6199792fe919ead27d28d32693d50de97db442c",
+      "git_blob": "33445a57bd390d7432ced6221e397f4635cae627",
+      "ok": true,
+      "listed": 2
+    },
+    {
+      "path": "docs/validation/hal-d01-3-evidence-2027-01-01.json",
+      "size": 4432,
+      "sha256": "453a6b12fa60bece6899f9948c4c157e616841fcd33c5c21bb4e7296642e7ae2",
+      "git_blob": "dbbc16a50856ba4ee5d88d2a596a14c7844bca9a",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-3-fix-2027-01-01.md",
+      "size": 6489,
+      "sha256": "8b8a1c30445441ffd0feef652821978aeacdd2a1e234cae12369bd295ce07b9a",
+      "git_blob": "f402951676adabe5ce2115e2655ae04bccf2cab5",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-3-pre-fix-new-tests-2027-01-01.txt",
+      "size": 1801,
+      "sha256": "fab5542f396d989d5956735fafce81397ac0004de0b452c996e6b36f7cbb5902",
+      "git_blob": "9e9e4c787d0adb5da1d97867ddbded3f9540b025",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-3-test-evidence-2027-01-01.txt",
+      "size": 14666,
+      "sha256": "7b745cd4c177101dfeabcac73e87797bfca4db9c5e91f60d25711a6e03b7facd",
+      "git_blob": "2df09681494fd23580b9e7f56428c3cf40b0c845",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-3-shared-utc-probe-2027-01-01.txt",
+      "size": 1568,
+      "sha256": "6553d5423df61c4161243069c8e8af4d2e6fcac47d567e07a1a2de4e0582c600",
+      "git_blob": "7e39b55bc5e87effb2bd486e20930d878d5b4c50",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "sentinel/execution_provenance.py",
+      "size": 29411,
+      "sha256": "54cdd66fc4d8b6517fb5236d4e31c3c6abf2f22456c49488c06fa47297266aea",
+      "git_blob": "b50eb26c49d4317f438d456f0bfe42a0489a41a3",
+      "ok": true,
+      "listed": 2
+    },
+    {
+      "path": "tests/test_d01_execution_provenance_hour24.py",
+      "size": 2060,
+      "sha256": "89f3177705f70bd23ff20caf4341d17e9bf35185e37a84384db757265349c8ff",
+      "git_blob": "f99c032b4fc12eb218be91bed7eee6fa7b060a8b",
+      "ok": true,
+      "listed": 2
+    },
+    {
+      "path": "docs/validation/hal-d01-4a-evidence-2027-01-01.json",
+      "size": 3433,
+      "sha256": "5675e281cbe1929ddfc4e7cd4af7f8b8f255185953a0bdc81395b79b864acc4f",
+      "git_blob": "a2e1c2d2d1dd301c3419b2c501626aaa14010bd3",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4a-validation-2027-01-01.md",
+      "size": 3874,
+      "sha256": "f241f42752c59127ca0e6b1b726a04dac4455129531bb968caa0721c944a49c9",
+      "git_blob": "ab0381daf0996cb8e459a2f1017882ba116b67d4",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4a-check-project-2027-01-01.txt",
+      "size": 1183,
+      "sha256": "99cc632782e904c4e7283e42c7d24e246e1f5a9d2e30d463b7a0718d262cf90d",
+      "git_blob": "6bb53fd5f586a7707a97ada8cf32e8292a3deb1b",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4a-full-suite-2027-01-01.txt",
+      "size": 143481,
+      "sha256": "fef1af4f7ee59df6e2a1b89e4a71b7be2da00764de10abdf6f325843831dc314",
+      "git_blob": "0d2017f7d3d813e65a12bd2f1e9404c32c67eed7",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-evidence-2027-01-01.json",
+      "size": 7123,
+      "sha256": "1a1214eab531aa5ddea62931bbabb6cbb9bd0b8674dd4e3e59ccfdbbf8df314a",
+      "git_blob": "dfebc4e1ccf6c13418c46fe4f0e1ac1b3f94a490",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-python312-checker-2027-01-01.txt",
+      "size": 2098,
+      "sha256": "9b4b124b8a23581e132ea52ca5b73b178105364f98e4aa17fa836b2da22ab9f9",
+      "git_blob": "4f554034531013e3b6d119e7d96c52f0ddee2827",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-python312-full-suite-2027-01-01.txt",
+      "size": 124554,
+      "sha256": "1a9dfe3e9e25badd86f21d6ee139c2d472c826f1b34ea2f8bbb55b396b52ea5f",
+      "git_blob": "fc2afbec716158b7162f07a3084c1bb2aa789f2e",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-python313-checker-2027-01-01.txt",
+      "size": 1982,
+      "sha256": "52bac5c041871b18aef3dbb1aac5bb7ef6942ce52ca44b4d38094c07c95c102b",
+      "git_blob": "50d1e4ab7a7efbf967350ba8b83a3441281f9724",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-python313-full-suite-2027-01-01.txt",
+      "size": 143601,
+      "sha256": "5a19efa6b0b188f10ca82d29061861295604016861cd467f81dac9b1bae4310b",
+      "git_blob": "4dbdf6ec0e45a5c8ff7d0bf6f62c61ec9cd01875",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-validation-2027-01-01.md",
+      "size": 4628,
+      "sha256": "1f93b78474bcb58e23e36f32807502461b93636a8df893dd1756d67cf2225a30",
+      "git_blob": "5d9c7a9432c69e2aa2b69f1f3ac85584e89085ed",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-4b-verified-inputs-2027-01-01.json",
+      "size": 33033,
+      "sha256": "4cdb992c8a886c0f83e9a55ea3fcbb7d72aec39243ff64f1fb642202f2a4296a",
+      "git_blob": "333d3608bfbb6a15e1c654f88e5e5e10e3d0feff",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-5-evidence-2027-01-01.json",
+      "size": 5748,
+      "sha256": "1c5b9dc7aa08e6c9d873da97c14bae61abd0dc381c86d9ba2a4d007b90334fdf",
+      "git_blob": "39b4ab1b822b5970747582ea9628b851660eb57b",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-5-preservation-review-2027-01-01.md",
+      "size": 8736,
+      "sha256": "8edaaadb3fbd201a41660cc26d82dfbf0cf21011a2fc4e198036cf230e071c1d",
+      "git_blob": "3354b865db3c5543886f38ab88ebed25f5626599",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/hal-d01-5-preservation-review-2027-01-01.txt",
+      "size": 14064,
+      "sha256": "172f4fbd16e4ff8e1d7cd9dad929b03881ff7beea1054af9cde981a364866c97",
+      "git_blob": "5d530523eb24763cfd212eb21e7540b489993763",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s13-evidence-manifest-2027-01-01.json",
+      "size": 5719,
+      "sha256": "c8bf41362a2fca098a6a71bfedb2e242b00d63904fe6df74bbdeb9d415a1d55a",
+      "git_blob": "bd4a1c0b7353da17775b381a0afc73ddbd8829a6",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s05-full-suite-2026-12-31.json",
+      "size": 1399,
+      "sha256": "67e777252d7432777b137fa18a19b7a7fca9a5aaa9d747bba94038bfa11f6902",
+      "git_blob": "0cf1ea3ccd45176ecd6771192e2f907869381608",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s05-full-suite-2026-12-31.txt",
+      "size": 140325,
+      "sha256": "8f5b66afebab34da7490e96ad8fd9508911d5009448f470866a2022c2ce08d7a",
+      "git_blob": "c3d7b1c97f22c8b10019104912d9985c573a6be5",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s06-focused-resourcewarning-as-error-2026-12-31.txt",
+      "size": 1601,
+      "sha256": "9e0913f595dff0b41910b8ba62ab65052586a816639aa95a8e6a66ea99ff22d9",
+      "git_blob": "6acc7893834b0b54d0f1e92606b01cfa539cc56e",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s06-inheritance-2026-12-31.txt",
+      "size": 1200,
+      "sha256": "eb9b7d4846a28dae08666d2fdd7eeaf9a481f2e3a40d274b71345ebc3dd51e4f",
+      "git_blob": "4668bf976c7df274bfe4ecbc0ab6e134d827c9f3",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s06-request-probes-2026-12-31.txt",
+      "size": 3868,
+      "sha256": "c7f47004b3219f515d2796e91f885d87014a981d00b93ca88e6f0b6a6da8b3fd",
+      "git_blob": "776d3f1ee9e27bc70b1789df9082319e1ccc9925",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s06-resourcewarning-repro-2026-12-31.txt",
+      "size": 349,
+      "sha256": "283ae3c65f7be548974a57ebe7ab8f8c283b38fcec5a2993c019905f31bac81e",
+      "git_blob": "b137a09c718d8972e89ef61e9b8dd4f47c6f46e7",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s06-review-2026-12-31.md",
+      "size": 11170,
+      "sha256": "0121b02482bd7d4733e8fddc27f3708811a26fe6c98504adecb58f4ee18ee99d",
+      "git_blob": "17c2a768c71a723ac018eaf8baa8db5b46397796",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s06-timestamp-failure-2026-12-31.txt",
+      "size": 1025,
+      "sha256": "6fe13ec0f580db7f339570a031dc0a178e4b20a4db83174c38d615ea073b0674",
+      "git_blob": "bb4935358917bfe0fa7837ea6050a0f5c6de22df",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s06-timestamp-probe-2026-12-31.txt",
+      "size": 403,
+      "sha256": "40d7d6a0244c1e660f7bdc11b2e2cb4a4e0692952ad6f68aa4c118dc6d914ca1",
+      "git_blob": "beb730995bc48165a8c74a0fc24b188f47a19dd5",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s07-d03a-focused-2026-12-31.txt",
+      "size": 2357,
+      "sha256": "72f3664ea07ed33b95de1cffe1ebaa034a2db9357250b4dcfce633a0b7de6652",
+      "git_blob": "cf5f0006d85833cc84ac206c7cc714f2b7248541",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s07-d03b-focused-2026-12-31.txt",
+      "size": 3079,
+      "sha256": "c4d537f9a1b5374f3a310fd56cbd0cb96d5accac62b6eadc4b7a57d2f4a6357c",
+      "git_blob": "e98695f0a25afcc99f8a8075bbd8029f313be168",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.json",
+      "size": 2174,
+      "sha256": "26677a2a4c0597a7bd021f0c5515d1aca19e350b7a695f88c7bdf77ff84bb220",
+      "git_blob": "e73c2b39dc3358897b2282154786796d3386b87f",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s07-d03c-full-suite-2027-01-01.txt",
+      "size": 144382,
+      "sha256": "51e11d6452f9121af487bc19b91d9755f72d7d2b0efa3bd62b21429bc6990035",
+      "git_blob": "e5739e5dd9f7a8bd5801ecac586f1d4e615ea6b0",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s08-preservation-audit-2027-01-01.md",
+      "size": 2818,
+      "sha256": "1396e7bcee56f302f7f646f0ea05b45e8480283f2f597dfb5052b33571f23a8a",
+      "git_blob": "0a1748a9ad420199802ad736d3923b5ba2392b53",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s08-preservation-audit-2027-01-01.txt",
+      "size": 3343,
+      "sha256": "63cc5f461afe8178562790f2f7ba40dd8e97ec7c785fac2db15a696840b43dac",
+      "git_blob": "e6f79f1405d4b7184c51b791093a5eef6e6b97e5",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s09-check-project-2027-01-01.json",
+      "size": 1092,
+      "sha256": "1307700f100a9e7eeef75802a11f8f88433d9c78427f39a36be5800b4c3c104d",
+      "git_blob": "db10f901e5fb53b8600e3b4d906a0607607ed928",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s09-check-project-2027-01-01.txt",
+      "size": 1197,
+      "sha256": "149de17572de9763f96f502d67d6474c07bc7640a45934a74019868c1a7637e5",
+      "git_blob": "7f96479a551e78b8171db9a81df9cfb7787dd3fc",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s10-final-focused-2027-01-01.json",
+      "size": 1209,
+      "sha256": "be0edd3178e19a13c9015e54075bad2dec3f1d0903f53d3af0631b6e545c64f1",
+      "git_blob": "9723852e37f3b93d52ae8629f89162047d92d18c",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s10-final-focused-2027-01-01.txt",
+      "size": 3600,
+      "sha256": "be3106aa3a833e437fc627df1c0e1f8354854c6617dc6005609f1d1c10ef0f7e",
+      "git_blob": "67f1eb20ddbab1d31a0750e198f67a98d3595cbb",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s11-final-full-suite-2027-01-01.json",
+      "size": 2012,
+      "sha256": "777b3d2845d181df00d28fb99876dbdf48ddbf29394367c033a5201eca96fc18",
+      "git_blob": "8e7d7ee7c5075bc47b410b3fa1f843b42e5b08a7",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s11-final-full-suite-2027-01-01.txt",
+      "size": 144382,
+      "sha256": "deec6802bbe3904f806dcfd2948e7334b8428abd99b7e60f7cb6a8271a728966",
+      "git_blob": "b57176f0359ee92956ebb78e5ed5f17b6b015957",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s12-o01-o12-coverage-2027-01-01.md",
+      "size": 8736,
+      "sha256": "f3c6aa01c55a255055d80db97c1df454c2a105cca89a2e8a770d5fb245663857",
+      "git_blob": "879e7b8ef5380b213349849e6506669b081ea8a7",
+      "ok": true,
+      "listed": 1
+    },
+    {
+      "path": "docs/validation/deepseek-s13-final-review-2027-01-01.txt",
+      "size": 2151,
+      "sha256": "7ee69059ff4a2d6f4ac98668abba3dd6a120d6a41b3c6897596e679f8aee437d",
+      "git_blob": "800ab9b43b62c4f7b700bf519141980b46886fde",
+      "ok": true,
+      "listed": 1
+    }
+  ],
+  "verified_input_reference_count": 199,
+  "input_reference_mismatches": 0,
+  "changed_paths_d015": [
+    {
+      "path": "docs/NEXT-STEPS.md",
+      "before": "26157a7148a387bced524a8e03051dea696a586c",
+      "after": "1c9c48ed15e03c2a458c8e7588de0546e08b078b"
+    },
+    {
+      "path": "docs/PROGRESS.md",
+      "before": "1263962a80865b96ea85ffb72aa915480ac548f4",
+      "after": "23be804c75c00ed2b0c581943c6d6ee7374ed87b"
+    },
+    {
+      "path": "docs/TEST-RESULTS.md",
+      "before": "c5eb4cb982a5746dc8312cbe1f449829a00e4fb8",
+      "after": "71e408b8344727929d51beb2a43dcef1baa19067"
+    },
+    {
+      "path": "docs/validation/hal-d01-5-evidence-2027-01-01.json",
+      "before": null,
+      "after": "39b4ab1b822b5970747582ea9628b851660eb57b"
+    },
+    {
+      "path": "docs/validation/hal-d01-5-preservation-review-2027-01-01.md",
+      "before": null,
+      "after": "3354b865db3c5543886f38ab88ebed25f5626599"
+    },
+    {
+      "path": "docs/validation/hal-d01-5-preservation-review-2027-01-01.txt",
+      "before": null,
+      "after": "5d530523eb24763cfd212eb21e7540b489993763"
+    }
+  ],
+  "changed_non_docs_since_s13": [
+    {
+      "path": "sentinel/execution_provenance.py",
+      "before": "cf9a02f67951ae000f64a51e820fcd1296f33e81",
+      "after": "b50eb26c49d4317f438d456f0bfe42a0489a41a3"
+    },
+    {
+      "path": "sentinel/librenms.py",
+      "before": "a7b7fb86940e77b8ab41dcd3acf1b8a1f99accb4",
+      "after": "697c025e205af34a1beb3b2d525091c564c95be0"
+    },
+    {
+      "path": "sentinel/replay.py",
+      "before": "7ce50995c362300c858d33d42d34d700d17bb988",
+      "after": "c88ccb796a291178b1749f1692b618b9f1d9bf4b"
+    },
+    {
+      "path": "tests/test_d01_execution_provenance_hour24.py",
+      "before": null,
+      "after": "f99c032b4fc12eb218be91bed7eee6fa7b060a8b"
+    },
+    {
+      "path": "tests/test_d01_hour24_compatibility.py",
+      "before": null,
+      "after": "9db1e1bca1585e06ade945a918d3af08436aff71"
+    },
+    {
+      "path": "tests/test_d01_librenms_hour24_compatibility.py",
+      "before": null,
+      "after": "33445a57bd390d7432ced6221e397f4635cae627"
+    }
+  ],
+  "new_test_methods": [
+    7,
+    4,
+    3
+  ],
+  "fresh_test_execution": false,
+  "python311_freshly_tested": false,
+  "review": "PASS",
+  "d01": "closed in authorised scope",
+  "integration_approved": false
+}

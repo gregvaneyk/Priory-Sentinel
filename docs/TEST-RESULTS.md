@@ -2,7 +2,7 @@
 
 ## Latest executed validation on the Hal D01 workstream — 1 January 2027
 
-D01.4b independently executed full suites on Python 3.12.16 and 3.13.5; D01.4a verified the 3.14.4 run. All 728 tests passed on each (zero failures/errors/skips). See the D01.4b report and exact transcripts below. Python 3.11 not freshly tested. D01.5 remains pending; no release or integration claim.
+D01.4b independently executed full suites on Python 3.12.16 and 3.13.5; D01.4a verified the 3.14.4 run. All 728 tests passed on each (zero failures/errors/skips). See the D01.4b report and exact transcripts below. Python 3.11 not freshly tested. D01.5 independently verified; see the closure receipt below. No release or integration claim.
 
 ## Historical 0.0.10 executed validation — 13 December 2026
 
@@ -511,3 +511,9 @@ D01.4b PASS. Greg confirmed the LenovoMint Hal agent stopped with no unpushed ch
   structural-inspection limitation remains as recorded. D01 is not closed and
   integration is not approved until independent verification of this D01.5
   checkpoint; D02 remains deferred and O01-O12 remain unimplemented/unexecuted.
+
+## 2027-01-01 — D01 closed; new 0.0.11 implementation workstream
+
+Hal independently verified exact remote D01.5 `47362ac9e84346659e34c89e0eeeb1970ae1eb01`: all protected refs, complete tree preservation and 60 unique remote file hashes (66 listed checks), 199 verified input references, only three narrow runtime corrections and 14 additive test methods. No mismatch. Full regression remains 728/728 on actual Python 3.12.16, 3.13.5 and 3.14.4; 3.11 not freshly tested; no fresh test execution in this remote review. D01 closed within authorised scope. D02 deferred, structural UTC_TIME limitation retained, S13 and historical S11 FAIL RECORDED preserved. No integration or release approval. See [Hal closure receipt](validation/hal-d01-5-remote-verification-2027-01-01.md) and its [verification metadata](validation/hal-d01-5-remote-verification-2027-01-01.json).
+
+New `dev/execution-observation-implementation-20270101` child branch starts from exact D01.5. DS-SENT-001 stays closed, new DS-SENT-002 [assignment and stage register](OBSERVATION-IMPLEMENTATION.md) authorises **I01 only**: freeze standalone static 27-file observer inventory and bound constants, five additive tests. No existing code/test/fixture or contract change in this authorisation checkpoint; no O01–O12/monkey-patch implementation or evidence. The observer source inventory is independent of legacy declared producer 23/25 profiles. Greg switches only the clean, synchronised completed DeepSeek checkout to the new branch, then runs the exact I01 prompt. Hal verifies every subsequent checkpoint before another stage.
