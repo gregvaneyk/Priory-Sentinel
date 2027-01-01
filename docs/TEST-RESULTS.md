@@ -350,3 +350,13 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   unique/1 duplicate/2 explicit skips, and collection counts 4/5, 4/4, 2/2 and
   1/1/1. No test suite was run in S09; S09 is PASS and awaits Greg's push and
   Hal's independent verification before S10.
+
+- [S10 final focused request suite](validation/deepseek-s10-final-focused-2027-01-01.txt)
+  and [metadata](validation/deepseek-s10-final-focused-2027-01-01.json): the
+  unmodified focused request-admission suite at
+  `b1c46149609f7821d8db7f426c2cd108f887b582` ran **22 tests in 0.022 seconds**,
+  exited 0, and finished `OK` with zero failures/errors/skips. All 22 methods
+  reported `ok`; stdout was empty and stderr was 27 lines. S09 was independently
+  remote-verified at this same head. No application code, test or fixture was
+  modified; S10 awaits Greg's push and Hal's independent verification before
+  S11.

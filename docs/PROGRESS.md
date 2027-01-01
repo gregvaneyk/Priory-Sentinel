@@ -847,3 +847,29 @@ and [metadata](validation/deepseek-s09-check-project-2027-01-01.json). No test
 suite was run in S09 and no application code, test or fixture changed. S09 is
 done — PASS; next is S10 (final focused request suite) after Greg's
 authenticated non-forced push and Hal's independent remote verification.
+
+## 2027-01-01 — S09 verification and S10 final focused request suite
+
+Hal independently verified S09 PASS at remote commit
+`b1c46149609f7821d8db7f426c2cd108f887b582`, and Greg's authenticated push moved
+the authoritative `deepseek/observation-validation` branch to that commit.
+
+S10 ran the unmodified final focused request-admission suite at that head:
+
+```bash
+python3 -m unittest discover -s tests -p test_execution_observation_request.py -v
+```
+
+It exited **0** with **22 tests passed in 0.022 seconds**, zero
+failures/errors/skips, and final status `OK`; all 22 methods reported `ok`.
+Complete stdout was 0 lines and stderr was 27 lines. Environment: Python 3.14.4,
+SQLite 3.46.1, Linux Mint 27. Evidence:
+[deepseek-s10-final-focused-2027-01-01.txt](validation/deepseek-s10-final-focused-2027-01-01.txt)
+(44 lines, SHA-256
+`be3106aa3a833e437fc627df1c0e1f8354854c6617dc6005609f1d1c10ef0f7e`) and
+[metadata](validation/deepseek-s10-final-focused-2027-01-01.json); stdout SHA-256
+`e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`, stderr
+SHA-256 `621057e51781b1335a9f59854a5313700de919263b0bb42864b92c046595a58a`.
+No application code, test or fixture changed and no S11+ work was started. S10
+is done — PASS; next is S11 (final full regression suite) after Greg's
+authenticated non-forced push and Hal's independent remote verification.

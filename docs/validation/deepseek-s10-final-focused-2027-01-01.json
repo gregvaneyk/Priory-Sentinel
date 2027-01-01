@@ -1,0 +1,31 @@
+{
+  "task": "DS-SENT-001",
+  "stage": "S10",
+  "date": "2027-01-01",
+  "branch": "deepseek/observation-validation",
+  "tested_revision": "b1c46149609f7821d8db7f426c2cd108f887b582",
+  "status": "## deepseek/observation-validation...origin/deepseek/observation-validation",
+  "command": "python3 -m unittest discover -s tests -p test_execution_observation_request.py -v",
+  "exit_code": 0,
+  "tests_run": 22,
+  "elapsed_seconds_reported_by_unittest": 0.022,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "result": "OK",
+  "stdout_lines": 0,
+  "stderr_lines": 27,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "621057e51781b1335a9f59854a5313700de919263b0bb42864b92c046595a58a",
+  "environment": {
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "evidence": {
+    "combined_text": "docs/validation/deepseek-s10-final-focused-2027-01-01.txt",
+    "stdout_included_verbatim": true,
+    "stderr_included_verbatim": true
+  },
+  "notes": "Final unmodified focused request-admission suite at the authoritative head; all 22 methods passed. No application code, test or fixture was changed and no S11+ work was executed."
+}
