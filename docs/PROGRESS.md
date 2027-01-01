@@ -1153,7 +1153,41 @@ Evidence:
 [hal-d01-3-test-evidence-2027-01-01.txt](validation/hal-d01-3-test-evidence-2027-01-01.txt),
 [hal-d01-3-shared-utc-probe-2027-01-01.txt](validation/hal-d01-3-shared-utc-probe-2027-01-01.txt)
 and [hal-d01-3-evidence-2027-01-01.json](validation/hal-d01-3-evidence-2027-01-01.json).
-The final full regression suite was not run in D01.3. The stage register retains
-D01.4 for final full regression and cross-version validation, and D01.5 for
-final preservation review. The checkpoint is committed locally and awaits
-Greg's authenticated non-forced push and Hal's independent verification.
+The final full regression suite was not run in D01.3. The corrected stage
+register is: D01.4a Python 3.14 final regression, D01.4b cross-version validation
+on actual Python 3.12/3.13, and D01.5 final preservation review. The checkpoint
+was committed locally and subsequently independently verified by Hal at remote
+`b829f79fe26e0ce6444556a6b7e3f84d892f8f16`.
+
+## 2027-01-01 — D01.3 verification and D01.4a final Python 3.14 regression
+
+Hal independently verified D01.3 PASS at remote commit
+`b829f79fe26e0ce6444556a6b7e3f84d892f8f16`, including the exact descriptor-only
+guard, seven verified file hashes, three additive tests and 60 passing focused
+tests. Greg's authenticated push moved the remote Hal branch to that commit;
+D01.4a started from a clean checkout at that exact revision.
+
+D01.4a ran the two unmodified final validation commands on `/usr/bin/python3.14`
+(Python 3.14.4, SQLite 3.46.1, Linux Mint 27):
+
+- `python3.14 scripts/check_project.py` — **exit 0**, wall **0.159873s**,
+  10 stdout lines, empty stderr.
+- `python3.14 -m unittest discover -s tests -v` — **exit 0**, wall
+  **85.281380s**, unittest reported **728 tests in 84.723s, OK**; **0 failures,
+  0 errors, 0 skips**. The expected count of 728 was met. The run produced
+  **164 ResourceWarning lines** (82 unclosed-database warnings), which are
+  existing test-helper SQLite hygiene and not failures.
+
+S11's historical FAIL RECORDED evidence was retained unchanged. The new
+execution at `b829f79...` is recorded separately. No application code, test,
+fixture, historical evidence, schema/profile definition or version constant was
+modified in D01.4a. D01.4b remains reserved for actual Python 3.12 and 3.13
+cross-version validation; D01.5 remains the final preservation review.
+
+Evidence:
+[hal-d01-4a-validation-2027-01-01.md](validation/hal-d01-4a-validation-2027-01-01.md),
+[hal-d01-4a-check-project-2027-01-01.txt](validation/hal-d01-4a-check-project-2027-01-01.txt),
+[hal-d01-4a-full-suite-2027-01-01.txt](validation/hal-d01-4a-full-suite-2027-01-01.txt)
+and [hal-d01-4a-evidence-2027-01-01.json](validation/hal-d01-4a-evidence-2027-01-01.json).
+The checkpoint is committed locally and awaits Greg's authenticated non-forced
+push and Hal's independent verification.

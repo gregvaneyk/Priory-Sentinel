@@ -1,0 +1,101 @@
+{
+  "task": "Hal D01.4a final Python 3.14 regression validation",
+  "date": "2027-01-01",
+  "branch": "hal/d01-timestamp-compatibility-20270101",
+  "tested_revision": "b829f79fe26e0ce6444556a6b7e3f84d892f8f16",
+  "d01_3_verified_by_hal": true,
+  "environment": {
+    "executable": "/usr/bin/python3.14",
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "os": "Linux Mint 27"
+  },
+  "commands": [
+    {
+      "command": "python3.14 scripts/check_project.py",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 0.159873,
+      "stdout_lines": 10,
+      "stderr_lines": 0,
+      "result": "Development checks passed."
+    },
+    {
+      "command": "python3.14 -m unittest discover -s tests -v",
+      "exit_code": 0,
+      "elapsed_wall_seconds": 85.28138,
+      "unittest_reported_seconds": 84.723,
+      "tests_run": 728,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "resource_warning_lines": 164,
+      "unclosed_database_warnings": 82,
+      "stdout_lines": 0,
+      "stderr_lines": 979,
+      "result": "OK"
+    }
+  ],
+  "stage_register": {
+    "D01.1": "complete and Hal-verified at 1a15e68",
+    "D01.2": "complete and Hal-verified at 51c5064",
+    "D01.3": "complete and Hal-verified at b829f79",
+    "D01.4a": "complete locally in this checkpoint (Python 3.14.4 final regression)",
+    "D01.4b": "pending: Hal cross-version validation on actual Python 3.12 and 3.13 runtimes",
+    "D01.5": "pending: final preservation review"
+  },
+  "s11_historical_fail_recorded": "retained unchanged",
+  "limitations": [
+    "Only Python 3.14.4 was available; D01.4b cross-version validation remains pending.",
+    "D02 test-helper SQLite ResourceWarnings remain (164 lines, 82 unclosed-database warnings); not fixed here.",
+    "O01-O12 remain unimplemented/unexecuted."
+  ],
+  "evidence_files": [
+    {
+      "path": "docs/validation/hal-d01-4a-validation-2027-01-01.md",
+      "bytes": 3874,
+      "sha256": "f241f42752c59127ca0e6b1b726a04dac4455129531bb968caa0721c944a49c9"
+    },
+    {
+      "path": "docs/validation/hal-d01-4a-check-project-2027-01-01.txt",
+      "bytes": 1183,
+      "sha256": "99cc632782e904c4e7283e42c7d24e246e1f5a9d2e30d463b7a0718d262cf90d"
+    },
+    {
+      "path": "docs/validation/hal-d01-4a-full-suite-2027-01-01.txt",
+      "bytes": 143481,
+      "sha256": "fef1af4f7ee59df6e2a1b89e4a71b7be2da00764de10abdf6f325843831dc314"
+    }
+  ],
+  "tested_source_test_files": [
+    {
+      "path": "sentinel/replay.py",
+      "bytes": 13395,
+      "sha256": "75eeeb7b8957b9c00ebff7cbcb33fb277e431d8e65998de1d17ae027a8167d63"
+    },
+    {
+      "path": "sentinel/librenms.py",
+      "bytes": 26606,
+      "sha256": "8b8ecd77ef375f7ed2a55cf0e99de395d4facabd02d1a67e63da97b4a96e46b7"
+    },
+    {
+      "path": "sentinel/execution_provenance.py",
+      "bytes": 29411,
+      "sha256": "54cdd66fc4d8b6517fb5236d4e31c3c6abf2f22456c49488c06fa47297266aea"
+    },
+    {
+      "path": "tests/test_d01_hour24_compatibility.py",
+      "bytes": 7096,
+      "sha256": "01aae4935ce6f51a977945ec8a6b4b7d4e65d9c8b59db73c69314e526b862868"
+    },
+    {
+      "path": "tests/test_d01_librenms_hour24_compatibility.py",
+      "bytes": 5987,
+      "sha256": "fd1d307f322a2a36631f0fc8d6199792fe919ead27d28d32693d50de97db442c"
+    },
+    {
+      "path": "tests/test_d01_execution_provenance_hour24.py",
+      "bytes": 2060,
+      "sha256": "89f3177705f70bd23ff20caf4341d17e9bf35185e37a84384db757265349c8ff"
+    }
+  ]
+}

@@ -459,3 +459,16 @@ assignment branch and do not reclassify the historical 0.0.10 results above.
   semantic-validity claim. Descriptor schemas, references, inventories,
   assurance and error codes are preserved. The final full regression suite was
   not run in D01.3.
+
+- [D01.4a final Python 3.14 validation](validation/hal-d01-4a-validation-2027-01-01.md),
+  [project checker](validation/hal-d01-4a-check-project-2027-01-01.txt) and
+  [full-suite output](validation/hal-d01-4a-full-suite-2027-01-01.txt): at
+  Hal-verified `b829f79fe26e0ce6444556a6b7e3f84d892f8f16` on `/usr/bin/python3.14`
+  (Python 3.14.4, SQLite 3.46.1, Linux Mint 27), `python3.14 scripts/check_project.py`
+  exited 0 in 0.159873s wall time (10 stdout lines, empty stderr) and
+  `python3.14 -m unittest discover -s tests -v` exited 0 in 85.281380s wall
+  time with **728 tests in 84.723s, OK** — 0 failures, 0 errors, 0 skips; 164
+  ResourceWarning lines (82 unclosed-database warnings) remained. S11's
+  historical FAIL RECORDED evidence is retained unchanged. D01.4b (actual
+  Python 3.12/3.13 cross-version validation) and D01.5 (final preservation
+  review) remain pending.

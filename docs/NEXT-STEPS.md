@@ -634,13 +634,43 @@ Evidence:
 and [hal-d01-3-evidence-2027-01-01.json](validation/hal-d01-3-evidence-2027-01-01.json).
 No completed replay/LibreNMS corrections, adapters, collection, fixtures,
 historical evidence, version constants or schema/profile definitions were
-changed. The final full regression suite was not run in D01.3. The stage
-register retains D01.4 for final full regression and cross-version validation,
-and D01.5 for final preservation review. The checkpoint is local-only pending
-Greg's authenticated non-forced push and Hal's verification.
+changed. The final full regression suite was not run in D01.3. The corrected stage
+register is: D01.4a Python 3.14 final regression, D01.4b cross-version validation
+on actual Python 3.12/3.13, and D01.5 final preservation review. The checkpoint
+was subsequently independently verified by Hal at remote
+`b829f79fe26e0ce6444556a6b7e3f84d892f8f16`.
+
+
+## D01.4a final Python 3.14 regression validation — 2027-01-01
+
+Hal independently verified D01.3 PASS at remote
+`b829f79fe26e0ce6444556a6b7e3f84d892f8f16`; D01.4a started from that clean
+authoritative Hal head. The two unmodified commands on `/usr/bin/python3.14`
+(Python 3.14.4, SQLite 3.46.1, Linux Mint 27) both passed:
+
+- `python3.14 scripts/check_project.py` — exit **0**, wall **0.159873s**, 10
+  stdout lines, empty stderr.
+- `python3.14 -m unittest discover -s tests -v` — exit **0**, wall
+  **85.281380s**, unittest reported **728 tests in 84.723s, OK**; 0 failures,
+  0 errors, 0 skips; 164 ResourceWarning lines (82 unclosed-database warnings).
+  The expected count of 728 was met.
+
+S11's historical FAIL RECORDED evidence is retained unchanged. No application
+code, test, fixture, historical evidence, schema/profile definition or version
+constant was modified in D01.4a. D01.4b remains reserved for actual Python 3.12
+and 3.13 cross-version validation, and D01.5 remains the final preservation
+review.
+
+Evidence:
+[hal-d01-4a-validation-2027-01-01.md](validation/hal-d01-4a-validation-2027-01-01.md),
+[hal-d01-4a-check-project-2027-01-01.txt](validation/hal-d01-4a-check-project-2027-01-01.txt),
+[hal-d01-4a-full-suite-2027-01-01.txt](validation/hal-d01-4a-full-suite-2027-01-01.txt)
+and [hal-d01-4a-evidence-2027-01-01.json](validation/hal-d01-4a-evidence-2027-01-01.json).
+The checkpoint is local-only pending Greg's authenticated non-forced push and
+Hal's independent verification.
 
 ## Next Pro-mode prompt — current handoff
 
 Copy into Hal's next development session, not the completed DeepSeek assignment:
 
-> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. D01.3 is complete locally and awaits Greg's authenticated non-forced push and independent verification; do not proceed until that remote verification is recorded. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, docs/validation/hal-s13-remote-verification-2027-01-01.md, docs/validation/hal-d01-reproduction-2027-01-01.md, docs/validation/hal-d01-1-fix-2027-01-01.md, docs/validation/hal-d01-2-fix-2027-01-01.md and docs/validation/hal-d01-3-fix-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only D01.4: final full regression and cross-version validation. Run the complete unmodified regression suite at the exact verified revision on Python 3.14.4 and on Python 3.12/3.13 where an actual interpreter is available; record actual interpreter versions, exact commands, exit codes, test counts, elapsed times, failures and complete output. Retain S11's historical FAIL RECORDED evidence unchanged; do not fix D02, implement O01–O12, merge or force-push, and do not modify application code, tests or fixtures without separate review. If a required Python version is unavailable, record the limitation and request the specific isolated runtime rather than substituting a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, commit locally, report the exact SHA, and stop for Greg's authenticated non-forced push and Hal's independent verification before D01.5. No production changes, paid services, hosted CI or release.
+> Hal, resume the separate D01 timestamp compatibility task on `hal/d01-timestamp-compatibility-20270101` of https://github.com/gregvaneyk/Priory-Sentinel. D01.4a is complete locally and awaits Greg's authenticated non-forced push and independent verification; do not proceed until that remote verification is recorded. Read AGENTS.md, README.md, docs/PROGRESS.md, docs/NEXT-STEPS.md, docs/TEST-RESULTS.md, docs/TIMESTAMP-COMPATIBILITY.md, docs/validation/hal-s13-remote-verification-2027-01-01.md, docs/validation/hal-d01-reproduction-2027-01-01.md, docs/validation/hal-d01-1-fix-2027-01-01.md, docs/validation/hal-d01-2-fix-2027-01-01.md, docs/validation/hal-d01-3-fix-2027-01-01.md and docs/validation/hal-d01-4a-validation-2027-01-01.md at the latest independently verified Hal branch head. Preserve the immutable completed DeepSeek S13 checkpoint `1b5340983ada1bd202fe23056ed41bd5067bb23b`, main, original development and S08 recovery branches. DS-SENT-001 is closed; DeepSeek must not write to either workstream. Execute only D01.4b: cross-version validation on actual Python 3.12 and 3.13 runtimes. Run the complete unmodified project checker and regression suite at the exact verified revision on actual Python 3.12 and 3.13; record exact interpreters/executables, versions, SQLite/OS, commands, exit codes, test counts, elapsed times, failures/errors/skips and complete output. Retain S11's historical FAIL RECORDED evidence unchanged; do not fix D02, implement O01–O12, merge or force-push, and do not modify application code, tests or fixtures without separate review. If either Python version is unavailable, record the limitation and request the specific isolated runtime rather than substituting a result. Save the step's evidence and update PROGRESS, TEST-RESULTS and NEXT-STEPS on the Hal-owned branch, commit locally, report the exact SHA, and stop for Greg's authenticated non-forced push and Hal's independent verification before D01.5. No production changes, paid services, hosted CI or release.

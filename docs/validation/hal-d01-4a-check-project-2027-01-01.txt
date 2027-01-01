@@ -1,0 +1,26 @@
+D01.4a final Python 3.14 project checker
+Date: 2027-01-01 (Africa/Johannesburg)
+Tested revision: b829f79fe26e0ce6444556a6b7e3f84d892f8f16
+Branch: hal/d01-timestamp-compatibility-20270101
+Interpreter: /usr/bin/python3.14
+Python: 3.14.4
+SQLite: 3.46.1
+OS: Linux Mint 27
+Command: python3.14 scripts/check_project.py
+Exit code: 0
+Elapsed wall seconds: 0.159873
+Stdout lines: 10
+Stderr lines: 0
+
+=== stdout ===
+Development metadata: version 0.0.10; no external runtime dependencies.
+Candidate manifest: 3 profiles; upstream deployments remain gated.
+Synthetic replay fixture: 5 events parsed.
+normalized-health.jsonl: 2 unique events, 0 duplicates, 0 explicit skips.
+wazuh-windows.jsonl: 4 unique events, 1 duplicates, 2 explicit skips.
+collection/wazuh.jsonl: 4 original observations, 5 parsed occurrences, 0 rejected.
+collection/forwarder.jsonl: 4 original observations, 4 parsed occurrences, 0 rejected.
+collection/health.jsonl: 2 original observations, 2 parsed occurrences, 0 rejected.
+collection/rejected.jsonl: 1 original observations, 1 parsed occurrences, 1 rejected.
+Development checks passed. Run the unittest suite separately; no VM or CI execution is implied.
+=== stderr ===
